@@ -113,3 +113,4 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] When a stop or Check first sign shows, the level and posts appear beneath it (e.g. "Stop and check first" / "Extra · 7 posts"); the dot keeps the level's colour
 - [x] Explanation updated; test_score checks the line under the sign; options 2 and 3 held in tasks.md
 - [x] All 10 suites and the accessibility audit pass; screenshots regenerated
+- [x] pages.yml: per-attempt artifact name, so re-running a failed deploy works (a re-run had failed with two 'github-pages' artifacts)
