@@ -43,7 +43,7 @@ The tool is one static page (`site/index.html`) that loads `site/data.json` in t
 - **Results open on Next steps:** a numbered checklist you can tick as you go (ticks last for the visit), with any contact or link the documents give. Who decides each step is shown in review mode. **Download PDF** opens the browser's print window to save a report of your answers, a summary, next steps and everything that applies with exact wording.
 - **What applies:** grouped by obligation (Must / Should / May) by default, or by topic, document type or document. Each obligation is one collapsed line (its Must / Should / … label and the requirement in bold); open it for the exact quote, with the document, identifier, section, page, modal verb as written, effective date and, where known, the date the copy was captured. The page also flags where the documents disagree or leave something open.
 - Decisions and steps written for agencies sit in a closed "For your agency" panel on Next steps.
-- **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with who decides each step, the decisions,  the modal verb as written, analyst notes, unresolved references and conflicts.
+- **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with who decides each step, the decisions, the modal verb as written, analyst notes, unresolved references and conflicts.
 - **Accessible and printable:** keyboard and screen-reader support, automated WCAG 2.1 AA checks in CI (contrast, target size, reflow), light and dark themes, reduced motion, phone layouts, and a print style that expands every quotation.
 
 ## The proposed Georgia build
