@@ -34,6 +34,9 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 ### Phase 2: share and cite: done 2026-12-04 (see completed_tasks.md)
 ### Phase 3: bottom line and short PDF: done 2026-12-04 (see completed_tasks.md)
 - [ ] 🔏 GTA to confirm the quote-selection rule (docs/questions_for_gta.md §7)
+### Simplify the results page (docs/results_simplify_options.md)
+- [ ] Choose an approach: 1 tuck away, 2 one line per item (recommended), 3 Summary tab
+- [ ] Build it; checklist back on the first screen; no rule repeated between the sign and "What this means for you"
 ### Phase 4: agency mode (later)
 - [ ] 🔏 Design and test "answering for my agency or project"
 ### Parked
