@@ -100,3 +100,11 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Removed the "+N" label from Rules that apply (count still pulses)
 - [x] (Already on the branch) count starts at 0; Start over on every result page incl. "It does not use AI"
 - [x] New tests/test_report.py (in CI); all 10 suites and the accessibility audit pass; screenshots regenerated
+
+## 2026-12-04: Results layout and guardrail audit
+- [x] Removed the three count tiles from the top of the results
+- [x] What applies defaults to "Must / Should / May" (now the first option); its lines collapse to [pill] + bold exact wording, open for the citation
+- [x] Guardrails moved to the top of the side panel, with a subtitle ("How much extra care your use needs")
+- [x] Rewrote the explanation ("What guardrails mean"): what a guardrail is, how it differs from "Rules that apply to you", levels, and signs
+- [x] Audit of guardrail levels over 53,655 routes, recorded in AUDIT.md §10; decision added to tasks.md
+- [x] Tests updated (test_report, test_views, test_v2, test_multi); all 10 suites and the accessibility audit pass; screenshots regenerated

@@ -139,6 +139,7 @@ async def part2():
                 await pg.locator(".opt", has_text=c).first.click()
             await pg.wait_for_selector(".closing")
             if await pg.get_by_role("tab", name="What applies").count(): await pg.get_by_role("tab", name="What applies").click(); await pg.wait_for_selector(".closing")
+            if await pg.locator(".views button", has_text="Topic").count(): await pg.locator(".views button", has_text="Topic").click(); await pg.wait_for_selector(".closing")
             titles = set(await pg.locator("#main article.el:not(.ptr) h3").all_inner_texts())
             ptrs = set(await pg.locator("#main article.el.ptr .stsum").all_inner_texts())
             rail = await pg.inner_text("#answers")

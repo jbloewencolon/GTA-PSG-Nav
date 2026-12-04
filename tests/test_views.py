@@ -33,7 +33,7 @@ async def main():
             exp = expected(facts)
             for label in ["Must / Should / May", "Policy, standard or guideline", "Document"]:
                 await pg.locator(".views button", has_text=label).click()
-                n = await pg.locator(".row").count()
+                n = await pg.locator("#main details.grow").count()
                 heads = await pg.locator(".sec > h2").all_inner_texts()
                 good = n == exp and not errs; ok &= good
                 print(f"{name} | {label}: rows {n} expected {exp} | {'PASS' if good else 'FAIL'} | groups: {heads}")

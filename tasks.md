@@ -24,3 +24,6 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 - [ ] Phase D, harden: WAF rate limits, alerts, Defender for SQL, retention jobs, load test, restore drill
 - [ ] Phase E, launch: production deploy, custom domain, first monthly trend report
 - [ ] Replace the free-text agency box with the approved pick list (needed before collecting data)
+
+## Guardrail levels (from the 2026-12-04 audit, AUDIT.md §10)
+- [ ] 🔏 Decide how levels and signs relate: "Extra" is never shown and "Standard" appears on under 1% of routes, because stop / Check first signs replace the level. Options: show the level alongside the sign; don't count sign-raising factors towards posts; or lower the cut-offs
