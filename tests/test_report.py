@@ -1,4 +1,5 @@
-"""Results page: Next steps is the default tab and a checklist, and 'Download PDF' builds a print
+"""Results page: Summary / Next steps / All rules tabs, Next steps the default checklist (tool step first, GTA steps
+open on Details), and 'Download PDF' builds a print
 report with the answers, next steps and everything that applies (exact wording included). The browser's
 print window is stubbed; the page is then rendered as print. Needs the site served on localhost:8765.
 Pass an output path to also save the PDF: python3 tests/test_report.py /tmp/report.pdf
@@ -31,14 +32,25 @@ async def main():
         boxes = pg.locator(".checklist input[type=checkbox]"); n = await boxes.count()
         await boxes.first.check()
         check("checklist ticks and counts", n > 0 and await pg.inner_text("#stepprog") == f"1 of {n} done"
-              and await pg.locator(".el.step.done").count() == 1, f"{n} steps")
+              and await pg.locator(".checklist .el.done").count() == 1, f"{n} steps")
+        check("first step is the tool's own, linked to All rules, with no Must/Should pill",
+              await pg.evaluate("document.querySelector('.checklist input[type=checkbox]').closest('.toolstep')!==null")
+              and await pg.locator(".toolstep #gorules").count() == 1 and await pg.locator(".toolstep .pill").count() == 0)
+        check("only the first GTA step starts open", await pg.locator(".checklist .stx[aria-expanded=true]").count() == 1
+              and await pg.get_attribute(".checklist .step .stx >> nth=0", "aria-expanded") == "true")
+        await pg.locator(".checklist .step .stx").nth(1).click()
+        check("Details opens a step", await pg.get_attribute(".checklist .step .stx >> nth=1", "aria-expanded") == "true"
+              and await pg.locator(".checklist .step .stbody2").nth(1).is_visible())
+        tabs = await pg.locator("[role=tab]").all_inner_texts()
+        check("Summary, Next steps and All rules tabs", len(tabs) == 3 and tabs[0] == "Summary" and tabs[1].startswith("Next steps (") and tabs[2] == "All rules", str(tabs))
         check("step headings hold just the title", not (await pg.locator(".checklist h4").first.inner_text())[0].isdigit())
 
-        n_bl = await pg.locator(".bottom .bl li").count()
-        await pg.locator(".bottom .bl .link").first.click()
+        await pg.click("#tab-summary")
+        n_bl = await pg.locator(".bottom .blrow").count()
+        await pg.locator(".bottom .blrow summary").first.click(); await pg.locator(".bottom .blrow .link").first.click()
         check("'What this means for you' links open and highlight the line", n_bl > 0 and await pg.get_attribute("#tab-applies", "aria-selected") == "true"
               and await pg.locator("#main details.st.hl[open]").count() == 1, f"{n_bl} quotes")
-        await pg.get_by_role("tab", name="What applies").click()
+        await pg.get_by_role("tab", name="All rules").click()
         check("Must / Should / May is the default grouping", await pg.get_attribute('.views button:has-text("Must / Should / May")', "aria-pressed") == "true")
         check("no count tiles", await pg.locator(".tiles").count() == 0)
         lines = pg.locator("#main details.st"); nl = await lines.count()
@@ -54,7 +66,7 @@ async def main():
         check("default PDF is short: bottom line and checklist, no full rule list", "What this means for you" in short and "Request Conditional Approval" in short
               and "Applies to every use" not in short and len(short) < 8000, f"{len(short)} chars")
         await pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
-        await pg.check("#fullpdf"); await pg.click("#pdfbtn")
+        await pg.locator("#pdfopts summary").click(); await pg.check("#fullpdf"); await pg.click("#pdfbtn")
         check("Download PDF opens the print window", await pg.evaluate("window.__printed") == 2)
         rep = await pg.inner_text("#report") if await pg.locator("#report").count() else ""
         await pg.emulate_media(media="print")

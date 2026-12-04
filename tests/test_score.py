@@ -161,12 +161,14 @@ async def part2():
             sub = (await pg.inner_text("#levelsub")).strip() if await pg.locator("#levelsub").is_visible() else ""
             want_sub = f"{LV[level(n)]} · {posts_label(n)}" if mode else ""
             why = await pg.locator("#stopwhy li").count()
+            if await pg.locator("#tab-summary").count(): await pg.locator("#tab-summary").click()  # full sign wording is on the Summary tab
+            strip_ok = (await pg.locator(".signstrip.stop").count() == (1 if stops else 0)) and (await pg.locator(".signstrip.check").count() == (1 if checks else 0))
             red = await pg.locator(".stopban:not(.check) .sreason").count()
             amber = await pg.locator(".stopban.check .sreason").count()
             reasons = await pg.locator("#drivers li").count()
             sign_ok = await pg.locator(f"#gbox.{mode}").count() == 1 if mode else await pg.locator("#gbox.stop, #gbox.check").count() == 0
             vt = await pg.get_attribute("#thermo", "aria-valuetext")
-            good = (got == exp and sub == want_sub and why == len(signs) and red == len(stops) and amber == len(checks) and sign_ok
+            good = (got == exp and sub == want_sub and why == len(signs) and red == len(stops) and amber == len(checks) and sign_ok and strip_ok
                     and vt == f"{LV[level(n)]} guardrails, {posts_label(n)}" and (reasons > 0) == (n > 0) and not errs)
             ok &= good
             print(f"{name}: page {got!r} expected {exp!r} | posts {n} | reasons {reasons} | signs {why}/{len(signs)} red {red} amber {amber} | {'PASS' if good else 'FAIL'} {errs}")

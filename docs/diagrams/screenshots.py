@@ -29,19 +29,19 @@ async def main():
         # 2 results with guardrail reasons
         pg=await page(); await answer(pg,[G,["Writing for the public"],"Yes, in something more official","Yes, building","No, only publicly","No"]); await shot(pg,"02-results-guardrails")
         # 3 red stop
-        pg=await page(); await answer(pg,[G,["Analyzing data"],"No, it only helped","No, I only use","Yes","Yes"]); await shot(pg,"03-stop-sign")
+        pg=await page(); await answer(pg,[G,["Analyzing data"],"No, it only helped","No, I only use","Yes","Yes"]); await pg.get_by_role("tab",name="Summary").click(); await pg.wait_for_timeout(300); await shot(pg,"03-stop-sign")
         # 4 amber check first
-        pg=await page(); await answer(pg,["Other AI that predicts","Yes, buying","Yes"]); await shot(pg,"04-check-first")
+        pg=await page(); await answer(pg,["Other AI that predicts","Yes, buying","Yes"]); await pg.get_by_role("tab",name="Summary").click(); await pg.wait_for_timeout(300); await shot(pg,"04-check-first")
         # 5 exact wording, opened
         pg=await page(); await answer(pg,[G,["Legal or regulatory"],"No, it only helped","No, I only use","No, only publicly","No"])
-        await pg.get_by_role("tab",name="What applies").click(); await pg.wait_for_timeout(200)
+        await pg.get_by_role("tab",name="All rules").click(); await pg.wait_for_timeout(200)
         d=pg.locator("#main details.st > summary").first
         await d.click(); await pg.wait_for_timeout(300)
         await pg.evaluate("e=>{const r=e.closest('.el').getBoundingClientRect();window.scrollBy(0,r.top-24)}",await d.element_handle())
         await pg.wait_for_timeout(300); await shot(pg,"05-exact-wording")
         # 6 grouped by Must / Should / May
         pg=await page(); await answer(pg,[G,["members of the public interact"],"Yes, in something more official","No, I only use","No, only publicly","No"])
-        await pg.get_by_role("tab",name="What applies").click(); await pg.wait_for_timeout(200)
+        await pg.get_by_role("tab",name="All rules").click(); await pg.wait_for_timeout(200)
         await pg.get_by_role("button",name="Must / Should / May").click(); await pg.wait_for_timeout(300)
         await pg.locator(".views").scroll_into_view_if_needed(); await pg.evaluate("window.scrollBy(0,-16)"); await shot(pg,"06-grouped-by-obligation")
         # 7 next steps

@@ -29,7 +29,7 @@ async def main():
             await pg.goto("http://localhost:8765/index.html"); await pg.fill("#agency", "Test agency"); await pg.click("#start"); await pg.wait_for_selector(".opt")
             for c in clicks: await pg.locator(".opt", has_text=c).first.click(); await adv(pg)
             await pg.wait_for_selector(".closing")
-            if await pg.get_by_role("tab", name="What applies").count(): await pg.get_by_role("tab", name="What applies").click(); await pg.wait_for_selector(".closing")
+            if await pg.get_by_role("tab", name="All rules").count(): await pg.get_by_role("tab", name="All rules").click(); await pg.wait_for_selector(".closing")
             exp = expected(facts)
             for label in ["Must / Should / May", "Policy, standard or guideline", "Document"]:
                 await pg.locator(".views button", has_text=label).click()

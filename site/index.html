@@ -341,7 +341,7 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
 .el.step.done{opacity:.7}.el.step.done .chk .t{text-decoration:line-through}
 .stepprog{font-weight:700;color:var(--ink)}
 .stage{margin-top:18px}.stagehd{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:800}
-.chk h4{margin:0;font-size:1.02rem}.when{margin:6px 0 0;font-size:.92rem}
+.chk h4,.chk h3.tsh{margin:0;font-size:1.02rem}.when{margin:6px 0 0;font-size:.92rem}
 .stepnote{margin:12px 0 0;padding:10px 14px;background:var(--sunk);border-radius:8px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.stepnote small{color:var(--muted);font-size:.8rem}
 .pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px}
 .pdfrow small{color:var(--muted);font-size:.8rem;flex-basis:100%}
@@ -350,6 +350,18 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
 .bottom{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--sunk)}
 .bottom h3{margin:0 0 8px;font-size:1.05rem}.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-top:1px solid var(--line)}.bl li:first-child{border-top:0;padding-top:2px}
 .bl .qt{margin:6px 0 4px}.bl .blcite{display:block;color:var(--muted);font-size:.8rem}.bl .link{min-height:44px;padding:0}.bottom .gnote{margin:8px 0 0}
+.rescard h2#qh{margin-bottom:10px}
+.strips{display:grid;gap:6px;margin:0 0 12px}.signstrip{margin:0;padding:8px 12px;border-radius:8px;border-left:4px solid var(--stop);background:var(--stop-bg);font-size:.92rem;color:var(--ink)}
+.signstrip.check{border-left-color:var(--check);background:var(--check-bg)}.signstrip .link{min-height:44px;margin:-8px 0;padding:0 4px;font-size:.92rem}
+.nsline{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
+.pdfopts{position:relative}.pdfopts>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+.pdfopts[open]{flex-basis:100%}.pdfopts small{display:block;color:var(--muted);font-size:.8rem}
+.blrow{border-top:1px solid var(--line)}.blrow:first-child{border-top:0}.blrow>summary{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.bltopic{font-weight:600;color:var(--ink)}.blbody{padding:0 0 10px}.bottom h2{margin:0 0 6px;font-size:1.05rem}
+.sumobl{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:0}
+.toolstep{border-left:4px solid var(--accent)}.tsbody{margin:6px 0 0;font-size:.92rem}.toolstep .sthead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.stx{min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--accent);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.stx[aria-expanded="true"]{background:var(--sunk)}.stbody2{margin-top:6px}
 details.st.hl{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}.sharemsg{margin:0 0 6px;font-size:.88rem;font-weight:600}
 .sharebox input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:.85rem;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px}
 #report{display:none}
@@ -570,7 +582,7 @@ function grouped(rows){
 function viewBar(){var opts=[["mod","Must / Should / May"],["topic","Topic"],["dt","Policy, standard or guideline"],["doc","Document"]];
   return h("div",{class:"views",role:"group","aria-label":"Group results by"},[h("span",{text:"Group by"})].concat(opts.map(function(o){
     return h("button",{type:"button","aria-pressed":String(view===o[0]),on:{click:function(){view=o[0];renderResults();var b=document.querySelector('.views button[aria-pressed="true"]');if(b)b.focus()}}},[o[1]])})))}
-function tabBar(nSteps){var t=[["steps","Next steps ("+nSteps+")"],["applies","What applies"]];
+function tabBar(nSteps){var t=[["summary","Summary"],["steps","Next steps ("+(nSteps+1)+")"],["applies","All rules"]];
   return h("div",{class:"tabs",role:"tablist","aria-label":"Results"},t.map(function(o){
     return h("button",{type:"button",role:"tab",id:"tab-"+o[0],"aria-selected":String(tab===o[0]),"aria-controls":"tabpanel",tabindex:tab===o[0]?"0":"-1",on:{click:function(){tab=o[0];renderResults();var b=$("tab-"+o[0]);if(b)b.focus()},
       keydown:function(ev){var i=t.map(function(x){return x[0]}).indexOf(tab),n=null;
@@ -611,7 +623,14 @@ function planSteps(list){var mine=[],ag=[],notes=[];
   mine.sort(function(a,b){return stageIdx(a)-stageIdx(b)||MRANK[a.prov.mod]-MRANK[b.prov.mod]});
   return {mine:mine,ag:ag,notes:notes}}
 function noteLine(s){var p=s.prov;return h("p",{class:"stepnote"},[h("span",{class:"pill "+p.mod,text:MOD[p.mod]})," “"+p.x+"” ",h("small",{text:cite(p)})])}
-function simpleStep(s,num,lvl){var p=s.prov,o=s.dec&&DCTX[s.dec],hx="h"+(lvl||3);
+// The tool's own first step: not a GTA provision, so no Must/Should pill and no citation.
+function toolStep(){var cb=h("input",{type:"checkbox",id:"chk-rules"}),n=rulesNow().total;cb.checked=!!CHECK._rules;
+  var art=h("article",{class:"el toolstep simple"+(CHECK._rules?" done":"")},[h("div",{class:"sthead"},[h("div",{class:"chk"},[cb,h("span",{class:"num","aria-hidden":"true",text:"1"}),h("h3",{class:"tsh"},[h("label",{for:"chk-rules",class:"t",text:"Check your use against the rules that apply to you"})])]),
+      h("div",{class:"sttags"},[h("span",{class:"tag vol",text:"From this tool"})])]),
+    h("p",{class:"tsbody"},[n+" rules apply to your answers. This step is this tool’s suggestion, not a GTA requirement. ",h("button",{class:"link",type:"button",id:"gorules",on:{click:function(){tab="applies";renderResults();var b=$("tab-applies");if(b)b.focus()}}},["Open All rules"])])]);
+  cb.addEventListener("change",function(){CHECK._rules=cb.checked;art.classList.toggle("done",cb.checked);updateProg()});return art}
+var OPENSTEP={};
+function simpleStep(s,num,lvl,openDefault){var p=s.prov,o=s.dec&&DCTX[s.dec],hx="h"+(lvl||3);
   var links=s.links.map(function(l){var mail=/^mailto:/.test(l[1]);return h("a",{class:"go",href:l[1],target:"_blank",rel:"noopener"},[icon(mail?"mail":"globe"),l[0]])});
   var where=s.quote?h("div",{class:"wherebox"},[h("p",{class:"where"},[h("b",{text:"Where: "}),"“"+s.quote+"”"]),links.length?h("div",{class:"golinks"},links):null]):null;
   // Who decides is shown only in review mode (stepsViewReview); here a step only says when no place is given.
@@ -624,8 +643,11 @@ function simpleStep(s,num,lvl){var p=s.prov,o=s.dec&&DCTX[s.dec],hx="h"+(lvl||3)
   if(num){var id="chk-"+s.pid.replace(/[^A-Za-z0-9-]/g,"_"),cb=h("input",{type:"checkbox",id:id});cb.checked=!!CHECK[s.pid];
     cb.addEventListener("change",function(){CHECK[s.pid]=cb.checked;art.classList.toggle("done",cb.checked);updateProg()});
     title=h("div",{class:"chk"},[cb,h("span",{class:"num","aria-hidden":"true",text:String(num)}),h(hx,null,[h("label",{for:id,class:"t",text:s.title})])])}
-  var art=h("article",{class:"el step simple m-"+p.mod+(num&&CHECK[s.pid]?" done":"")},[h("div",{class:"sthead"},[title,h("div",{class:"sttags"},[agl,opt,vol,h("span",{class:"pill "+p.mod,text:MOD[p.mod]})])]),when,where,who,
-    h("details",null,[h("summary",{text:"Exact wording"}),h("ul",{class:"src"},[h("li",null,[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,true)])])])]);
+  var body=[when,where,who,h("details",null,[h("summary",{text:"Exact wording"}),h("ul",{class:"src"},[h("li",null,[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,true)])])])],tog=null;
+  // Checklist steps are one line; "Details" opens where to go, timing and the exact wording. The first GTA step starts open.
+  if(num){var bid="sb-"+s.pid.replace(/[^A-Za-z0-9-]/g,"_"),open=s.pid in OPENSTEP?OPENSTEP[s.pid]:!!openDefault,bx=h("div",{class:"stbody2",id:bid},body);bx.hidden=!open;
+    tog=h("button",{class:"stx",type:"button","aria-expanded":String(open),"aria-controls":bid,on:{click:function(){var o=bx.hidden;bx.hidden=!o;OPENSTEP[s.pid]=o;tog.setAttribute("aria-expanded",String(o))}}},["Details"]);body=[bx]}
+  var art=h("article",{class:"el step simple m-"+p.mod+(num&&CHECK[s.pid]?" done":"")},[h("div",{class:"sthead"},[title,h("div",{class:"sttags"},[agl,opt,vol,h("span",{class:"pill "+p.mod,text:MOD[p.mod]}),tog])])].concat(body));
   return art}
 function updateProg(){var all=document.querySelectorAll(".checklist input[type=checkbox]"),n=0;all.forEach(function(c){if(c.checked)n++});var e=$("stepprog");if(e)e.textContent=n+" of "+all.length+" done"}
 function decRow(o){var d=o.d,seen={},provs=[];o.roles.forEach(function(r){if(!seen[r.pid]){seen[r.pid]=1;provs.push(r.prov)}});
@@ -638,11 +660,12 @@ function stepsView(list,decs){
   var linked={};list.forEach(function(s){if(s.dec&&DCTX[s.dec])linked[s.dec]=1});
   var pl=planSteps(list),you=pl.mine,ag=pl.ag;
   var da=decs.filter(function(o){return o.d.level==="agency"&&!linked[o.d.id]});
-  if(you.length){var num=0,groups=[];
+  {var num=1,groups=[],first=you.length?you[0].pid:null;
     STAGES.forEach(function(st){var g=you.filter(function(s){return s.stage===st[0]}),nt=st[0]==="start"?pl.notes:[];if(!g.length&&!nt.length)return;
-      groups.push(h("div",{class:"stage"},[h("h3",{class:"stagehd",text:st[1]}),g.length?h("ol",{class:"checklist",start:String(num+1)},g.map(function(s){num++;return h("li",null,[simpleStep(s,num,4)])})):null].concat(nt.map(noteLine))))});
+      groups.push(h("div",{class:"stage"},[h("h3",{class:"stagehd",text:st[1]}),g.length?h("ol",{class:"checklist",start:String(num+1)},g.map(function(s){num++;return h("li",null,[simpleStep(s,num,4,s.pid===first)])})):null].concat(nt.map(noteLine))))});
     out.push(h("section",{class:"sec"},[h("h2",{text:"Your checklist"}),
-      h("p",null,[h("span",{class:"stepprog",id:"stepprog","aria-live":"polite",text:you.filter(function(s){return CHECK[s.pid]}).length+" of "+you.length+" done"}),". In the order they happen. Tick each step as you go; each quotes the document."])].concat(groups)))}
+      h("p",null,[h("span",{class:"stepprog",id:"stepprog","aria-live":"polite",text:(you.filter(function(s){return CHECK[s.pid]}).length+(CHECK._rules?1:0))+" of "+(you.length+1)+" done"}),". In the order they happen. Tick each step as you go; open a step for where to go and the exact wording."]),
+      h("ol",{class:"checklist",start:"1"},[h("li",null,[toolStep()])])].concat(groups)))}
   var n=ag.length;
   if(n)out.push(h("details",{class:"agency sec"},[h("summary",null,[icon("building"),h("span",{text:"For your agency ("+n+")"})]),
     h("p",{text:"These are written for agencies. Ask your agency whether they apply to your project."+(da.some(function(o){return o.d.force})||ag.some(function(s){return s.note&&/voluntary/i.test(s.note)})?" The Horizons Innovation Lab sandbox ones apply only if your project is in the sandbox. Participation is voluntary.":"")}),
@@ -726,22 +749,37 @@ function signBanner(level){var st=signsNow().filter(function(x){return x.s.level
 var BLMAX=5,FULLPDF=false;
 function bottomLine(act,base){var out=[],seenP={},seenT={},all=act.concat(base);if(gated())return out;
   function topicOf(pid){for(var i=0;i<all.length;i++)if(sts(all[i]).some(function(s){return s.prov.some(function(q){return q.id===pid})}))return all[i].id;return null}
-  function add(p){if(out.length<BLMAX&&!seenP[p.id]){seenP[p.id]=1;out.push(p)}}
-  signsNow().forEach(function(x){var t=topicOf(x.s.prov.id);if(t)seenT[t]=1;add(x.s.prov)});
+  function add(p,t,sign){if(out.length<BLMAX&&!seenP[p.id]){seenP[p.id]=1;out.push({p:p,t:t,sign:!!sign})}}
+  signsNow().forEach(function(x){var t=topicOf(x.s.prov.id);if(t)seenT[t]=1;add(x.s.prov,x.s.title,true)});
   ["must_not","must"].forEach(function(m){act.forEach(function(e){if(seenT[e.id])return;var hit=null;
     sts(e).some(function(s){return s.prov.some(function(q){if(q.mod===m&&!seenP[q.id]){hit=q;return true}return false})});
-    if(hit){seenT[e.id]=1;add(hit)}})});
+    if(hit){seenT[e.id]=1;add(hit,e.title)}})});
   return out}
 var BLNONE="Your answers don’t add rules beyond the everyday ones; see What applies for those.",
     BLHOW="Exact quotes. This tool chose them: any rule behind a stop or Check first sign, then a “must not” and a “must” from the topics your answers added, one per topic.";
 function goLine(pid){editing=null;showResults=true;view="mod";tab="applies";render();
   var d=document.querySelector('#main details.st[data-pid="'+pid.replace(/"/g,"")+'"]');if(!d)return;
   d.open=true;d.classList.add("hl");d.scrollIntoView({block:"center"});d.querySelector("summary").focus({preventScroll:true})}
-function bottomView(list){
-  return h("section",{class:"bottom","aria-labelledby":"blh"},[h("h3",{id:"blh",text:"What this means for you"}),
-    list.length?h("ul",{class:"bl"},list.map(function(p){return h("li",null,[h("span",{class:"pill "+p.mod,text:MOD[p.mod]}),quote(p),
-      h("small",{class:"blcite",text:p.doc+" ("+cite(p)+")"}),h("button",{class:"link",type:"button",on:{click:function(){goLine(p.id)}}},["Show in What applies"])])})):h("p",{text:BLNONE}),
+// On screen each row is one line (pill + the tool's topic title); the exact quote opens on click.
+// Rules behind a sign are left out here: the sign above them already quotes them.
+function bottomView(list){var signs=list.some(function(x){return x.sign});list=list.filter(function(x){return !x.sign});
+  if(!list.length&&signs)return null;
+  return h("section",{class:"bottom","aria-labelledby":"blh"},[h("h2",{id:"blh",text:"What this means for you"}),
+    list.length?h("div",{class:"bl"},list.map(function(x){var p=x.p;return h("details",{class:"blrow"},[h("summary",null,[h("span",{class:"pill "+p.mod,text:MOD[p.mod]}),h("b",{class:"bltopic",text:x.t})]),
+      h("div",{class:"blbody"},[quote(p),h("small",{class:"blcite",text:p.doc+" ("+cite(p)+")"}),h("button",{class:"link",type:"button",on:{click:function(){goLine(p.id)}}},["Show in All rules"])])])})):h("p",{text:BLNONE}),
     list.length?h("p",{class:"gnote",text:BLHOW}):null])}
+// One line per sign at the top of the results; the Summary tab has the full wording.
+function signStrip(){var sg=signsNow();if(!sg.length)return null;
+  return h("div",{class:"strips"},["stop","check"].map(function(lv){var st=sg.filter(function(x){return x.s.level===lv});if(!st.length)return null;
+    return h("p",{class:"signstrip "+lv},[h("b",{text:(lv==="stop"?"Stop and check first: ":"Check first: ")}),st.map(function(x){return x.s.title}).join("; ")+" ",
+      h("button",{class:"link",type:"button",on:{click:function(){tab="summary";renderResults();var b=$("tab-summary");if(b)b.focus()}}},["See why"])])}))}
+function summaryView(act,base){var r=rulesNow(),out=[signBanner("stop"),signBanner("check")];
+  applicable().filter(function(q){var s=sel(q);return q.options.some(function(o){return o.not_sure&&s.indexOf(o.value)>=0})}).forEach(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];
+    out.push(h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm}))});
+  out.push(bottomView(bottomLine(act,base)));
+  out.push(h("section",{class:"sec sumrules","aria-labelledby":"srh"},[h("h2",{id:"srh",text:"Rules that apply to you ("+r.total+")"}),
+    h("ul",{class:"sumobl"},OBL.filter(function(o){return r.c[o[0]]}).map(function(o){return h("li",null,[h("button",{class:"link",type:"button",on:{click:function(){goObl(o[0])}}},[r.c[o[0]]+" "+o[1].toLowerCase()])])}))]));
+  return out}
 function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),bl=bottomLine(act,base),r=rulesNow(),fs=factorsNow(),sg=signsNow(),steps=stepsNow(act,base,ptrs);decsNow(act,base,ptrs);
   var lv=LV[levelOf(fs.reduce(function(n,x){return n+x.f.posts},0))];
   var answers=h("dl",null,[]);if(profile){answers.appendChild(h("dt",{text:"Your agency"}));answers.appendChild(h("dd",{text:profile.agency}))}
@@ -754,15 +792,16 @@ function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),bl=bottomL
   var pl=planSteps(steps),ri=0,nx=[];
   STAGES.forEach(function(st){var g=pl.mine.filter(function(s){return s.stage===st[0]});if(!g.length)return;
     nx.push(h("h3",{text:st[1]}));nx.push(h("ol",{start:String(ri+1)},g.map(function(s){ri++;return rli(s)})))});
+  nx.unshift(h("p",{text:"First: check your use against the "+r.total+" rules that apply to you (this tool’s suggestion, not a GTA requirement; they are listed in the All rules tab and the full PDF)."}));
   pl.notes.forEach(function(s){nx.push(h("p",{text:"Note: “"+s.prov.x+"” ("+cite(s.prov)+")"}))});
   if(pl.ag.length){nx.push(h("h3",{text:"For your agency"}));nx.push(h("ul",null,pl.ag.map(rli)))}
   var rep=h("section",{id:"report"},[h("h1",{text:"GTA AI Policy Check: your results"}),
     h("p",{class:"rmeta",text:"Printed "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+(META.updated?" · Page built "+META.updated.text:"")}),
     h("p",{class:"rmeta",text:"Proof of concept, not an official Georgia Technology Authority tool or legal advice."}),
     h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,
-    h("h2",{text:"What this means for you"})].concat(bl.length?[h("ul",{class:"blr"},bl.map(function(p){return h("li",null,[h("b",{text:MOD[p.mod]+": "}),"“"+p.x+"” ("+cite(p)+")"])}))]:[h("p",{text:BLNONE})])
+    h("h2",{text:"What this means for you"})].concat(bl.length?[h("ul",{class:"blr"},bl.map(function(x){var p=x.p;return h("li",null,[h("b",{text:MOD[p.mod]+": "}),"“"+p.x+"” ("+cite(p)+")"])}))]:[h("p",{text:BLNONE})])
     .concat([h("h2",{text:"Next steps"}),steps.length?h("div",null,nx):h("p",{text:"The documents give no next steps for what you described."})])
-    .concat(!FULLPDF?[h("p",{class:"rmeta",text:"Short version. For every rule that applies, with exact wording, tick “Include every rule with exact wording” before downloading, or see the What applies tab."})]:
+    .concat(!FULLPDF?[h("p",{class:"rmeta",text:"Short version. For every rule that applies, with exact wording, tick “Include every rule with exact wording” before downloading, or see the All rules tab."})]:
     [h("h2",{text:"What applies"})].concat(act.length?[h("h3",{text:"Because of your answers"})].concat(act.map(elCard)):[])
     .concat(ptrs.length?[h("h3",{text:"Check with your agency"})].concat(ptrs.map(ptrCard)):[]).concat([h("h3",{text:"Applies to every use"})]).concat(base.map(elCard)))
     .concat([h("p",{class:"closing",text:META.closing}),h("p",{class:"rmeta",text:"Citations give document, section and page; the GTA sources are linked from the What applies tab."})]));
@@ -799,16 +838,18 @@ function renderResults(){
     h("button",{class:"btn",type:"button",on:{click:function(){showResults=false;editing=null;render()}}},["Continue the questions"])]):null;
   var shareNote=SHARE_NOTE?h("p",{class:"confirm",text:SHARE_NOTE}):null;
   var ns=applicable().filter(function(q){var s=sel(q);return q.options.some(function(o){return o.not_sure&&s.indexOf(o.value)>=0})});
-  main.appendChild(h("div",{class:"card q"},[h("h2",{text:"What applies to this use",tabindex:"-1",id:"qh"}),shareNote,partial,
+  main.appendChild(h("div",{class:"card q rescard"},[h("h2",{text:"What applies to this use",tabindex:"-1",id:"qh"}),shareNote,partial,
     moreBox("mobans","Your answers ("+applicable().filter(function(q){return q.fact in facts}).length+")",[answersList()],"mobans"),
-    h("p",{class:"help",text:"Open any line to read its exact wording and where it comes from."})]
-    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([bottomView(bottomLine(act,base)),h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("button",{class:"btn ghost",type:"button",id:"sharebtn",on:{click:copyShare}},["Copy link to these answers"]),
-      fullChk(),h("small",{text:"The PDF opens your browser’s print window: choose “Save as PDF”. It is short unless you tick the box. The link reopens these answers; nothing is sent anywhere."})]),
-      h("div",{class:"sharebox",id:"sharebox",hidden:""},[h("p",{id:"sharemsg",class:"sharemsg"}),h("input",{id:"sharelink",type:"text",readonly:"","aria-label":"Link to these answers"})])])
+    signStrip(),ns.length?h("p",{class:"nsline",text:"You answered Not sure to "+ns.length+(ns.length===1?" question":" questions")+", so the results include what would apply if the answer is yes. The Summary tab says which."}):null,
+    h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("button",{class:"btn ghost",type:"button",id:"sharebtn",on:{click:copyShare}},["Copy link to these answers"]),
+      h("details",{class:"pdfopts",id:"pdfopts"},[h("summary",{text:"Options"}),fullChk(),h("small",{text:"The PDF opens your browser’s print window: choose “Save as PDF”. It is short unless you tick the box. The link reopens these answers; nothing is sent anywhere."})])]),
+      h("div",{class:"sharebox",id:"sharebox",hidden:""},[h("p",{id:"sharemsg",class:"sharemsg"}),h("input",{id:"sharelink",type:"text",readonly:"","aria-label":"Link to these answers"})])]
     .concat([tabBar(stepsNow(act,base,ptrs).length)]).concat(tab==="applies"?[viewBar()]:[])));
   placeInd();
   var pn=h("div",{role:"tabpanel",id:"tabpanel","aria-labelledby":"tab-"+tab});main.appendChild(pn);main=pn;
+  if(tab==="summary"){summaryView(act,base).forEach(function(n){if(n)main.appendChild(n)});closeOut(main);return;}
   if(tab==="steps"){stepsView(stepsNow(act,base,ptrs),decsNow(act,base,ptrs)).forEach(function(n){main.appendChild(n)});closeOut(main);return;}
+  main.appendChild(h("p",{class:"help",text:"Open any line to read its exact wording and where it comes from."}));
   (META.notes||[]).filter(function(n){return match(n.when,facts)}).forEach(function(n){
     main.appendChild(h("article",{class:"el ptr"},[h("p",{class:"do",text:"About other AI and AI agents"}),
       moreBox("note-"+n.id,"Read the note",[h("p",{text:n.text}),h("details",null,[h("summary",{text:"Sources ("+n.cites.length+")"}),h("ul",{class:"src"},n.cites.map(function(c){return h("li",{text:c})}))])])]))});
@@ -862,7 +903,7 @@ function goObl(m){editing=null;showResults=true;view="mod";tab="applies";render(
   var t=(m&&$("grp-"+m))||document.querySelector(".views");if(!t)return;
   t.scrollIntoView({block:"start"});var f=t.querySelector("h2")||t.querySelector('[aria-pressed="true"]');if(f)f.focus({preventScroll:true})}
 $("oblgo").addEventListener("click",function(){goObl(null)});
-function startOver(){facts={};editing=null;showResults=false;view="mod";tab="steps";CHECK={};SHARE_NOTE="";PENDING=null;
+function startOver(){facts={};editing=null;showResults=false;view="mod";tab="steps";CHECK={};OPENSTEP={};SHARE_NOTE="";PENDING=null;
   if(/(?:^#|&)a=/.test(location.hash)){try{history.replaceState(null,"",review?"#review":location.pathname+location.search)}catch(e){}}
   render()}
 $("restart").addEventListener("click",startOver);

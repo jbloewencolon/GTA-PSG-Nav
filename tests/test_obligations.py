@@ -83,7 +83,7 @@ async def main():
                 if head != f"{label} ({n})": bad.append(dict(legend=(label, n), landed_on=head))
             # every result page ends with Start over, which returns to the first question with the count at 0
             if rows or name == "no AI":
-                if name != "no AI": await pg.get_by_role("tab", name="What applies").click()
+                if name != "no AI": await pg.get_by_role("tab", name="All rules").click()
                 await pg.locator("#main button", has_text="Start over").click(); await pg.wait_for_timeout(60)
                 if await pg.inner_text("#qh") != "What kind of AI is it?" or await pg.inner_text("#obltotal") != "0":
                     bad.append("Start over did not return to the first question with 0 rules")
