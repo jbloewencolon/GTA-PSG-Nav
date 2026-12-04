@@ -182,4 +182,4 @@ Findings:
 - **The most a route can score without a sign is 4 posts**, and other AI tops out at 3.
 - **Cause:** three factors (personal data, decisions about people, buying) count towards posts *and* raise a stop sign, so the higher levels are almost always hidden behind a sign.
 
-Options (open, see `tasks.md`): show the level alongside a sign instead of replacing it; or stop counting the sign-raising factors towards posts, so the level only measures the remaining risk; or lower the cut-offs. Any change needs GTA sign-off, like the values themselves.
+**Update:** option 1 (show the level beneath the sign) is live as an experiment; the other options are held. Options (open, see `tasks.md`): show the level alongside a sign instead of replacing it; or stop counting the sign-raising factors towards posts, so the level only measures the remaining risk; or lower the cut-offs. Any change needs GTA sign-off, like the values themselves.

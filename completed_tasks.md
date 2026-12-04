@@ -108,3 +108,8 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Rewrote the explanation ("What guardrails mean"): what a guardrail is, how it differs from "Rules that apply to you", levels, and signs
 - [x] Audit of guardrail levels over 53,655 routes, recorded in AUDIT.md §10; decision added to tasks.md
 - [x] Tests updated (test_report, test_views, test_v2, test_multi); all 10 suites and the accessibility audit pass; screenshots regenerated
+
+## 2026-12-04: Guardrail levels beneath signs (experiment, option 1)
+- [x] When a stop or Check first sign shows, the level and posts appear beneath it (e.g. "Stop and check first" / "Extra · 7 posts"); the dot keeps the level's colour
+- [x] Explanation updated; test_score checks the line under the sign; options 2 and 3 held in tasks.md
+- [x] All 10 suites and the accessibility audit pass; screenshots regenerated

@@ -41,6 +41,7 @@ header.top p{margin:0;font-size:.9rem;max-width:60ch}
 .heat{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
 .heat h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 2px;font-weight:700}
 .level{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.1}
+.levelsub{margin-top:4px;font-weight:700;font-size:1rem;color:var(--ink)}
 .thermo{position:relative;height:30px;margin-top:14px}
 .thermo .bulb{position:absolute;left:calc((100% - 22px) * var(--tp,0));top:0;width:22px;height:22px;border-radius:50%;background:var(--fc,var(--b1));border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--ctl);transition:left .5s cubic-bezier(.3,1.2,.5,1),background .4s;z-index:1}
 .thermo .tube{position:absolute;left:11px;right:11px;top:6px;height:10px;border-radius:5px;border:1.5px solid var(--ctl);overflow:hidden}
@@ -373,7 +374,7 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
           </div>
           <div>
             <h2 id="guardh">Guardrails</h2><p class="gsub">How much extra care your use needs</p>
-            <div class="level" id="level">Baseline rules only · 0 posts</div>
+            <div class="level" id="level">Baseline rules only · 0 posts</div><div class="levelsub" id="levelsub" hidden></div>
           </div>
         </div>
         <div class="thermo" id="thermo" role="meter" aria-label="Guardrail posts" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
@@ -383,7 +384,7 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
             <div class="bands" aria-hidden="true"><span></span><span>Light</span><span>Standard</span><span>Extra</span></div>
         <ul class="stopwhy" id="stopwhy" hidden></ul>
         <ul class="drivers" id="drivers"></ul>
-        <details class="heatnote more"><summary>What guardrails mean</summary><p id="heatnote"><b>A guardrail is a sign that your use needs extra care</b>, beyond the everyday rules. Posts go up only for the situations the documents treat as higher-risk: personal or sensitive information (2 posts), a decision about a person (2), something the public sees or uses (1), buying or building an AI tool (1), AI content in an official document (1), and legal analysis or AI note-taking in meetings (1). A Not sure answer counts as yes.</p><p><b>How it differs from “Rules that apply to you”:</b> that number counts every rule that applies, and most rules apply to every use, so a long list doesn’t mean a risky use. Guardrails ask a different question: not how many rules, but how careful you need to be.</p><p>Levels: Baseline rules only (0 posts), Light (1–2), Standard (3–4), Extra (5 or more). When the documents require approval or a review first, a red stop or amber Check first sign takes the place of the level. These values are this tool’s, not GTA’s.</p></details>
+        <details class="heatnote more"><summary>What guardrails mean</summary><p id="heatnote"><b>A guardrail is a sign that your use needs extra care</b>, beyond the everyday rules. Posts go up only for the situations the documents treat as higher-risk: personal or sensitive information (2 posts), a decision about a person (2), something the public sees or uses (1), buying or building an AI tool (1), AI content in an official document (1), and legal analysis or AI note-taking in meetings (1). A Not sure answer counts as yes.</p><p><b>How it differs from “Rules that apply to you”:</b> that number counts every rule that applies, and most rules apply to every use, so a long list doesn’t mean a risky use. Guardrails ask a different question: not how many rules, but how careful you need to be.</p><p>Levels: Baseline rules only (0 posts), Light (1–2), Standard (3–4), Extra (5 or more). When the documents require approval or a review first, a red stop or amber Check first sign appears too, with the level shown beneath it. These values are this tool’s, not GTA’s.</p></details>
       </section>
       <section class="card obl" aria-labelledby="oblh">
         <h2 id="oblh" class="railh">Rules that apply to you</h2>
@@ -481,10 +482,11 @@ function renderRail(){
   var n=Math.min(total,5);GPOSTS.forEach(function(p){p[1].classList.toggle("on",p[0]<n)});GBEAMS.forEach(function(b){b[1].classList.toggle("on",b[0]<n-1)});
   var tints=["var(--sunk)","color-mix(in srgb,var(--b2) 14%,var(--sunk))","color-mix(in srgb,var(--b3) 16%,var(--sunk))","color-mix(in srgb,var(--b4) 18%,var(--sunk))"];
   var BC=["var(--b1)","var(--b2)","var(--b3)","var(--b4)"];
-  $("gbox").closest(".card").style.setProperty("--fc",mode?"var(--"+mode+")":BC[lv]);
+  $("gbox").closest(".card").style.setProperty("--fc",BC[lv]);  // the dot always shows the level; the sign has its own colour
   var gb=$("gbox");gb.style.setProperty("--fbg",mode?"var(--"+mode+"-bg)":tints[lv]);gb.classList.toggle("stop",mode==="stop");gb.classList.toggle("check",mode==="check");
   var said=LV[lv]+" · "+total+(total===1?" post":" posts"),head=mode==="stop"?"Stop and check first":mode==="check"?"Check first":"";
   var lvl=$("level");lvl.textContent=head||said;lvl.className="level"+(mode?" "+mode:"");
+  var sub=$("levelsub");sub.textContent=mode?said:"";sub.hidden=!mode;
   var sw=$("stopwhy");sw.textContent="";sw.hidden=!mode;sw.className="stopwhy"+(mode==="check"?" check":"");
   sg.forEach(function(x){sw.appendChild(h("li",null,[x.s.title,h("small",{text:cite(x.s.prov)+(x.ns?" · you answered Not sure":"")})]))});
   var news=(head?head+": "+sg.map(function(x){return x.s.title}).join("; ")+". ":"")+rr.total+" rules apply to you ("+rr.c.must+" must, "+rr.c.must_not+" must not). Guardrails now "+said+".";

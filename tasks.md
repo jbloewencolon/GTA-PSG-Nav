@@ -26,4 +26,4 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 - [ ] Replace the free-text agency box with the approved pick list (needed before collecting data)
 
 ## Guardrail levels (from the 2026-12-04 audit, AUDIT.md §10)
-- [ ] 🔏 Decide how levels and signs relate: "Extra" is never shown and "Standard" appears on under 1% of routes, because stop / Check first signs replace the level. Options: show the level alongside the sign; don't count sign-raising factors towards posts; or lower the cut-offs
+- [ ] 🔏 Option 1 is live as an experiment (level shown under the sign). Still to decide with GTA; options 2 and 3 held for later. Decide how levels and signs relate: "Extra" is never shown and "Standard" appears on under 1% of routes, because stop / Check first signs replace the level. Options: show the level alongside the sign; don't count sign-raising factors towards posts; or lower the cut-offs

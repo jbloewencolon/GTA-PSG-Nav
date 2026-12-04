@@ -158,13 +158,15 @@ async def part2():
             mode = "stop" if stops else "check" if checks else ""
             exp = "Stop and check first" if stops else "Check first" if checks else f"{LV[level(n)]} · {posts_label(n)}"
             got = await pg.inner_text("#level")
+            sub = (await pg.inner_text("#levelsub")).strip() if await pg.locator("#levelsub").is_visible() else ""
+            want_sub = f"{LV[level(n)]} · {posts_label(n)}" if mode else ""
             why = await pg.locator("#stopwhy li").count()
             red = await pg.locator(".stopban:not(.check) .sreason").count()
             amber = await pg.locator(".stopban.check .sreason").count()
             reasons = await pg.locator("#drivers li").count()
             sign_ok = await pg.locator(f"#gbox.{mode}").count() == 1 if mode else await pg.locator("#gbox.stop, #gbox.check").count() == 0
             vt = await pg.get_attribute("#thermo", "aria-valuetext")
-            good = (got == exp and why == len(signs) and red == len(stops) and amber == len(checks) and sign_ok
+            good = (got == exp and sub == want_sub and why == len(signs) and red == len(stops) and amber == len(checks) and sign_ok
                     and vt == f"{LV[level(n)]} guardrails, {posts_label(n)}" and (reasons > 0) == (n > 0) and not errs)
             ok &= good
             print(f"{name}: page {got!r} expected {exp!r} | posts {n} | reasons {reasons} | signs {why}/{len(signs)} red {red} amber {amber} | {'PASS' if good else 'FAIL'} {errs}")
