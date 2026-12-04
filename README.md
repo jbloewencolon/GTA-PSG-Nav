@@ -21,8 +21,8 @@ Answer up to seven questions about how you plan to use an AI tool, and see which
 | Your rules and guardrails, as you answer | A red stop when GTA approval is required |
 |---|---|
 | ![Results with "Rules that apply to you" (68, split by Must, Must not, Should, Should not, May) and Standard guardrails](docs/images/02-results-guardrails.png) | ![Stop and check first banner quoting SS-25-001 1.3 on personal data](docs/images/03-stop-sign.png) |
-| **An amber Check first for other AI** | **Next steps, with who decides** |
-| ![Check first banner quoting PS-23-001 and SS-23-002 for a non-generative AI tool](docs/images/04-check-first.png) | ![Next steps tab: request routes with links and who decides](docs/images/07-next-steps.png) |
+| **An amber Check first for other AI** | **Next steps as a checklist** |
+| ![Check first banner quoting PS-23-001 and SS-23-002 for a non-generative AI tool](docs/images/04-check-first.png) | ![Next steps tab: a numbered checklist of request routes with links](docs/images/07-next-steps.png) |
 
 More in [`docs/images/`](docs/images/): the title screen, the question flow, exact wording with citations, results grouped by obligation, dark mode and a phone view. Screenshots are 3200×1800 (phone: 1170×2532), for slides as well as this page.
 
@@ -40,10 +40,10 @@ The tool is one static page (`site/index.html`) that loads `site/data.json` in t
   - **Amber Check first:** a review or authorization is required first. With other AI, this covers buying (PS-23-001) and personal data (SS-23-002 §6).
 
   The source wording appears at the top of the results.
-- **Results open on Next steps:** a numbered checklist you can tick as you go (ticks last for the visit), with any contact or link the documents give and who decides. **Download PDF** opens the browser's print window to save a report of your answers, a summary, next steps and everything that applies with exact wording.
+- **Results open on Next steps:** a numbered checklist you can tick as you go (ticks last for the visit), with any contact or link the documents give. Who decides each step is shown in review mode. **Download PDF** opens the browser's print window to save a report of your answers, a summary, next steps and everything that applies with exact wording.
 - **What applies:** grouped by obligation (Must / Should / May) by default, or by topic, document type or document. Each obligation is one collapsed line (its Must / Should / … label and the requirement in bold); open it for the exact quote, with the document, identifier, section, page, modal verb as written, effective date and, where known, the date the copy was captured. The page also flags where the documents disagree or leave something open.
 - Decisions and steps written for agencies sit in a closed "For your agency" panel on Next steps.
-- **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with the modal verb as written, analyst notes, unresolved references and conflicts.
+- **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with who decides each step, the decisions,  the modal verb as written, analyst notes, unresolved references and conflicts.
 - **Accessible and printable:** keyboard and screen-reader support, automated WCAG 2.1 AA checks in CI (contrast, target size, reflow), light and dark themes, reduced motion, phone layouts, and a print style that expands every quotation.
 
 ## The proposed Georgia build

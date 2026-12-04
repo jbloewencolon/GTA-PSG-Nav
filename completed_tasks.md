@@ -114,3 +114,8 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Explanation updated; test_score checks the line under the sign; options 2 and 3 held in tasks.md
 - [x] All 10 suites and the accessibility audit pass; screenshots regenerated
 - [x] pages.yml: per-attempt artifact name, so re-running a failed deploy works (a re-run had failed with two 'github-pages' artifacts)
+
+## 2026-12-04: "Who decides" only in review mode
+- [x] Removed "Decides" / "Who decides" lines from step cards, the "Who makes the call" section and the agency decision rows from the regular view, and "Decides" from the PDF unless review mode is on
+- [x] Steps with no named place still say "Where: the documents do not say."
+- [x] test_employee checks the regular view has no decides wording; test_decisions confirms review mode still shows it; all suites and the accessibility audit pass

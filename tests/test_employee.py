@@ -74,11 +74,14 @@ async def main():
                 rsrc += await r.locator("ul.src cite").count() > 0
             st = {"The documents name who decides.": "named", "The documents name different people for this.": "documents_disagree", "The documents do not say who decides.": "not_named"}
             exp_rows = {k: st[v[0]] for k, v in exp.items() if k not in linked}
-            leaks = await pg.locator(".step.simple .snote, .step.simple .mw, details.flags, .step.dec").count()
+            leaks = await pg.locator(".step.simple .snote, .step.simple .mw, details.flags, .step.dec, .decrow").count()
+            # who decides is review-only: no "Decides" / "Who decides" wording in the employee view
+            decides = await pg.evaluate("[...document.querySelectorAll('#main .who, #main h2')].filter(e=>/decides|makes the call/i.test(e.textContent)).length")
+            exp_rows = {}
             agency = (await pg.locator("details.agency > summary").text_content()) if await pg.locator("details.agency").count() else "no agency panel"
-            good = (sorted(titles) == sorted(s["title"] for s in steps) and ev == n and got == exp_rows and rsrc == rn and leaks == 0 and not errs)
+            good = (sorted(titles) == sorted(s["title"] for s in steps) and ev == n and got == exp_rows and rsrc == rn and leaks == 0 and decides == 0 and not errs)
             ok &= good
-            print(f"{name}: steps {n}/{len(steps)}, all with exact wording and modal as written: {ev == n} | decision rows {rn}/{len(exp_rows)} with sources {rsrc} (+{len(linked)} shown on step cards) | review-only items visible {leaks} | {agency.strip()} | {'PASS' if good else 'FAIL'} {errs}")
+            print(f"{name}: steps {n}/{len(steps)}, all with exact wording and modal as written: {ev == n} | decision rows {rn}/{len(exp_rows)} with sources {rsrc} (+{len(linked)} shown on step cards) | review-only items visible {leaks}, decides wording {decides} | {agency.strip()} | {'PASS' if good else 'FAIL'} {errs}")
             if got != exp_rows: print("   DIFF", got, exp_rows)
             await pg.close()
         await b.close()
