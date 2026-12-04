@@ -144,11 +144,11 @@ async def part2():
             ptrs = set(await pg.locator("#main article.el.ptr .stsum").all_inner_texts())
             rail = await pg.inner_text("#answers")
             await pg.locator("#tab-steps").click()
-            steps = set(await pg.locator("#main article h3").all_text_contents())
+            steps = set(await pg.locator("#main article .sthead :is(h3,h4)").all_text_contents())
             exp = union_of_singles(prune(facts)) if facts["F_TASK"] != ["not_sure"] else shown(prune(facts))
             exp_titles = {e["title"] for e in EL if e["id"] in exp["el"]}
             exp_ptrs = {q["pointer"] for q in PT if q["id"] in exp["pt"]}
-            exp_steps = {s["title"] for s in STEPS if s["pid"] in exp["steps"]}
+            exp_steps = {s["title"] for s in STEPS if s["pid"] in exp["steps"] and not s.get("as_note")}
             good = (titles == exp_titles and ptrs == exp_ptrs and exp_steps <= steps and pressed == len(facts["F_TASK"])
                     and hint == "Select all that apply." and help_ok and focus_ok and not errs)
             ok &= good

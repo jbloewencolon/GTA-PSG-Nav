@@ -35,10 +35,10 @@ async def main():
                 else: await pg.locator(".opt", has_text=c).first.click(); await adv(pg)
                 if await pg.locator("text=Continue").count() and c == ".ns": await pg.locator("text=Continue").click()
             await pg.wait_for_selector(".closing")
-            ids = shown_ids(facts); exp = [s for s in STEPS if s["pid"] in ids]
+            ids = shown_ids(facts); exp = [s for s in STEPS if s["pid"] in ids and not s.get("as_note")]
             await pg.locator("#tab-steps").click()
             n = await pg.locator(".step:not(.dec)").count()
-            titles = await pg.locator(".step:not(.dec) h3").all_text_contents()
+            titles = await pg.locator(".step:not(.dec) .sthead :is(h3,h4)").all_text_contents()
             good = n == len(exp) and sorted(titles) == sorted(s["title"] for s in exp) and not errs; ok &= good
             print(f"{name}: steps {n} expected {len(exp)} | {'PASS' if good else 'FAIL'} | risk {await pg.inner_text('#level')} | {titles} {errs}")
             await pg.screenshot(path=f"{ROOT}/tests/screenshots/v4_{name}.png")

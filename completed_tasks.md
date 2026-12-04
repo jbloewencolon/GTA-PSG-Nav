@@ -119,3 +119,28 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Removed "Decides" / "Who decides" lines from step cards, the "Who makes the call" section and the agency decision rows from the regular view, and "Decides" from the PDF unless review mode is on
 - [x] Steps with no named place still say "Where: the documents do not say."
 - [x] test_employee checks the regular view has no decides wording; test_decisions confirms review mode still shows it; all suites and the accessibility audit pass
+- [x] Simulated user testing across 9 stakeholders (docs/user_testing.md); recommendations added to tasks.md
+
+## 2026-12-04: Improvement plan, Phase 1 (checklist that fits the person)
+- [x] Each step has a stage and, where the documents state it, timing words (asserted verbatim in gen_site.py)
+- [x] Checklist grouped by stage, then Must → Should → Optional; continuous numbering; "Optional" tags on May steps
+- [x] Buyers get the procurement steps in their checklist, labelled "Usually your agency's step" (procurement officer: 0 → 2 steps for other AI, 3 for GenAI)
+- [x] Personal-email exception shown as a quoted note, not a step; PDF next steps use the same order and stages
+- [x] New tests/test_personas.py (7 scenarios, in CI); stage grouping recorded for GTA (questions_for_gta.md §6)
+- [x] All 11 suites and the accessibility audit pass; rebuild reproducible; screenshots regenerated
+
+## 2026-12-04: Improvement plan Phase 2 — share and cite
+- [x] "Copy link to these answers" beside Download PDF: answers go in the address after `#` (`#a=TYPE.generative~TASK.coding+legal~…&v=<content date>`), works with `#review`; copies with the clipboard, with a read-only box and spoken status as the fallback
+- [x] The link never holds the agency or email; opening it shows the title screen with a note that it carries someone's answers, then goes straight to the same results; the answers are then removed from the address
+- [x] Links are checked against the question options; unknown values are reset with a note ("made with an older version of this tool, so some answers were reset"); Start over clears the link
+- [x] Source links say "Open the GTA source (PDF), see page N" (2025 PDFs) or "Open the GTA source page, see section “…”" (web pages), on screen and in the PDF
+- [x] `tests/test_personas.py`: share-link round trip in a fresh browser for all 7 scenarios (same rule count, signs and checklist; no agency or email in the link), an old-version link note, and page/section text on every source link
+- [x] All 11 suites and the accessibility gate pass; screenshots, README and CLAUDE.md updated
+
+## 2026-12-04: Improvement plan Phase 3 — bottom line and short PDF
+- [x] "What this means for you" at the top of the results (both tabs): up to 5 exact quotes (sign provisions, then the first Must not, then the first Must from each topic the answers added; one per topic), each with its pill, citation and a "Show in What applies" link that opens and highlights the line
+- [x] Selection rule recorded for GTA (docs/questions_for_gta.md §7)
+- [x] Short PDF by default (answers, summary, the quotes, checklist by stage): 2,500–5,500 characters across the seven scenarios, down from 57,000–120,000; "Include every rule with exact wording" adds the full list
+- [x] Tests: bottom-line quotes checked word for word against data.json, short PDF under 8,000 characters and full PDF complete (test_personas.py); short/full PDF and the highlight link (test_report.py)
+- [x] All 11 suites and the accessibility gate pass; screenshots, README and CLAUDE.md updated
+

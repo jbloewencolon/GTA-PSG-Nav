@@ -40,7 +40,11 @@ The tool is one static page (`site/index.html`) that loads `site/data.json` in t
   - **Amber Check first:** a review or authorization is required first. With other AI, this covers buying (PS-23-001) and personal data (SS-23-002 §6).
 
   The source wording appears at the top of the results.
-- **Results open on Next steps:** a numbered checklist you can tick as you go (ticks last for the visit), with any contact or link the documents give. Who decides each step is shown in review mode. **Download PDF** opens the browser's print window to save a report of your answers, a summary, next steps and everything that applies with exact wording.
+- **Results open on Next steps:** a numbered checklist grouped by stage (before you start, before you buy, before entering personal data, while building, if something goes wrong), Must before Should before Optional, with the documents' own timing words ("approved in advance", "prior to procurement"…). Buyers also get the procurement steps, labelled "Usually your agency's step". Ticks last for the visit; with any contact or link the documents give. Who decides each step is shown in review mode. **Download PDF** opens the browser's print window to save a report of your answers, a summary, next steps and everything that applies with exact wording.
+- **What this means for you:** up to five exact quotes at the top of the results: the rule behind any stop or Check first sign, then a "must not" and a "must" from each topic your answers added. Each has its citation and a link that opens the line in What applies. The choice of lines is the tool's (recorded for GTA in `docs/questions_for_gta.md` §7).
+- **Short PDF by default:** answers, summary, the quotes above and the checklist, in about 1–2 pages. Tick "Include every rule with exact wording" to add the full list.
+- **Copy link to these answers:** puts the answers in the page address after `#` (for example `#a=TYPE.generative~TASK.coding~ROLE.use_only…`), which browsers never send to a server. The link never holds the agency or email. Whoever opens it still enters their agency on the title screen, which tells them the link carries someone's answers, and then lands on the same results. Answers this version doesn't recognise are reset, with a note.
+- **Source links say where to look:** "Open the GTA source (PDF), see page N" for the 2025 PDF documents, and "Open the GTA source page, see section “…”" for the web-page sources, on screen and in the PDF.
 - **What applies:** grouped by obligation (Must / Should / May) by default, or by topic, document type or document. Each obligation is one collapsed line (its Must / Should / … label and the requirement in bold); open it for the exact quote, with the document, identifier, section, page, modal verb as written, effective date and, where known, the date the copy was captured. The page also flags where the documents disagree or leave something open.
 - Decisions and steps written for agencies sit in a closed "For your agency" panel on Next steps.
 - **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with who decides each step, the decisions, the modal verb as written, analyst notes, unresolved references and conflicts.
@@ -160,6 +164,7 @@ Each suite prints one line per route ending in `PASS` or `FAIL`, and exits with 
 | Suite | Checks |
 |---|---|
 | `test_intro.py` | Title screen: validation and focus, saving, "Forget my details", Start over, blocked storage, and that no request leaves the site |
+| `test_personas.py` | The seven user-testing scenarios as acceptance tests (stages in order, buyer steps, timing words, Optional tags, notes), the share-link round trip, page or section text on source links, verbatim bottom-line quotes and the short PDF size |
 | `test_report.py` | Next steps is the default checklist, What applies lines are collapsed, and Download PDF builds the report (answers, summary, next steps, exact wording) |
 | `test_obligations.py` | "Rules that apply to you": 0 before answering, recalculated from the data after every answer, each legend row lands on a matching section, and Start over (4 routes) |
 | `test_score.py` | Guardrails and signs against an independent calculation over 53,656 routes, then 11 routes in the page |
@@ -238,6 +243,8 @@ The step that produced `data/stage1_inventory.json` from the PDFs is not in the 
 - [AUDIT.md](AUDIT.md): the audit that started this work (policy, data, scoring, UX, accessibility and engineering), with status notes
 - [docs/questions_for_gta.md](docs/questions_for_gta.md): questions for GTA, including which documents are current, the 2025 links, guardrail values, sign wording and modal readings
 - [docs/backend_plan.md](docs/backend_plan.md): proposed Azure backend for usage data and trends
+- [docs/user_testing.md](docs/user_testing.md): simulated user testing by stakeholder, with prioritised recommendations
+- [docs/improvement_plan.md](docs/improvement_plan.md): phased plan for those recommendations
 - [tasks.md](tasks.md) and [completed_tasks.md](completed_tasks.md): open and finished work
 
 ## Contributing

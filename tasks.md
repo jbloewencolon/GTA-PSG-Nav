@@ -27,3 +27,15 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 
 ## Guardrail levels (from the 2026-12-04 audit, AUDIT.md §10)
 - [ ] 🔏 Option 1 is live as an experiment (level shown under the sign). Still to decide with GTA; options 2 and 3 held for later. Decide how levels and signs relate: "Extra" is never shown and "Standard" appears on under 1% of routes, because stop / Check first signs replace the level. Options: show the level alongside the sign; don't count sign-raising factors towards posts; or lower the cut-offs
+
+## Improvement plan (docs/improvement_plan.md, from user testing)
+### Phase 1: checklist that fits the person: done 2026-12-04 (see completed_tasks.md)
+- [ ] 🔏 GTA to confirm the stage grouping and buyer steps (docs/questions_for_gta.md §6)
+### Phase 2: share and cite: done 2026-12-04 (see completed_tasks.md)
+### Phase 3: bottom line and short PDF: done 2026-12-04 (see completed_tasks.md)
+- [ ] 🔏 GTA to confirm the quote-selection rule (docs/questions_for_gta.md §7)
+### Phase 4: agency mode (later)
+- [ ] 🔏 Design and test "answering for my agency or project"
+### Parked
+- [ ] "Report a problem" link: waits for a GTA owner
+- [ ] Usage dashboard: backend plan phase A
