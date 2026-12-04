@@ -352,6 +352,9 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
 .bl .qt{margin:6px 0 4px}.bl .blcite{display:block;color:var(--muted);font-size:.8rem}.bl .link{min-height:44px;padding:0}.bottom .gnote{margin:8px 0 0}
 .rescard h2#qh{margin-bottom:10px}
 .strips{display:grid;gap:6px;margin:0 0 12px}.signstrip{margin:0;padding:8px 12px;border-radius:8px;border-left:4px solid var(--stop);background:var(--stop-bg);font-size:.92rem;color:var(--ink)}
+/* three tabs on narrow screens: tighter labels, and the bar scrolls itself rather than widening the page */
+.grid>main{min-width:0}
+@media (max-width:400px){.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs::after{bottom:0}.tabs button{padding:8px 8px;font-size:.92rem}}
 .signstrip.check{border-left-color:var(--check);background:var(--check-bg)}.signstrip .link{min-height:44px;margin:-8px 0;padding:0 4px;font-size:.92rem}
 .nsline{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
 .pdfopts{position:relative}.pdfopts>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
