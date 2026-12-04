@@ -154,3 +154,7 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] PDF Options (the "Include every rule" box and help text) folded into one control
 - [x] Checklist now starts at 634 px (phone 1,015 px); all 11 suites and the accessibility gate pass; tests, screenshots, README and CLAUDE.md updated
 
+## 2026-12-04: Deployment and CI failures after the results redesign
+- [x] CI's accessibility gate failed at 320 px: the three tab labels (with CI's wider fonts) forced the main column to 330 px. Fixed with tighter tabs on narrow screens, a tab bar that scrolls itself, and `min-width:0` on the main column; checked with wide fallback fonts
+- [x] Pages deploys of `4cf1eb4` failed inside GitHub's Pages service ("Deployment failed, try again later") although the upload was normal (63 KB, one file). The previous deploy, with the same workflow, succeeded. `pages.yml` now waits 90 seconds and retries once with the same upload
+
