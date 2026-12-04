@@ -238,6 +238,7 @@ The step that produced `data/stage1_inventory.json` from the PDFs is not in the 
 - [AUDIT.md](AUDIT.md): the audit that started this work (policy, data, scoring, UX, accessibility and engineering), with status notes
 - [docs/questions_for_gta.md](docs/questions_for_gta.md): questions for GTA, including which documents are current, the 2025 links, guardrail values, sign wording and modal readings
 - [docs/backend_plan.md](docs/backend_plan.md): proposed Azure backend for usage data and trends
+- [docs/user_testing.md](docs/user_testing.md): simulated user testing by stakeholder, with prioritised recommendations
 - [tasks.md](tasks.md) and [completed_tasks.md](completed_tasks.md): open and finished work
 
 ## Contributing

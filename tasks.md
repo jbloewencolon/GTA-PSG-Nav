@@ -27,3 +27,13 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 
 ## Guardrail levels (from the 2026-12-04 audit, AUDIT.md §10)
 - [ ] 🔏 Option 1 is live as an experiment (level shown under the sign). Still to decide with GTA; options 2 and 3 held for later. Decide how levels and signs relate: "Extra" is never shown and "Standard" appears on under 1% of routes, because stop / Check first signs replace the level. Options: show the level alongside the sign; don't count sign-raising factors towards posts; or lower the cut-offs
+
+## From simulated user testing (docs/user_testing.md, 2026-12-04)
+- [ ] 🔏 "What this means for you": 2–5 plain lines at the top of the results from triggered must / must-not lines and signs
+- [ ] Procurement steps in the buyer's checklist when they answer "buying" (procurement officer currently gets an empty checklist)
+- [ ] Order the checklist Must → Should → optional (May, labelled); show the personal-email exception as information
+- [ ] Short PDF (1–2 pages) with the full rule list as an optional appendix
+- [ ] Show the documents' timing words on steps; order steps by when they must happen
+- [ ] Shareable link that reopens the same answers (in the address; nothing sent)
+- [ ] 🔏 Agency mode ("answering for my agency or project") leading with agency duties
+- [ ] Source links open at the cited page (#page=N); "report a problem" link once GTA names an owner

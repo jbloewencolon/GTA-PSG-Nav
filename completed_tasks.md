@@ -119,3 +119,4 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Removed "Decides" / "Who decides" lines from step cards, the "Who makes the call" section and the agency decision rows from the regular view, and "Decides" from the PDF unless review mode is on
 - [x] Steps with no named place still say "Where: the documents do not say."
 - [x] test_employee checks the regular view has no decides wording; test_decisions confirms review mode still shows it; all suites and the accessibility audit pass
+- [x] Simulated user testing across 9 stakeholders (docs/user_testing.md); recommendations added to tasks.md
