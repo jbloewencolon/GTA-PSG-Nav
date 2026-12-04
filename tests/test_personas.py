@@ -1,6 +1,8 @@
 """Acceptance tests from simulated user testing (docs/user_testing.md, docs/improvement_plan.md).
 Replays the seven stakeholder scenarios and checks what each person's results must show.
 Phase 1: checklist by stage, Must > Should > Optional, buyer procurement steps, timing words, notes.
+Phase 2: "Copy link to these answers" reopens the same results in a fresh browser (no agency or email in the
+link); an unrecognised answer in a link is reset with a note; source links say "see page N" or "see section".
 Needs the site served on localhost:8765.
 """
 import asyncio, json, os, sys
@@ -71,10 +73,40 @@ async def main():
             if want.get("first_not_optional") and steps and "Optional" in steps[0]["tags"]: bad.append("first step is optional")
             has_note = any(g["notes"] for g in data)
             if has_note == bool(want.get("no_note")): bad.append("personal-email note " + ("shown for other AI" if has_note else "missing"))
+            # ---- Phase 2: share link round trip in a fresh browser context
+            async def snap(q):
+                return await q.evaluate("""()=>({total:document.querySelector('#obltotal').textContent,
+                  signs:[...document.querySelectorAll('.stopban .sreason')].map(e=>e.textContent),
+                  steps:[...document.querySelectorAll('.checklist .step .sthead h4')].map(e=>e.textContent)})""")
+            before = await snap(pg)
+            await pg.click("#sharebtn"); link = await pg.input_value("#sharelink")
+            if "#" not in link or "a=" not in link: bad.append(f"bad link {link}")
+            if "Persona" in link or "@" in link or "agency" in link.lower(): bad.append("link carries agency or email")
+            ctx = await b.new_context(viewport={"width": 1280, "height": 900}); p2 = await ctx.new_page()
+            p2.on("pageerror", lambda e: errs.append(str(e)))
+            await p2.goto(link)
+            if not await p2.locator("#intro .confirm, .intro .confirm").count() and "includes someone" not in await p2.inner_text("body"): bad.append("title screen lacks shared-answers note")
+            await p2.fill("#agency", "Other agency"); await p2.click("#start"); await p2.wait_for_selector(".closing")
+            after = await snap(p2)
+            if after != before: bad.append(f"round trip differs {before} vs {after}")
+            if "a=" in p2.url: bad.append("answers left in the address")
+            await ctx.close()
             good = not bad and not errs
             ok &= good
             print(f"{name}: {len(steps)} steps in {len(stages)} stages | first: {steps[0]['title'] if steps else '-'} | {'PASS' if good else 'FAIL'} {bad} {errs}")
             await pg.close()
+        # ---- Phase 2: a link with an unknown answer is reset with a note; source links name a page or section
+        pg = await b.new_page(viewport={"width": 1280, "height": 900}); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto("http://localhost:8765/index.html#a=TYPE.generative~TASK.coding+retired_task~ROLE.use_only~PRODUCT.none~DATA.no~DECISION.no&v=2020-01-01")
+        await pg.fill("#agency", "Persona agency"); await pg.click("#start"); await pg.wait_for_selector(".closing")
+        body = await pg.inner_text("#main")
+        note = "older version" in body and "some answers were reset" in body
+        await pg.get_by_role("tab", name="What applies").click()
+        texts = await pg.locator("#main a.srcl").all_text_contents()
+        cite = bool(texts) and all("see page" in t or "see section" in t for t in texts)
+        good = note and cite and not errs; ok &= good
+        print(f"old link note {note} | {len(texts)} source links name a page or section {cite} | {'PASS' if good else 'FAIL'} {errs}")
         await b.close()
     print("ALL PASS" if ok else "FAILED")
     sys.exit(0 if ok else 1)

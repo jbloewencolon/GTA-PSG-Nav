@@ -128,3 +128,11 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Personal-email exception shown as a quoted note, not a step; PDF next steps use the same order and stages
 - [x] New tests/test_personas.py (7 scenarios, in CI); stage grouping recorded for GTA (questions_for_gta.md §6)
 - [x] All 11 suites and the accessibility audit pass; rebuild reproducible; screenshots regenerated
+
+## 2026-12-04: Improvement plan Phase 2 — share and cite
+- [x] "Copy link to these answers" beside Download PDF: answers go in the address after `#` (`#a=TYPE.generative~TASK.coding+legal~…&v=<content date>`), works with `#review`; copies with the clipboard, with a read-only box and spoken status as the fallback
+- [x] The link never holds the agency or email; opening it shows the title screen with a note that it carries someone's answers, then goes straight to the same results; the answers are then removed from the address
+- [x] Links are checked against the question options; unknown values are reset with a note ("made with an older version of this tool, so some answers were reset"); Start over clears the link
+- [x] Source links say "Open the GTA source (PDF), see page N" (2025 PDFs) or "Open the GTA source page, see section “…”" (web pages), on screen and in the PDF
+- [x] `tests/test_personas.py`: share-link round trip in a fresh browser for all 7 scenarios (same rule count, signs and checklist; no agency or email in the link), an old-version link note, and page/section text on every source link
+- [x] All 11 suites and the accessibility gate pass; screenshots, README and CLAUDE.md updated

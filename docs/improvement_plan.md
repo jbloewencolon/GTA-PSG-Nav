@@ -1,6 +1,6 @@
 # Improvement plan: from simulated user testing
 
-**Date:** 2026-12-04 · **Source:** [user_testing.md](user_testing.md) · **Status:** proposed, awaiting your go-ahead
+**Date:** 2026-12-04 · **Source:** [user_testing.md](user_testing.md) · **Status:** Phases 1 and 2 done (2026-12-04); Phase 3 next
 
 ## Decisions already made
 

@@ -31,9 +31,7 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 ## Improvement plan (docs/improvement_plan.md, from user testing)
 ### Phase 1: checklist that fits the person: done 2026-12-04 (see completed_tasks.md)
 - [ ] 🔏 GTA to confirm the stage grouping and buyer steps (docs/questions_for_gta.md §6)
-### Phase 2: share and cite
-- [ ] "Copy link to these answers" (#a=…, no agency or email; restores results)
-- [ ] "see page N" beside each GTA source link
+### Phase 2: share and cite: done 2026-12-04 (see completed_tasks.md)
 ### Phase 3: bottom line and short PDF
 - [ ] 🔏 "What this means for you": up to 5 exact quotes (signs → triggered Must not → Must); selection rule recorded for GTA
 - [ ] Short PDF by default; "Include every rule with exact wording" for the full report
@@ -43,4 +41,4 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 - [ ] "Report a problem" link: waits for a GTA owner
 - [ ] Usage dashboard: backend plan phase A
 ### Verification
-- [ ] Extend tests/test_personas.py with Phase 2 and 3 checks (share link round trip, short PDF size, verbatim bottom-line quotes)
+- [ ] Extend tests/test_personas.py with Phase 3 checks (short PDF size, verbatim bottom-line quotes)

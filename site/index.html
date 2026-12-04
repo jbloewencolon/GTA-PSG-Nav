@@ -344,7 +344,9 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
 .chk h4{margin:0;font-size:1.02rem}.when{margin:6px 0 0;font-size:.92rem}
 .stepnote{margin:12px 0 0;padding:10px 14px;background:var(--sunk);border-radius:8px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.stepnote small{color:var(--muted);font-size:.8rem}
 .pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px}
-.pdfrow small{color:var(--muted);font-size:.8rem}
+.pdfrow small{color:var(--muted);font-size:.8rem;flex-basis:100%}
+.sharebox{margin-top:10px}.sharemsg{margin:0 0 6px;font-size:.88rem;font-weight:600}
+.sharebox input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:.85rem;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px}
 #report{display:none}
 @media print{@page{margin:16mm 14mm}body.report{padding:0;margin:0}body.report .wrap{display:none!important}body.report #report{display:block;max-width:100%;overflow-wrap:anywhere}#report .src li{break-inside:auto}#report .el{break-inside:auto}
   #report h1{font:500 20pt/1.2 var(--quote);margin:0 0 6pt}#report h2{font-size:14pt;margin:16pt 0 6pt;border-bottom:1px solid #999}
@@ -505,7 +507,9 @@ function citeEl(p,withDt,step){
   var dd=!step&&META.docs&&META.docs[docKey(p)];if(dd){if(dd.eff)parts.push(["Effective "+dd.eff.text,"aw"]);if(dd.cap)parts.push(["Copy captured "+dd.cap.text,"aw"])}
   var c=h("cite",{class:"chips"},[]);
   parts.forEach(function(x,i){c.appendChild(h("span",{class:"chip "+x[1],text:x[0]}));c.appendChild(h("span",{class:"sr",text:i<parts.length-1?", ":". "}))});
-  if(p.url)c.appendChild(h("a",{class:"srcl",href:p.url,target:"_blank",rel:"noopener"},["Open the GTA source page",h("span",{"aria-hidden":"true",text:" ↗"})]));
+  // PDF sources (GTA download links) say which page; web-page sources have no pages, so they name the section.
+  if(p.url){var pdf=/\/download$/.test(p.url);
+    c.appendChild(h("a",{class:"srcl",href:p.url,target:"_blank",rel:"noopener"},[pdf?"Open the GTA source (PDF), see page "+p.pg:"Open the GTA source page, see section “"+p.sec+"”",h("span",{"aria-hidden":"true",text:" ↗"})]))}
   else if(!step)c.appendChild(h("span",{class:"chip aw",text:"Source: the GTA PDF of this document, page "+p.pg+"."}));
   return c}
 function quote(p){return h("blockquote",{class:"qt",text:p.x})}
@@ -735,6 +739,21 @@ function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),r=rulesNow
     .concat([h("p",{class:"closing",text:META.closing})]));
   var old=$("report");if(old)old.remove();document.body.appendChild(rep);return rep}
 function downloadPdf(){buildReport();document.body.classList.add("report");window.print()}
+// Shareable link: answers go in the address after "#" (never sent to a server). Never the agency or email.
+var PENDING=null,SHARE_NOTE="";
+function encodeAnswers(){return applicable().filter(function(q){return q.fact in facts}).map(function(q){return q.fact.slice(2)+"."+sel(q).join("+")}).join("~")}
+function shareUrl(){return location.origin+location.pathname+location.search+"#"+(review?"review&":"")+"a="+encodeAnswers()+(META.updated?"&v="+META.updated.iso:"")}
+function parseShare(){var m=location.hash.match(/(?:^#|&)a=([^&]*)/);if(!m)return null;var v=(location.hash.match(/(?:^#|&)v=([^&]*)/)||[])[1];
+  var f={},dropped=false,raw;try{raw=decodeURIComponent(m[1])}catch(e){return null}
+  raw.split("~").forEach(function(part){var i=part.indexOf(".");if(i<1){if(part)dropped=true;return}
+    var key="F_"+part.slice(0,i),vals=part.slice(i+1).split("+"),q=Q.filter(function(x){return x.fact===key})[0];if(!q){dropped=true;return}
+    var good=vals.filter(function(x){return q.options.some(function(o){return o.value===x})});if(good.length!==vals.length||(!q.multi&&good.length>1))dropped=true;
+    if(good.length)f[key]=q.multi?good:good[0]});
+  return Object.keys(f).length?{facts:f,dropped:dropped,old:!!(v&&META.updated&&v!==META.updated.iso)}:null}
+function copyShare(){var url=shareUrl(),box=$("sharebox"),inp=$("sharelink"),msg=$("sharemsg");inp.value=url;box.hidden=false;
+  var done=function(t){msg.textContent=t;$("status").textContent=t};
+  try{navigator.clipboard.writeText(url).then(function(){done("Link copied. It holds your answers only, not your agency or email.")},function(){inp.select();done("Copy the link below. It holds your answers only, not your agency or email.")})}
+  catch(e){inp.select();done("Copy the link below. It holds your answers only, not your agency or email.")}}
 function closeOut(main){main.appendChild(h("p",{class:"closing",text:META.closing}));
   main.appendChild(h("div",{class:"nav endnav"},[h("button",{class:"btn ghost",type:"button",on:{click:startOver}},["Start over"])]))}
 function renderResults(){
@@ -747,11 +766,14 @@ function renderResults(){
   var left=applicable().filter(function(q){return !(q.fact in facts)}).length;
   var partial=left?h("div",{class:"confirm"},[h("p",{style:"margin:0 0 8px",text:"These are the rules for your answers so far. "+left+(left===1?" question is":" questions are")+" left, and they may add more."}),
     h("button",{class:"btn",type:"button",on:{click:function(){showResults=false;editing=null;render()}}},["Continue the questions"])]):null;
+  var shareNote=SHARE_NOTE?h("p",{class:"confirm",text:SHARE_NOTE}):null;
   var ns=applicable().filter(function(q){var s=sel(q);return q.options.some(function(o){return o.not_sure&&s.indexOf(o.value)>=0})});
-  main.appendChild(h("div",{class:"card q"},[h("h2",{text:"What applies to this use",tabindex:"-1",id:"qh"}),partial,
+  main.appendChild(h("div",{class:"card q"},[h("h2",{text:"What applies to this use",tabindex:"-1",id:"qh"}),shareNote,partial,
     moreBox("mobans","Your answers ("+applicable().filter(function(q){return q.fact in facts}).length+")",[answersList()],"mobans"),
     h("p",{class:"help",text:"Open any line to read its exact wording and where it comes from."})]
-    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("small",{text:"Opens your browser’s print window: choose “Save as PDF”. Includes your answers, next steps and everything that applies, with exact wording."})])])
+    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("button",{class:"btn ghost",type:"button",id:"sharebtn",on:{click:copyShare}},["Copy link to these answers"]),
+      h("small",{text:"The PDF opens your browser’s print window: choose “Save as PDF”. The link reopens these answers; nothing is sent anywhere."})]),
+      h("div",{class:"sharebox",id:"sharebox",hidden:""},[h("p",{id:"sharemsg",class:"sharemsg"}),h("input",{id:"sharelink",type:"text",readonly:"","aria-label":"Link to these answers"})])])
     .concat([tabBar(stepsNow(act,base,ptrs).length)]).concat(tab==="applies"?[viewBar()]:[])));
   placeInd();
   var pn=h("div",{role:"tabpanel",id:"tabpanel","aria-labelledby":"tab-"+tab});main.appendChild(pn);main=pn;
@@ -779,10 +801,15 @@ function renderIntro(){
       setErr(ag.inp,ag.err,a?"":"Enter your agency to continue.");if(!a)first=ag.inp;
       var ok=!m||em.inp.checkValidity();setErr(em.inp,em.err,ok?"":"Enter a valid email address, or leave it blank.");if(!ok&&!first)first=em.inp;
       if(first){first.focus();return}
-      profile={agency:a,email:m};saveProfile(profile);started=true;render()}}},
+      profile={agency:a,email:m};saveProfile(profile);started=true;
+      if(PENDING){facts=PENDING.facts;prune();editing=null;showResults=true;
+        SHARE_NOTE=PENDING.dropped?"This link was made with "+(PENDING.old?"an older version of this tool":"answers this version doesn’t recognise")+", so some answers were reset. Check “Your answers”.":"";PENDING=null
+        try{history.replaceState(null,"",review?"#review":location.pathname+location.search)}catch(e){}}
+      render()}}},
     [ag.el,em.el,h("div",{class:"nav"},[h("button",{class:"btn wide",type:"submit",id:"start"},["Start"]),forget])]);
   main.appendChild(h("div",{class:"card q intro"},[h("h2",{text:"Which GTA AI rules apply to you?",tabindex:"-1",id:"qh"}),
     h("p",{class:"help",text:"Seven quick questions. Every rule comes with its exact wording and source."}),
+    PENDING?h("p",{class:"confirm",text:"This link includes someone’s answers. Enter your agency to see the same results."}):null,
     form,
     h("p",{class:"pocnote",text:"Not legal advice. Your details stay in this browser and are never sent anywhere."})]));
 }
@@ -804,10 +831,13 @@ function goObl(m){editing=null;showResults=true;view="mod";tab="applies";render(
   var t=(m&&$("grp-"+m))||document.querySelector(".views");if(!t)return;
   t.scrollIntoView({block:"start"});var f=t.querySelector("h2")||t.querySelector('[aria-pressed="true"]');if(f)f.focus({preventScroll:true})}
 $("oblgo").addEventListener("click",function(){goObl(null)});
-function startOver(){facts={};editing=null;showResults=false;view="mod";tab="steps";CHECK={};render()}
+function startOver(){facts={};editing=null;showResults=false;view="mod";tab="steps";CHECK={};SHARE_NOTE="";PENDING=null;
+  if(/(?:^#|&)a=/.test(location.hash)){try{history.replaceState(null,"",review?"#review":location.pathname+location.search)}catch(e){}}
+  render()}
 $("restart").addEventListener("click",startOver);
 fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(recs){
   recs.forEach(function(r){if(r.k==="q")Q.push(r);else if(r.k==="el")EL.push(r);else if(r.k==="ptr")PT.push(r);else if(r.k==="meta"){META=r;if(r.updated){var u=$("updated");u.textContent="";var pl=h("span",{class:"updpill"},["Page built: ",h("time",{datetime:r.updated.iso,text:r.updated.text}),(r.updated.basis?". "+r.updated.basis+".":"")]);u.appendChild(pl)}}else if(r.k==="step")STEPS.push(r);else if(r.k==="dec")DEC.push(r);else if(r.k==="stepgap")STEPGAP=r;else if(r.k==="factor")FACTORS.push(r);else if(r.k==="sign")SIGNS.push(r)});
+  PENDING=parseShare();
   render();
 }).catch(function(e){$("main").textContent="";$("main").appendChild(h("div",{class:"err",role:"alert",text:"The policy map did not load ("+e.message+"). Reload the page to try again."}))});
 })();
