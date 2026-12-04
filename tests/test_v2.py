@@ -57,6 +57,7 @@ async def main():
             for c in clicks:
                 await pg.locator(".opt", has_text=c).first.click(); await adv(pg)
             await pg.wait_for_selector(".closing")
+            if await pg.get_by_role("tab", name="What applies").count(): await pg.get_by_role("tab", name="What applies").click(); await pg.wait_for_selector(".closing")
             n = await pg.locator(".el").count()
             body = await pg.inner_text("#main")
             exp = expected(facts)

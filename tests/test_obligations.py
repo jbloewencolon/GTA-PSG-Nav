@@ -69,9 +69,7 @@ async def main():
                 legend = dict(zip([t.strip() for t in await pg.locator("#obllegend button span:first-child").all_inner_texts()],
                                   [int(t) for t in await pg.locator("#obllegend b").all_inner_texts()]))
                 want_legend = {NAME[m]: c[m] for m in OBL if c[m]}
-                delta = await pg.inner_text("#obldelta")
-                d = total - prev; prev = total
-                want_delta = f"+{d} from your last answer" if d > 0 else f"−{-d} from your last answer" if d < 0 else "No new rules from your last answer"
+                delta = want_delta = None  # the change label was removed; the number pulses instead
                 if got != total or legend != want_legend or delta != want_delta:
                     bad.append(dict(after=fact, got=(got, legend, delta), want=(total, want_legend, want_delta)))
                 totals.append(got)

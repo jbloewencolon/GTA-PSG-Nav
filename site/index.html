@@ -9,7 +9,7 @@
 :root{
   /* layout: one question card on the left, a sticky guardrails panel on the right; source wording is always set in the serif */
   --bg:#eef2f1; --surface:#ffffff; --sunk:#e3e9e8; --ink:#14232b; --muted:#55666f; --line:#cfd9d8;
-  --accent:#0d5a61; --accent-ink:#ffffff; --accent-soft:#d9ecec; --ctl:#77878d; --band:#0d5a61; --band-ink:#ffffff; --band-muted:#d9eeef; --pill-bg:#083f44; --b1:#a9a497; --b2:#d9a441; --b3:#b86e00; --b4:#8a4f00; --stop:#b3261e; --stop-bg:#fbe1de; --check:#8a4f00; --check-bg:#fdf0d5; --shadow:0 1px 2px rgba(20,35,43,.06),0 8px 20px -12px rgba(20,35,43,.18);
+  --accent:#0d5a61; --accent-ink:#ffffff; --accent-soft:#d9ecec; --ctl:#77878d; --band:#0d5a61; --band-ink:#ffffff; --band-muted:#d9eeef; --pill-bg:#083f44; --b1:#a9a497; --b2:#e3b23c; --b3:#d9772b; --b4:#a8521a; --stop:#b3261e; --stop-bg:#fbe1de; --check:#8a4f00; --check-bg:#fdf0d5; --shadow:0 1px 2px rgba(20,35,43,.06),0 8px 20px -12px rgba(20,35,43,.18);
   --must:#8f4a00; --must-bg:#fbecd3; --mustnot:#a3211a; --mustnot-bg:#fbe1de; --should:#1d5887; --should-bg:#dfecf7; --may:#2a6a3d; --may-bg:#dff0e3; --info:#55666f; --info-bg:#e6ebea;
   --notsure:#ee7a1f;
   --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --quote:Georgia,"Times New Roman",serif;
@@ -18,12 +18,12 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ color-scheme:dark;
     --bg:#0f181c; --surface:#17242a; --sunk:#111c21; --ink:#e7eef0; --muted:#9db0b8; --line:#2b3c44;
-    --accent:#62c6cd; --accent-ink:#06282b; --accent-soft:#163a3e; --ctl:#6b8089; --band:#12343a; --band-ink:#e7eef0; --band-muted:#c3d6db; --pill-bg:#0b2226; --b1:#6d695f; --b2:#b98a2e; --b3:#e0a63a; --b4:#f5c977; --stop:#e05a4a; --stop-bg:#421a17; --check:#f0b765; --check-bg:#3a2a10; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
+    --accent:#62c6cd; --accent-ink:#06282b; --accent-soft:#163a3e; --ctl:#6b8089; --band:#12343a; --band-ink:#e7eef0; --band-muted:#c3d6db; --pill-bg:#0b2226; --b1:#6d695f; --b2:#d8b04a; --b3:#e8893a; --b4:#f2a66a; --stop:#e05a4a; --stop-bg:#421a17; --check:#f0b765; --check-bg:#3a2a10; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
     --must:#f0b765; --must-bg:#3a2a10; --mustnot:#f39a92; --mustnot-bg:#421a17; --should:#8fc3ee; --should-bg:#152f45; --may:#8fd3a2; --may-bg:#16351f; --info:#9db0b8; --info-bg:#223138; }
 }
 :root[data-theme="dark"]{ color-scheme:dark;
   --bg:#0f181c; --surface:#17242a; --sunk:#111c21; --ink:#e7eef0; --muted:#9db0b8; --line:#2b3c44;
-  --accent:#62c6cd; --accent-ink:#06282b; --accent-soft:#163a3e; --ctl:#6b8089; --band:#12343a; --band-ink:#e7eef0; --band-muted:#c3d6db; --pill-bg:#0b2226; --b1:#6d695f; --b2:#b98a2e; --b3:#e0a63a; --b4:#f5c977; --stop:#e05a4a; --stop-bg:#421a17; --check:#f0b765; --check-bg:#3a2a10; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
+  --accent:#62c6cd; --accent-ink:#06282b; --accent-soft:#163a3e; --ctl:#6b8089; --band:#12343a; --band-ink:#e7eef0; --band-muted:#c3d6db; --pill-bg:#0b2226; --b1:#6d695f; --b2:#d8b04a; --b3:#e8893a; --b4:#f2a66a; --stop:#e05a4a; --stop-bg:#421a17; --check:#f0b765; --check-bg:#3a2a10; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
   --must:#f0b765; --must-bg:#3a2a10; --mustnot:#f39a92; --mustnot-bg:#421a17; --should:#8fc3ee; --should-bg:#152f45; --may:#8fd3a2; --may-bg:#16351f; --info:#9db0b8; --info-bg:#223138; }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -35,15 +35,15 @@ header.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify
 header.top h1{margin:0;text-wrap:balance}
 header.top p{margin:0;font-size:.9rem;max-width:60ch}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:20px;align-items:start}
-.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px;scrollbar-width:thin}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 /* heat */
 .heat{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
 .heat h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 2px;font-weight:700}
 .level{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.1}
 .thermo{position:relative;height:30px;margin-top:14px}
-.thermo .bulb{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--fc,var(--b2));border:1.5px solid var(--ctl);transition:background .4s}
-.thermo .tube{position:absolute;left:16px;right:0;top:6px;height:10px;border-radius:0 5px 5px 0;border:1.5px solid var(--ctl);border-left:0;overflow:hidden}
+.thermo .bulb{position:absolute;left:calc((100% - 22px) * var(--tp,0));top:0;width:22px;height:22px;border-radius:50%;background:var(--fc,var(--b1));border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--ctl);transition:left .5s cubic-bezier(.3,1.2,.5,1),background .4s;z-index:1}
+.thermo .tube{position:absolute;left:11px;right:11px;top:6px;height:10px;border-radius:5px;border:1.5px solid var(--ctl);overflow:hidden}
 .thermo .fill{position:absolute;left:0;top:0;bottom:0}
 .thermo .tick{position:absolute;top:18px;width:1.5px;height:6px;background:var(--muted)}
 .heatnote{font-size:.8rem;color:var(--muted);margin:8px 0 0}.heatnote p{margin:4px 0 0}
@@ -130,7 +130,7 @@ summary::before{content:"\25B8";display:inline-block;transition:transform .15s}d
 .err{padding:16px;border:2px solid var(--mustnot);border-radius:var(--r)}
 @media (max-width:820px){
   .grid{grid-template-columns:minmax(0,1fr)}
-  .rail{position:static}
+  .rail{position:static;max-height:none;overflow:visible;padding:0}
   .gbox{height:76px}
   .heat{grid-template-columns:60px 1fr}
   .st{grid-template-columns:minmax(0,1fr)} details{grid-column:1}
@@ -180,7 +180,7 @@ header.top h1{font-family:var(--quote);font-weight:500;font-size:2rem;letter-spa
 /* 4b band bar */
 .thermo .tube{background:linear-gradient(90deg,color-mix(in srgb,var(--b1) 22%,var(--sunk)) 0 12.5%,color-mix(in srgb,var(--b2) 22%,var(--sunk)) 12.5% 37.5%,color-mix(in srgb,var(--b3) 22%,var(--sunk)) 37.5% 62.5%,color-mix(in srgb,var(--b4) 22%,var(--sunk)) 62.5%)}
 .thermo .fill{width:100%;background:linear-gradient(90deg,var(--b1) 0 12.5%,var(--b2) 12.5% 37.5%,var(--b3) 37.5% 62.5%,var(--b4) 62.5%);clip-path:inset(0 calc(100% - var(--t,0%)) 0 0);transition:clip-path .5s cubic-bezier(.3,1.2,.5,1)}
-.bands{display:grid;grid-template-columns:1fr 2fr 2fr 3fr;margin:2px 0 0 16px;font-size:.68rem;color:var(--muted);font-weight:600}
+.bands{display:grid;grid-template-columns:1fr 2fr 2fr 3fr;margin:2px 11px 0;font-size:.68rem;color:var(--muted);font-weight:600}
 .bands span{padding-left:2px}
 .drivers li{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
 .drivers small{display:block;color:var(--muted);font-size:.76rem}
@@ -320,6 +320,33 @@ body.intro header.top{align-items:center}
 .oblnote{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
 .oblgo{min-height:44px;padding:0}
 @media (prefers-reduced-motion:reduce){.oblnum b.bump{animation:none}}
+/* collapsible obligation lines */
+details.st{display:block;margin:0;padding:0 0 0 12px;grid-column:auto}
+details.st>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;min-height:44px;padding:10px 0;color:var(--ink);font-weight:400;font-size:1rem}
+details.st>summary::before{display:none}
+details.st>summary::after{content:"\25BE";color:var(--accent);font-size:.9rem;line-height:1.6;transition:transform .15s}
+details.st[open]>summary::after{transform:rotate(180deg)}
+details.st>summary .pill{margin-top:2px}
+.stsum{font-weight:700;line-height:1.45;max-width:68ch}
+details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stbody{padding:0 0 14px}.stnote{margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.ptr .aw{margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){details.st>summary::after{transition:none}}
+/* next steps as a checklist */
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.chk{display:flex;gap:12px;align-items:flex-start}.chk h3{margin:0}.chk label{cursor:pointer}
+.chk input{width:24px;height:24px;margin:0;flex-shrink:0;accent-color:var(--accent);cursor:pointer}
+.chk .num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.85rem;font-weight:800;display:grid;place-items:center}
+.el.step.done{opacity:.7}.el.step.done .chk .t{text-decoration:line-through}
+.stepprog{font-weight:700;color:var(--ink)}
+.pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px}
+.pdfrow small{color:var(--muted);font-size:.8rem}
+#report{display:none}
+@media print{@page{margin:16mm 14mm}body.report{padding:0;margin:0}body.report .wrap{display:none!important}body.report #report{display:block;max-width:100%;overflow-wrap:anywhere}#report .src li{break-inside:auto}#report .el{break-inside:auto}
+  #report h1{font:500 20pt/1.2 var(--quote);margin:0 0 6pt}#report h2{font-size:14pt;margin:16pt 0 6pt;border-bottom:1px solid #999}
+  #report .rmeta{margin:0 0 3pt;font-size:9.5pt}#report dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3pt 10pt;font-size:10pt}#report dt{font-weight:700}#report dd{margin:0}
+  #report ol,#report ul.sum{font-size:10pt;padding-left:16pt}#report li{margin:0 0 5pt;break-inside:avoid}
+  #report details.st>summary::after{display:none}#report .el{border:1px solid #999;padding:8pt;margin:0 0 8pt}}
 .rowsrc{margin-top:4px}.rowsrc>summary{font-size:.82rem}.rowsrc cite.chips{margin-top:2px}
 </style>
 </head>
@@ -337,7 +364,7 @@ body.intro header.top{align-items:center}
     <aside class="rail" aria-label="Your rules, guardrails and answers">
       <section class="card obl" aria-labelledby="oblh">
         <h2 id="oblh" class="railh">Rules that apply to you</h2>
-        <div class="oblnum"><b id="obltotal">0</b><span class="obldelta" id="obldelta"></span></div>
+        <div class="oblnum"><b id="obltotal">0</b></div>
         <div class="oblbar" id="oblbar" aria-hidden="true"></div>
         <ul class="obllegend" id="obllegend"></ul>
         <p class="oblnote" id="oblnote"></p>
@@ -357,7 +384,7 @@ body.intro header.top{align-items:center}
         </div>
         <div class="thermo" id="thermo" role="meter" aria-label="Guardrail posts" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
               <div class="tube"><div class="fill"></div></div><div class="bulb"></div>
-              <i class="tick" style="left:calc(16px + (100% - 16px)*1/8)"></i><i class="tick" style="left:calc(16px + (100% - 16px)*3/8)"></i><i class="tick" style="left:calc(16px + (100% - 16px)*5/8)"></i>
+              <i class="tick" style="left:calc(11px + (100% - 22px)*1/8)"></i><i class="tick" style="left:calc(11px + (100% - 22px)*3/8)"></i><i class="tick" style="left:calc(11px + (100% - 22px)*5/8)"></i>
             </div>
             <div class="bands" aria-hidden="true"><span></span><span>Light</span><span>Standard</span><span>Extra</span></div>
         <ul class="stopwhy" id="stopwhy" hidden></ul>
@@ -381,7 +408,7 @@ function loadProfile(){try{var v=JSON.parse(localStorage.getItem(PROFILE_KEY)||"
 function saveProfile(p){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(p))}catch(e){}}
 function forgetProfile(){try{localStorage.removeItem(PROFILE_KEY)}catch(e){}}
 var profile=loadProfile();
-var openMore={},Q=[],EL=[],PT=[],META={},facts={},editing=null,keepV=null,showResults=false,view="topic",tab="applies",STEPS=[],STEPGAP=null,review=/(^|[#&])review\b/.test(location.hash),DEC=[],DCTX={};
+var openMore={},Q=[],EL=[],PT=[],META={},facts={},editing=null,keepV=null,showResults=false,view="topic",tab="steps",STEPS=[],CHECK={},STEPGAP=null,review=/(^|[#&])review\b/.test(location.hash),DEC=[],DCTX={};
 var MOD={must:"Must",must_not:"Must not",should:"Should",should_not:"Should not",may:"May",informational:"Note"};
 var $=function(id){return document.getElementById(id)};
 function h(tag,attrs,kids){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="text")e.textContent=attrs[k];else if(k==="on")for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}
@@ -430,13 +457,13 @@ function rulesNow(){var c={must:0,must_not:0,should:0,should_not:0,may:0,informa
   if(answered()&&!gated()){baseEls().concat(active()).forEach(function(e){sts(e).forEach(function(s){c[s.m]+=s.prov.length;if(e.tier==="conditional"&&s.m!=="informational")added+=s.prov.length})});
     ptrsNow().forEach(function(p){agency+=(isOther()?p.oprov:p.prov).length})}
   var total=0;OBL.forEach(function(o){total+=c[o[0]]});return{c:c,total:total,added:added,agency:agency}}
-// The label reports what the latest change of answers did, so every answer gets visible feedback.
+// The number pulses when an answer changes it.
 var RS={key:"{}",total:0,delta:null};
 function renderRules(){var r=rulesNow(),tb=$("obltotal"),key=JSON.stringify(facts);
   if(key!==RS.key){RS.delta=answered()?r.total-RS.total:null;RS.key=key;RS.total=r.total;
     if(RS.delta){tb.classList.remove("bump");void tb.offsetWidth;tb.classList.add("bump")}}
   tb.textContent=String(r.total);
-  $("obldelta").textContent=RS.delta===null?"":RS.delta>0?"+"+RS.delta+" from your last answer":RS.delta<0?"−"+(-RS.delta)+" from your last answer":"No new rules from your last answer";
+
   var bar=$("oblbar"),lg=$("obllegend");bar.textContent="";lg.textContent="";
   OBL.forEach(function(o){var n=r.c[o[0]];if(!n)return;var seg=h("i",{class:o[0]});seg.style.flexGrow=String(n);bar.appendChild(seg);
     lg.appendChild(h("li",null,[h("button",{type:"button","aria-label":o[1]+": "+n+(n===1?" rule":" rules")+". Show them",on:{click:function(){goObl(o[0])}}},[h("span",{class:o[0],text:o[1]}),h("b",{text:String(n)}),h("span",{class:"go","aria-hidden":"true",text:"›"})])]))});
@@ -460,7 +487,7 @@ function renderRail(){
   sg.forEach(function(x){sw.appendChild(h("li",null,[x.s.title,h("small",{text:cite(x.s.prov)+(x.ns?" · you answered Not sure":"")})]))});
   var news=(head?head+": "+sg.map(function(x){return x.s.title}).join("; ")+". ":"")+rr.total+" rules apply to you ("+rr.c.must+" must, "+rr.c.must_not+" must not). Guardrails now "+said+".";
   if(renderRail.last!==undefined&&renderRail.last!==news)$("status").textContent=news;renderRail.last=news;
-  var th=$("thermo");th.style.setProperty("--t",(Math.min(1,total/PMAX)*100).toFixed(1)+"%");th.setAttribute("aria-valuenow",String(Math.min(total,PMAX)));th.setAttribute("aria-valuetext",LV[lv]+" guardrails, "+total+(total===1?" post":" posts"));
+  var th=$("thermo");th.style.setProperty("--t",(Math.min(1,total/PMAX)*100).toFixed(1)+"%");th.style.setProperty("--tp",Math.min(1,total/PMAX).toFixed(3));th.setAttribute("aria-valuenow",String(Math.min(total,PMAX)));th.setAttribute("aria-valuetext",LV[lv]+" guardrails, "+total+(total===1?" post":" posts"));
   var d=$("drivers");d.textContent="";
   fs.forEach(function(x){d.appendChild(h("li",null,[h("span",null,[x.v.reason,h("small",{text:cite(x.p)+(x.ns?" · you answered Not sure":"")})]),h("b",{text:"+"+x.f.posts})]))});
   var a=answersList();a.id="answers";$("answers").replaceWith(a);
@@ -475,6 +502,8 @@ function citeEl(p,withDt,step){
   else if(!step)c.appendChild(h("span",{class:"chip aw",text:"Source: the GTA PDF of this document, page "+p.pg+"."}));
   return c}
 function quote(p){return h("blockquote",{class:"qt",text:p.x})}
+function srcList(prov){return h("ul",{class:"src"},prov.map(function(p){return h("li",{id:"src-"+p.id},[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,false)])}))}
+function line(m,label,text,body){return h("details",{class:"st m-"+m},[h("summary",null,[h("span",{class:"pill "+m,text:label}),h("b",{class:"stsum",text:text})]),h("div",{class:"stbody"},body)])}
 function sources(prov){
   return h("details",null,[h("summary",{text:"Exact wording ("+prov.length+(prov.length===1?" source)":" sources)")}),
     h("ul",{class:"src"},prov.map(function(p){
@@ -488,11 +517,12 @@ function flags(x){
 }
 function elCard(e){
   return h("article",{class:"el"},[h("h3",{text:e.title})].concat(sts(e).map(function(s){
-    return h("div",{class:"st m-"+s.m},[h("span",{class:"pill "+s.m,text:MOD[s.m]}),h("p",{text:s.summary}),sources(s.prov)]);
+    return line(s.m,MOD[s.m],s.summary,[h("p",{class:"stnote",text:"Exact wording ("+s.prov.length+(s.prov.length===1?" source)":" sources)")}),srcList(s.prov)]);
   })).concat([flags(e)]));
 }
 function ptrCard(p){
-  return h("article",{class:"el ptr"},[h("p",{class:"do",text:p.pointer}),h("div",{class:"st m-informational"},[h("span",{class:"pill informational",text:"Agency"}),h("p",{class:"aw",text:isOther()?p.o_as_written:p.as_written}),sources(isOther()?p.oprov:p.prov)]),flags(p)]);
+  var pv=isOther()?p.oprov:p.prov;
+  return h("article",{class:"el ptr"},[line("informational","Agency",p.pointer,[h("p",{class:"aw",text:isOther()?p.o_as_written:p.as_written}),h("p",{class:"stnote",text:"Exact wording ("+pv.length+(pv.length===1?" source)":" sources)")}),srcList(pv)]),flags(p)]);
 }
 var MODORD=["must","must_not","should","should_not","may","informational"],MODNAME={must:"Must",must_not:"Must not",should:"Should",should_not:"Should not",may:"May",informational:"Note (no obligation stated)"};
 var DTORD=["Policy","Standard","Guideline","Web page"],DTNAME={Policy:"Policies",Standard:"Standards",Guideline:"Guidelines","Web page":"Web page (no policy, standard or guideline label)"};
@@ -525,7 +555,7 @@ function grouped(rows){
 function viewBar(){var opts=[["topic","Topic"],["mod","Must / Should / May"],["dt","Policy, standard or guideline"],["doc","Document"]];
   return h("div",{class:"views",role:"group","aria-label":"Group results by"},[h("span",{text:"Group by"})].concat(opts.map(function(o){
     return h("button",{type:"button","aria-pressed":String(view===o[0]),on:{click:function(){view=o[0];renderResults();var b=document.querySelector('.views button[aria-pressed="true"]');if(b)b.focus()}}},[o[1]])})))}
-function tabBar(nSteps){var t=[["applies","What applies"],["steps","Next steps ("+nSteps+")"]];
+function tabBar(nSteps){var t=[["steps","Next steps ("+nSteps+")"],["applies","What applies"]];
   return h("div",{class:"tabs",role:"tablist","aria-label":"Results"},t.map(function(o){
     return h("button",{type:"button",role:"tab",id:"tab-"+o[0],"aria-selected":String(tab===o[0]),"aria-controls":"tabpanel",tabindex:tab===o[0]?"0":"-1",on:{click:function(){tab=o[0];renderResults();var b=$("tab-"+o[0]);if(b)b.focus()},
       keydown:function(ev){var i=t.map(function(x){return x[0]}).indexOf(tab),n=null;
@@ -555,15 +585,21 @@ function whoLine(o){
   if(o.status==="named")return h("p",{class:"who s-named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.named}),h("span",null,["Decides: ",o.decides.map(function(r){return "“"+r+"”"}).join(" and ")])]);
   if(o.status==="documents_disagree")return h("p",{class:"who s-documents_disagree"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.documents_disagree}),h("span",null,[STATUS.documents_disagree+" ",o.decides.map(function(r){return "“"+r+"”"}).join("; ")])]);
   return h("p",{class:"who s-not_named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.not_named}),h("span",{text:"Who decides: the documents do not say."})])}
-function simpleStep(s){var p=s.prov,o=s.dec&&DCTX[s.dec];
+function simpleStep(s,num){var p=s.prov,o=s.dec&&DCTX[s.dec];
   var links=s.links.map(function(l){var mail=/^mailto:/.test(l[1]);return h("a",{class:"go",href:l[1],target:"_blank",rel:"noopener"},[icon(mail?"mail":"globe"),l[0]])});
   var where=s.quote?h("div",{class:"wherebox"},[h("p",{class:"where"},[h("b",{text:"Where: "}),"“"+s.quote+"”"]),links.length?h("div",{class:"golinks"},links):null]):null;
   var who=whoLine(o);
   if(!s.quote&&o&&o.status==="not_named")who=h("p",{class:"who s-not_named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.not_named}),h("span",{text:"Where and who decides: the documents do not say."})]);
   else if(!s.quote&&!o)who=h("p",{class:"who s-not_named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.not_named}),h("span",{text:"Where: the documents do not say."})]);
   var vol=s.note&&/voluntary/i.test(s.note)?h("span",{class:"tag vol",text:"Voluntary"}):null;
-  return h("article",{class:"el step simple m-"+p.mod},[h("div",{class:"sthead"},[h("h3",{text:s.title}),h("div",{class:"sttags"},[vol,h("span",{class:"pill "+p.mod,text:MOD[p.mod]})])]),where,who,
-    h("details",null,[h("summary",{text:"Exact wording"}),h("ul",{class:"src"},[h("li",null,[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,true)])])])])}
+  var title=h("h3",{text:s.title});
+  if(num){var id="chk-"+s.pid.replace(/[^A-Za-z0-9-]/g,"_"),cb=h("input",{type:"checkbox",id:id});cb.checked=!!CHECK[s.pid];
+    cb.addEventListener("change",function(){CHECK[s.pid]=cb.checked;art.classList.toggle("done",cb.checked);updateProg()});
+    title=h("div",{class:"chk"},[cb,h("span",{class:"num","aria-hidden":"true",text:String(num)}),h("h3",null,[h("label",{for:id,class:"t",text:s.title})])])}
+  var art=h("article",{class:"el step simple m-"+p.mod+(num&&CHECK[s.pid]?" done":"")},[h("div",{class:"sthead"},[title,h("div",{class:"sttags"},[vol,h("span",{class:"pill "+p.mod,text:MOD[p.mod]})])]),where,who,
+    h("details",null,[h("summary",{text:"Exact wording"}),h("ul",{class:"src"},[h("li",null,[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,true)])])])]);
+  return art}
+function updateProg(){var all=document.querySelectorAll(".checklist input[type=checkbox]"),n=0;all.forEach(function(c){if(c.checked)n++});var e=$("stepprog");if(e)e.textContent=n+" of "+all.length+" done"}
 function decRow(o){var d=o.d,seen={},provs=[];o.roles.forEach(function(r){if(!seen[r.pid]){seen[r.pid]=1;provs.push(r.prov)}});
   var right=o.status==="not_named"?"Not specified in the documents":o.status==="documents_disagree"?"Different people named":o.decides.map(function(r){return "“"+r+"”"}).join(" and ");
   return h("details",{class:"decrow s-"+o.status},[h("summary",null,[h("span",{class:"sico","aria-hidden":"true",text:SICO[o.status]}),h("span",{class:"dname",text:d.decision}),h("span",{class:"sr",text:". "}),h("span",{class:"dwho",text:right})]),
@@ -574,12 +610,14 @@ function stepsView(list,decs){
   var linked={};list.forEach(function(s){if(s.dec&&DCTX[s.dec])linked[s.dec]=1});
   var you=list.filter(function(s){return s.who==="you"}),ag=list.filter(function(s){return s.who==="agency"});
   var de=decs.filter(function(o){return o.d.level==="employee"&&!linked[o.d.id]}),da=decs.filter(function(o){return o.d.level==="agency"&&!linked[o.d.id]});
-  if(you.length)out.push(section("Steps you can take","Each step quotes the document. Where the documents name no contact, the step says so.",you.map(simpleStep)));
+  if(you.length)out.push(h("section",{class:"sec"},[h("h2",{text:"Your checklist"}),
+    h("p",null,[h("span",{class:"stepprog",id:"stepprog","aria-live":"polite",text:you.filter(function(s){return CHECK[s.pid]}).length+" of "+you.length+" done"}),". Tick each step as you go. Each quotes the document, and says so where no contact is named."]),
+    h("ol",{class:"checklist"},you.map(function(s,i){return h("li",null,[simpleStep(s,i+1)])}))]));
   if(de.length)out.push(h("section",{class:"sec"},[h("h2",{text:"Who makes the call"}),h("p",{text:"Each decision lists who the documents name, in the documents’ own words."}),h("div",{class:"declist el"},de.map(decRow))]));
   var n=ag.length+da.length;
   if(n)out.push(h("details",{class:"agency sec"},[h("summary",null,[icon("building"),h("span",{text:"For your agency ("+n+")"})]),
     h("p",{text:"These are written for agencies. Ask your agency whether they apply to your project."+(da.some(function(o){return o.d.force})||ag.some(function(s){return s.note&&/voluntary/i.test(s.note)})?" The Horizons Innovation Lab sandbox ones apply only if your project is in the sandbox. Participation is voluntary.":"")}),
-    h("div",{class:"els"},ag.map(simpleStep)),da.length?h("div",{class:"declist el"},da.map(decRow)):null]));
+    h("div",{class:"els"},ag.map(function(s){return simpleStep(s)})),da.length?h("div",{class:"declist el"},da.map(decRow)):null]));
   if(!list.length&&!decs.length)out.push(h("p",{class:"gnote",text:"The documents give no next steps for what you described."}));
   if(STEPGAP)out.push(h("p",{class:"confirm",text:STEPGAP.text.replace(/\s*\((open question|unresolved reference) [A-Z]+\d+\)/g,"")}));
   }
@@ -654,6 +692,24 @@ function signBanner(level){var st=signsNow().filter(function(x){return x.s.level
   return h("div",{class:"stopban"+(stop?"":" check"),role:"note","aria-labelledby":id},[h("h3",{id:id},[ic,stop?"Stop and check first":"Check first"]),
     h("p",{class:"help",text:stop?"The documents say this needs GTA approval or may be prohibited. The wording is below.":"The documents say this needs a review or authorization first. The wording is below."})].concat(st.map(function(x){var p=x.s.prov;
     return h("div",{class:"sreason"},[h("b",{text:x.s.title}),p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),h("small",{text:p.doc+" ("+cite(p)+"). Modal as written: "+p.aw+(x.ns?". Shown because you answered Not sure.":".")}),x.s.note?h("small",{text:x.s.note}):null])})))}
+function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),r=rulesNow(),fs=factorsNow(),sg=signsNow(),steps=stepsNow(act,base,ptrs);decsNow(act,base,ptrs);
+  var lv=LV[levelOf(fs.reduce(function(n,x){return n+x.f.posts},0))];
+  var answers=h("dl",null,[]);if(profile){answers.appendChild(h("dt",{text:"Your agency"}));answers.appendChild(h("dd",{text:profile.agency}))}
+  applicable().forEach(function(q){if(q.fact in facts){answers.appendChild(h("dt",{text:q.text}));answers.appendChild(h("dd",{text:optLabel(q)}))}});
+  var sum=h("ul",{class:"sum"},[h("li",{text:r.total+" rules apply to you: "+OBL.filter(function(o){return r.c[o[0]]}).map(function(o){return r.c[o[0]]+" "+o[1].toLowerCase()}).join(", ")+"."}),
+    h("li",{text:"Guardrails: "+lv+(fs.length?" ("+fs.map(function(x){return x.v.reason}).join("; ")+")":"")+"."})].concat(sg.map(function(x){return h("li",{text:(x.s.level==="stop"?"Stop and check first: ":"Check first: ")+x.s.title+" ("+cite(x.s.prov)+")."})})));
+  var ol=h("ol",null,steps.map(function(st){var o=st.dec&&DCTX[st.dec];
+    return h("li",null,[h("b",{text:st.title}),st.who==="agency"?" (for your agency)":"",st.quote?h("div",{text:"Where: “"+st.quote+"” "+st.links.map(function(l){return l[1].replace("mailto:","")}).filter(function(u){return st.quote.indexOf(u.replace("https://",""))<0}).join(" ")}):null,
+      o&&o.decides.length?h("div",{text:"Decides: "+o.decides.map(function(x){return "“"+x+"”"}).join(" and ")}):null,h("div",{text:cite(st.prov)})])}));
+  var rep=h("section",{id:"report"},[h("h1",{text:"GTA AI Policy Check: your results"}),
+    h("p",{class:"rmeta",text:"Printed "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+(META.updated?" · Page built "+META.updated.text:"")}),
+    h("p",{class:"rmeta",text:"Proof of concept, not an official Georgia Technology Authority tool or legal advice."}),
+    h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,h("h2",{text:"Next steps"}),steps.length?ol:h("p",{text:"The documents give no next steps for what you described."}),
+    h("h2",{text:"What applies"})].concat(act.length?[h("h3",{text:"Because of your answers"})].concat(act.map(elCard)):[])
+    .concat(ptrs.length?[h("h3",{text:"Check with your agency"})].concat(ptrs.map(ptrCard)):[]).concat([h("h3",{text:"Applies to every use"})]).concat(base.map(elCard))
+    .concat([h("p",{class:"closing",text:META.closing})]));
+  var old=$("report");if(old)old.remove();document.body.appendChild(rep);return rep}
+function downloadPdf(){buildReport();document.body.classList.add("report");window.print()}
 function closeOut(main){main.appendChild(h("p",{class:"closing",text:META.closing}));
   main.appendChild(h("div",{class:"nav endnav"},[h("button",{class:"btn ghost",type:"button",on:{click:startOver}},["Start over"])]))}
 function renderResults(){
@@ -671,7 +727,8 @@ function renderResults(){
     moreBox("mobans","Your answers ("+applicable().filter(function(q){return q.fact in facts}).length+")",[answersList()],"mobans"),
     h("div",{class:"tiles"},[[act.length,"because of your answers"],[base.length,"apply to every use"],[ptrs.length,"point you to your agency"]].map(function(t){return h("div",{class:"tile"},[h("b",{text:String(t[0])}),h("span",{text:t[1]})])})),
     h("p",{class:"help",text:"Open “Exact wording” under any line to read the source text and where it comes from."})]
-    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([tabBar(stepsNow(act,base,ptrs).length)]).concat(tab==="applies"?[viewBar()]:[])));
+    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("small",{text:"Opens your browser’s print window: choose “Save as PDF”. Includes your answers, next steps and everything that applies, with exact wording."})])])
+    .concat([tabBar(stepsNow(act,base,ptrs).length)]).concat(tab==="applies"?[viewBar()]:[])));
   placeInd();
   var pn=h("div",{role:"tabpanel",id:"tabpanel","aria-labelledby":"tab-"+tab});main.appendChild(pn);main=pn;
   if(tab==="steps"){stepsView(stepsNow(act,base,ptrs),decsNow(act,base,ptrs)).forEach(function(n){main.appendChild(n)});closeOut(main);return;}
@@ -716,13 +773,14 @@ function render(){
   else{var f=$("qh");if(f&&render.ran){f.focus({preventScroll:true});window.scrollTo(0,0)}}
   render.ran=true;
 }
+window.addEventListener("afterprint",function(){document.body.classList.remove("report");var r=$("report");if(r)r.remove()});
 var opened=[];window.addEventListener("beforeprint",function(){opened=[];document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;opened.push(d)})});
 window.addEventListener("afterprint",function(){opened.forEach(function(d){d.open=false});opened=[]});
 function goObl(m){editing=null;showResults=true;view="mod";tab="applies";render();
   var t=(m&&$("grp-"+m))||document.querySelector(".views");if(!t)return;
   t.scrollIntoView({block:"start"});var f=t.querySelector("h2")||t.querySelector('[aria-pressed="true"]');if(f)f.focus({preventScroll:true})}
 $("oblgo").addEventListener("click",function(){goObl(null)});
-function startOver(){facts={};editing=null;showResults=false;view="topic";tab="applies";render()}
+function startOver(){facts={};editing=null;showResults=false;view="topic";tab="steps";CHECK={};render()}
 $("restart").addEventListener("click",startOver);
 fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(recs){
   recs.forEach(function(r){if(r.k==="q")Q.push(r);else if(r.k==="el")EL.push(r);else if(r.k==="ptr")PT.push(r);else if(r.k==="meta"){META=r;if(r.updated){var u=$("updated");u.textContent="";var pl=h("span",{class:"updpill"},["Page built: ",h("time",{datetime:r.updated.iso,text:r.updated.text}),(r.updated.basis?". "+r.updated.basis+".":"")]);u.appendChild(pl)}}else if(r.k==="step")STEPS.push(r);else if(r.k==="dec")DEC.push(r);else if(r.k==="stepgap")STEPGAP=r;else if(r.k==="factor")FACTORS.push(r);else if(r.k==="sign")SIGNS.push(r)});

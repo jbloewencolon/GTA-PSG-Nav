@@ -89,3 +89,14 @@ Diagnosis: the live site worked as built, but Phase 1 replaced the rule count wi
 - [x] Each row of the "Rules that apply to you" legend opens the results grouped by obligation at that section; agency rules get their own section so the counts match; an "answers so far" notice with "Continue the questions" when opened early
 - [x] The count starts at 0 until the first answer, and the label reports each answer's change
 - [x] Tests updated (test_obligations, test_intro); all 9 suites and the accessibility audit pass; screenshots regenerated
+
+## 2026-12-04: Results checklist, PDF, panel and bar
+Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation; checklist ticks not saved.
+- [x] Results open on Next steps, shown as a numbered checklist with tick boxes and "N of M done"
+- [x] Download PDF: report with answers, summary (rules, guardrails, signs), next steps and every applicable rule with exact wording; print shows only the report (16 mm margins)
+- [x] Side panel fixed on the right of wide screens and scrolls on its own
+- [x] Guardrail dot slides to the value and changes colour by level (clearer grey → yellow → orange → burnt orange)
+- [x] What applies: every obligation line collapsed to [pill] + bold requirement on one line; expand for exact wording
+- [x] Removed the "+N" label from Rules that apply (count still pulses)
+- [x] (Already on the branch) count starts at 0; Start over on every result page incl. "It does not use AI"
+- [x] New tests/test_report.py (in CI); all 10 suites and the accessibility audit pass; screenshots regenerated
