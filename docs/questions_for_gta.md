@@ -84,7 +84,7 @@ The top of the results shows up to five exact quotes. The wording is the documen
 3. Then the first **Must** line from each topic not yet used.
 4. One quote per topic, no repeats, five at most. If nothing qualifies: "Your answers don't add rules beyond the everyday ones; see What applies for those."
 
-Should, May and Note lines are never chosen, and rules that apply to every use are left to What applies.
+On screen, rules behind a sign are not repeated in this list (the sign quotes them); the PDF keeps them. Should, May and Note lines are never chosen, and rules that apply to every use are left to What applies.
 
 - **Question:** is this a fair way to pick the lines that lead? Should any provision always lead, or never lead?
 

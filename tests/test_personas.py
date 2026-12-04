@@ -86,21 +86,33 @@ async def main():
             has_note = any(g["notes"] for g in data)
             if has_note == bool(want.get("no_note")): bad.append("personal-email note " + ("shown for other AI" if has_note else "missing"))
             # ---- Phase 3: bottom line quotes verbatim; short PDF by default, full on request
+            await pg.click("#tab-summary")
             bl = await pg.locator(".bottom .bl blockquote").all_text_contents()
+            n_signs = await pg.locator(".stopban .sreason").count()
             if len(bl) > 5: bad.append(f"{len(bl)} bottom-line quotes")
-            if not bl and "beyond the everyday ones" not in await pg.inner_text(".bottom"): bad.append("no bottom line and no 'nothing added' text")
+            if await pg.locator(".bottom .blrow[open]").count(): bad.append("bottom-line rows should start closed")
+            if not bl and not n_signs and "beyond the everyday ones" not in await pg.inner_text(".bottom"): bad.append("no bottom line and no 'nothing added' text")
+            sign_q = await pg.locator(".stopban blockquote").all_text_contents()
+            if set(bl) & set(sign_q): bad.append("bottom line repeats a sign's rule")
+            await pg.click("#tab-steps")
+            if await pg.locator(".toolstep #gorules").count() != 1: bad.append("no tool step linking to All rules")
+            opened = await pg.locator(".checklist .step .stx[aria-expanded=true]").count()
+            if steps and opened != 1: bad.append(f"{opened} steps open, want only the first")
             bad += [f"bottom-line quote not verbatim: {q[:50]}" for q in bl if q not in PROV]
             await pg.click("#pdfbtn"); short = await pg.inner_text("#report"); await pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
             if len(short) > SHORT_MAX: bad.append(f"short PDF {len(short)} chars")
             if "What this means for you" not in short or "Applies to every use" in short: bad.append("short PDF contents")
+            if await pg.get_attribute("#pdfopts", "open") is None: await pg.locator("#pdfopts summary").click()
             await pg.check("#fullpdf"); await pg.click("#pdfbtn"); full = await pg.inner_text("#report"); await pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
             if "Applies to every use" not in full or len(full) <= len(short): bad.append("full PDF missing the full wording")
             await pg.uncheck("#fullpdf")
             # ---- Phase 2: share link round trip in a fresh browser context
             async def snap(q):
-                return await q.evaluate("""()=>({total:document.querySelector('#obltotal').textContent,
-                  signs:[...document.querySelectorAll('.stopban .sreason')].map(e=>e.textContent),
+                await q.click("#tab-summary"); sg = await q.locator(".stopban .sreason").all_text_contents()
+                await q.click("#tab-steps")
+                d = await q.evaluate("""()=>({total:document.querySelector('#obltotal').textContent,
                   steps:[...document.querySelectorAll('.checklist .step .sthead h4')].map(e=>e.textContent)})""")
+                d["signs"] = sg; return d
             before = await snap(pg)
             await pg.click("#sharebtn"); link = await pg.input_value("#sharelink")
             if "#" not in link or "a=" not in link: bad.append(f"bad link {link}")
@@ -125,7 +137,7 @@ async def main():
         await pg.fill("#agency", "Persona agency"); await pg.click("#start"); await pg.wait_for_selector(".closing")
         body = await pg.inner_text("#main")
         note = "older version" in body and "some answers were reset" in body
-        await pg.get_by_role("tab", name="What applies").click()
+        await pg.get_by_role("tab", name="All rules").click()
         texts = await pg.locator("#main a.srcl").all_text_contents()
         cite = bool(texts) and all("see page" in t or "see section" in t for t in texts)
         good = note and cite and not errs; ok &= good

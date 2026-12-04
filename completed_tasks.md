@@ -144,3 +144,13 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Tests: bottom-line quotes checked word for word against data.json, short PDF under 8,000 characters and full PDF complete (test_personas.py); short/full PDF and the highlight link (test_report.py)
 - [x] All 11 suites and the accessibility gate pass; screenshots, README and CLAUDE.md updated
 
+## 2026-12-04: Simplify the results page (Approach 3, docs/results_simplify_options.md)
+- [x] Measured three versions (PR #2, before user testing, after Phases 1–3): the checklist had moved from 984 px to 1,935 px down the page (2,930 px on a phone) and the PII rule was shown 5 times
+- [x] Results tabs: Summary, Next steps (default), All rules (renamed from What applies)
+- [x] One-line sign strip above the tabs with "See why"; full sign wording, Not sure notes, What this means for you and the rule count moved to Summary
+- [x] What this means for you: closed rows titled by topic, opening to the exact quote; rules behind a sign no longer repeated on screen
+- [x] Checklist step 1 is the tool's own "Check your use against the rules that apply to you" (labelled "From this tool", no pill or citation), linking to All rules
+- [x] GTA steps are one line with a "Details" button; the first GTA step starts open
+- [x] PDF Options (the "Include every rule" box and help text) folded into one control
+- [x] Checklist now starts at 634 px (phone 1,015 px); all 11 suites and the accessibility gate pass; tests, screenshots, README and CLAUDE.md updated
+

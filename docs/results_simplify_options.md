@@ -1,6 +1,6 @@
 # Simplifying the results page: three approaches
 
-**Date:** 2026-12-04 · **Status:** proposed, awaiting your choice
+**Date:** 2026-12-04 · **Status:** Approach 3 chosen and built (2026-12-04), with Next steps as the default tab, a tool step linking to All rules, topic titles on bottom-line rows and the first GTA step open. Result: the checklist starts at 634 px on desktop (was 1,935) and 1,015 px on a phone (was 2,930); the main column has 272 words on load (was 605). The side panel was kept as it is.
 
 ## What changed, measured
 
