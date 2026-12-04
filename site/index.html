@@ -345,13 +345,18 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
 .stepnote{margin:12px 0 0;padding:10px 14px;background:var(--sunk);border-radius:8px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.stepnote small{color:var(--muted);font-size:.8rem}
 .pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px}
 .pdfrow small{color:var(--muted);font-size:.8rem;flex-basis:100%}
-.sharebox{margin-top:10px}.sharemsg{margin:0 0 6px;font-size:.88rem;font-weight:600}
+.sharebox{margin-top:10px}
+.fullchk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;cursor:pointer}.fullchk input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.bottom{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--sunk)}
+.bottom h3{margin:0 0 8px;font-size:1.05rem}.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-top:1px solid var(--line)}.bl li:first-child{border-top:0;padding-top:2px}
+.bl .qt{margin:6px 0 4px}.bl .blcite{display:block;color:var(--muted);font-size:.8rem}.bl .link{min-height:44px;padding:0}.bottom .gnote{margin:8px 0 0}
+details.st.hl{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}.sharemsg{margin:0 0 6px;font-size:.88rem;font-weight:600}
 .sharebox input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:.85rem;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px}
 #report{display:none}
 @media print{@page{margin:16mm 14mm}body.report{padding:0;margin:0}body.report .wrap{display:none!important}body.report #report{display:block;max-width:100%;overflow-wrap:anywhere}#report .src li{break-inside:auto}#report .el{break-inside:auto}
   #report h1{font:500 20pt/1.2 var(--quote);margin:0 0 6pt}#report h2{font-size:14pt;margin:16pt 0 6pt;border-bottom:1px solid #999}
   #report .rmeta{margin:0 0 3pt;font-size:9.5pt}#report dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3pt 10pt;font-size:10pt}#report dt{font-weight:700}#report dd{margin:0}
-  #report ol,#report ul.sum{font-size:10pt;padding-left:16pt}#report li{margin:0 0 5pt;break-inside:avoid}
+  #report ol,#report ul.sum,#report ul.blr{font-size:10pt;padding-left:16pt}#report li{margin:0 0 5pt;break-inside:avoid}
   #report details.st>summary::after{display:none}#report .el{border:1px solid #999;padding:8pt;margin:0 0 8pt}}
 .gsub{margin:0 0 2px;font-size:.8rem;color:var(--muted)}
 .grow .lead{font-style:italic;color:var(--muted);margin:0 0 6px}
@@ -543,7 +548,7 @@ function rowsNow(act,base,ptrs){var r=[];
   return r}
 function docKey(p){return p.docid||"5GP"}
 function rowEl(x){var p=x.p;
-  return line(x.m,MOD[x.m],p.x,[p.lead?h("p",{class:"lead",text:"Introduced by: “"+p.lead+"”"}):null,citeEl(p,true),h("p",{class:"tag",text:x.where})],"grow");
+  var d=line(x.m,MOD[x.m],p.x,[p.lead?h("p",{class:"lead",text:"Introduced by: “"+p.lead+"”"}):null,citeEl(p,true),h("p",{class:"tag",text:x.where})],"grow");d.setAttribute("data-pid",p.id);return d;
 }
 function grouped(rows){
   var key,order,name,note;
@@ -716,7 +721,28 @@ function signBanner(level){var st=signsNow().filter(function(x){return x.s.level
   return h("div",{class:"stopban"+(stop?"":" check"),role:"note","aria-labelledby":id},[h("h3",{id:id},[ic,stop?"Stop and check first":"Check first"]),
     h("p",{class:"help",text:stop?"The documents say this needs GTA approval or may be prohibited. The wording is below.":"The documents say this needs a review or authorization first. The wording is below."})].concat(st.map(function(x){var p=x.s.prov;
     return h("div",{class:"sreason"},[h("b",{text:x.s.title}),p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),h("small",{text:p.doc+" ("+cite(p)+"). Modal as written: "+p.aw+(x.ns?". Shown because you answered Not sure.":".")}),x.s.note?h("small",{text:x.s.note}):null])})))}
-function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),r=rulesNow(),fs=factorsNow(),sg=signsNow(),steps=stepsNow(act,base,ptrs);decsNow(act,base,ptrs);
+// "What this means for you": up to 5 exact quotes, no new wording. The tool's selection rule (docs/questions_for_gta.md §7):
+// provisions behind any stop / Check first sign; then a Must not, then a Must, from each topic the answers added; one per topic.
+var BLMAX=5,FULLPDF=false;
+function bottomLine(act,base){var out=[],seenP={},seenT={},all=act.concat(base);if(gated())return out;
+  function topicOf(pid){for(var i=0;i<all.length;i++)if(sts(all[i]).some(function(s){return s.prov.some(function(q){return q.id===pid})}))return all[i].id;return null}
+  function add(p){if(out.length<BLMAX&&!seenP[p.id]){seenP[p.id]=1;out.push(p)}}
+  signsNow().forEach(function(x){var t=topicOf(x.s.prov.id);if(t)seenT[t]=1;add(x.s.prov)});
+  ["must_not","must"].forEach(function(m){act.forEach(function(e){if(seenT[e.id])return;var hit=null;
+    sts(e).some(function(s){return s.prov.some(function(q){if(q.mod===m&&!seenP[q.id]){hit=q;return true}return false})});
+    if(hit){seenT[e.id]=1;add(hit)}})});
+  return out}
+var BLNONE="Your answers don’t add rules beyond the everyday ones; see What applies for those.",
+    BLHOW="Exact quotes. This tool chose them: any rule behind a stop or Check first sign, then a “must not” and a “must” from the topics your answers added, one per topic.";
+function goLine(pid){editing=null;showResults=true;view="mod";tab="applies";render();
+  var d=document.querySelector('#main details.st[data-pid="'+pid.replace(/"/g,"")+'"]');if(!d)return;
+  d.open=true;d.classList.add("hl");d.scrollIntoView({block:"center"});d.querySelector("summary").focus({preventScroll:true})}
+function bottomView(list){
+  return h("section",{class:"bottom","aria-labelledby":"blh"},[h("h3",{id:"blh",text:"What this means for you"}),
+    list.length?h("ul",{class:"bl"},list.map(function(p){return h("li",null,[h("span",{class:"pill "+p.mod,text:MOD[p.mod]}),quote(p),
+      h("small",{class:"blcite",text:p.doc+" ("+cite(p)+")"}),h("button",{class:"link",type:"button",on:{click:function(){goLine(p.id)}}},["Show in What applies"])])})):h("p",{text:BLNONE}),
+    list.length?h("p",{class:"gnote",text:BLHOW}):null])}
+function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),bl=bottomLine(act,base),r=rulesNow(),fs=factorsNow(),sg=signsNow(),steps=stepsNow(act,base,ptrs);decsNow(act,base,ptrs);
   var lv=LV[levelOf(fs.reduce(function(n,x){return n+x.f.posts},0))];
   var answers=h("dl",null,[]);if(profile){answers.appendChild(h("dt",{text:"Your agency"}));answers.appendChild(h("dd",{text:profile.agency}))}
   applicable().forEach(function(q){if(q.fact in facts){answers.appendChild(h("dt",{text:q.text}));answers.appendChild(h("dd",{text:optLabel(q)}))}});
@@ -733,10 +759,13 @@ function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),r=rulesNow
   var rep=h("section",{id:"report"},[h("h1",{text:"GTA AI Policy Check: your results"}),
     h("p",{class:"rmeta",text:"Printed "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+(META.updated?" · Page built "+META.updated.text:"")}),
     h("p",{class:"rmeta",text:"Proof of concept, not an official Georgia Technology Authority tool or legal advice."}),
-    h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,h("h2",{text:"Next steps"}),steps.length?h("div",null,nx):h("p",{text:"The documents give no next steps for what you described."}),
-    h("h2",{text:"What applies"})].concat(act.length?[h("h3",{text:"Because of your answers"})].concat(act.map(elCard)):[])
-    .concat(ptrs.length?[h("h3",{text:"Check with your agency"})].concat(ptrs.map(ptrCard)):[]).concat([h("h3",{text:"Applies to every use"})]).concat(base.map(elCard))
-    .concat([h("p",{class:"closing",text:META.closing})]));
+    h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,
+    h("h2",{text:"What this means for you"})].concat(bl.length?[h("ul",{class:"blr"},bl.map(function(p){return h("li",null,[h("b",{text:MOD[p.mod]+": "}),"“"+p.x+"” ("+cite(p)+")"])}))]:[h("p",{text:BLNONE})])
+    .concat([h("h2",{text:"Next steps"}),steps.length?h("div",null,nx):h("p",{text:"The documents give no next steps for what you described."})])
+    .concat(!FULLPDF?[h("p",{class:"rmeta",text:"Short version. For every rule that applies, with exact wording, tick “Include every rule with exact wording” before downloading, or see the What applies tab."})]:
+    [h("h2",{text:"What applies"})].concat(act.length?[h("h3",{text:"Because of your answers"})].concat(act.map(elCard)):[])
+    .concat(ptrs.length?[h("h3",{text:"Check with your agency"})].concat(ptrs.map(ptrCard)):[]).concat([h("h3",{text:"Applies to every use"})]).concat(base.map(elCard)))
+    .concat([h("p",{class:"closing",text:META.closing}),h("p",{class:"rmeta",text:"Citations give document, section and page; the GTA sources are linked from the What applies tab."})]));
   var old=$("report");if(old)old.remove();document.body.appendChild(rep);return rep}
 function downloadPdf(){buildReport();document.body.classList.add("report");window.print()}
 // Shareable link: answers go in the address after "#" (never sent to a server). Never the agency or email.
@@ -754,6 +783,8 @@ function copyShare(){var url=shareUrl(),box=$("sharebox"),inp=$("sharelink"),msg
   var done=function(t){msg.textContent=t;$("status").textContent=t};
   try{navigator.clipboard.writeText(url).then(function(){done("Link copied. It holds your answers only, not your agency or email.")},function(){inp.select();done("Copy the link below. It holds your answers only, not your agency or email.")})}
   catch(e){inp.select();done("Copy the link below. It holds your answers only, not your agency or email.")}}
+function fullChk(){var b=h("input",{type:"checkbox",id:"fullpdf",on:{change:function(e){FULLPDF=e.target.checked}}});b.checked=FULLPDF;
+  return h("label",{class:"fullchk",for:"fullpdf"},[b,"Include every rule with exact wording"])}
 function closeOut(main){main.appendChild(h("p",{class:"closing",text:META.closing}));
   main.appendChild(h("div",{class:"nav endnav"},[h("button",{class:"btn ghost",type:"button",on:{click:startOver}},["Start over"])]))}
 function renderResults(){
@@ -771,8 +802,8 @@ function renderResults(){
   main.appendChild(h("div",{class:"card q"},[h("h2",{text:"What applies to this use",tabindex:"-1",id:"qh"}),shareNote,partial,
     moreBox("mobans","Your answers ("+applicable().filter(function(q){return q.fact in facts}).length+")",[answersList()],"mobans"),
     h("p",{class:"help",text:"Open any line to read its exact wording and where it comes from."})]
-    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("button",{class:"btn ghost",type:"button",id:"sharebtn",on:{click:copyShare}},["Copy link to these answers"]),
-      h("small",{text:"The PDF opens your browser’s print window: choose “Save as PDF”. The link reopens these answers; nothing is sent anywhere."})]),
+    .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([bottomView(bottomLine(act,base)),h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("button",{class:"btn ghost",type:"button",id:"sharebtn",on:{click:copyShare}},["Copy link to these answers"]),
+      fullChk(),h("small",{text:"The PDF opens your browser’s print window: choose “Save as PDF”. It is short unless you tick the box. The link reopens these answers; nothing is sent anywhere."})]),
       h("div",{class:"sharebox",id:"sharebox",hidden:""},[h("p",{id:"sharemsg",class:"sharemsg"}),h("input",{id:"sharelink",type:"text",readonly:"","aria-label":"Link to these answers"})])])
     .concat([tabBar(stepsNow(act,base,ptrs).length)]).concat(tab==="applies"?[viewBar()]:[])));
   placeInd();

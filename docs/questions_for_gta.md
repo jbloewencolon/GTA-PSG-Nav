@@ -74,3 +74,17 @@ The Next steps checklist groups steps by when they happen. The grouping is the t
 Also: the three procurement steps written for agencies are shown in the checklist of someone who answers that they are buying, labelled "Usually your agency's step". The personal-email exception (SS-25-001-1.4-2) is shown as a quoted note, not a step.
 
 - **Question:** is this grouping and order right? Should a buyer be shown the agency's procurement steps?
+
+## 7. "What this means for you" (the tool's choice of quotes)
+
+The top of the results shows up to five exact quotes. The wording is the documents'; *which* lines lead is the tool's choice, made by this rule:
+
+1. The provision behind each red stop or amber Check first sign (section 4).
+2. Then, for each topic the answers added (conditional topics, in the order they are listed), the first **Must not** line.
+3. Then the first **Must** line from each topic not yet used.
+4. One quote per topic, no repeats, five at most. If nothing qualifies: "Your answers don't add rules beyond the everyday ones; see What applies for those."
+
+Should, May and Note lines are never chosen, and rules that apply to every use are left to What applies.
+
+- **Question:** is this a fair way to pick the lines that lead? Should any provision always lead, or never lead?
+

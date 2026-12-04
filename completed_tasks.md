@@ -136,3 +136,11 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Source links say "Open the GTA source (PDF), see page N" (2025 PDFs) or "Open the GTA source page, see section “…”" (web pages), on screen and in the PDF
 - [x] `tests/test_personas.py`: share-link round trip in a fresh browser for all 7 scenarios (same rule count, signs and checklist; no agency or email in the link), an old-version link note, and page/section text on every source link
 - [x] All 11 suites and the accessibility gate pass; screenshots, README and CLAUDE.md updated
+
+## 2026-12-04: Improvement plan Phase 3 — bottom line and short PDF
+- [x] "What this means for you" at the top of the results (both tabs): up to 5 exact quotes (sign provisions, then the first Must not, then the first Must from each topic the answers added; one per topic), each with its pill, citation and a "Show in What applies" link that opens and highlights the line
+- [x] Selection rule recorded for GTA (docs/questions_for_gta.md §7)
+- [x] Short PDF by default (answers, summary, the quotes, checklist by stage): 2,500–5,500 characters across the seven scenarios, down from 57,000–120,000; "Include every rule with exact wording" adds the full list
+- [x] Tests: bottom-line quotes checked word for word against data.json, short PDF under 8,000 characters and full PDF complete (test_personas.py); short/full PDF and the highlight link (test_report.py)
+- [x] All 11 suites and the accessibility gate pass; screenshots, README and CLAUDE.md updated
+

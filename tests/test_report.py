@@ -34,6 +34,10 @@ async def main():
               and await pg.locator(".el.step.done").count() == 1, f"{n} steps")
         check("step headings hold just the title", not (await pg.locator(".checklist h4").first.inner_text())[0].isdigit())
 
+        n_bl = await pg.locator(".bottom .bl li").count()
+        await pg.locator(".bottom .bl .link").first.click()
+        check("'What this means for you' links open and highlight the line", n_bl > 0 and await pg.get_attribute("#tab-applies", "aria-selected") == "true"
+              and await pg.locator("#main details.st.hl[open]").count() == 1, f"{n_bl} quotes")
         await pg.get_by_role("tab", name="What applies").click()
         check("Must / Should / May is the default grouping", await pg.get_attribute('.views button:has-text("Must / Should / May")', "aria-pressed") == "true")
         check("no count tiles", await pg.locator(".tiles").count() == 0)
@@ -44,15 +48,21 @@ async def main():
         await lines.first.locator("summary").click()
         check("expanding a line shows its source", await lines.first.locator("cite.chips").first.is_visible())
 
+        await pg.get_by_role("tab", name="Next steps").click()
         await pg.click("#pdfbtn")
-        check("Download PDF opens the print window", await pg.evaluate("window.__printed") == 1)
+        short = await pg.inner_text("#report")
+        check("default PDF is short: bottom line and checklist, no full rule list", "What this means for you" in short and "Request Conditional Approval" in short
+              and "Applies to every use" not in short and len(short) < 8000, f"{len(short)} chars")
+        await pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
+        await pg.check("#fullpdf"); await pg.click("#pdfbtn")
+        check("Download PDF opens the print window", await pg.evaluate("window.__printed") == 2)
         rep = await pg.inner_text("#report") if await pg.locator("#report").count() else ""
         await pg.emulate_media(media="print")
         check("print shows only the report", await pg.locator("#report").is_visible() and not await pg.locator(".wrap").is_visible())
-        want = ["Your answers", "Department of Example", "Writing for the public", "Summary", "rules apply to you", "Next steps",
+        want = ["Your answers", "Department of Example", "Writing for the public", "Summary", "rules apply to you", "What this means for you", "Next steps",
                 "Request Conditional Approval", "What applies", "Because of your answers", "Applies to every use", "Proof of concept"]
         missing = [w for w in want if w not in rep]
-        check("report has answers, summary, next steps and what applies", not missing, f"missing {missing}")
+        check("full report has answers, summary, next steps and what applies", not missing, f"missing {missing}")
         check("report quotes exact wording", await pg.locator("#report .src blockquote").count() > 50)
         if len(sys.argv) > 1:
             await pg.pdf(path=sys.argv[1], format="Letter", print_background=True)

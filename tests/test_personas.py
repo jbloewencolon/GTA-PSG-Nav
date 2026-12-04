@@ -3,6 +3,8 @@ Replays the seven stakeholder scenarios and checks what each person's results mu
 Phase 1: checklist by stage, Must > Should > Optional, buyer procurement steps, timing words, notes.
 Phase 2: "Copy link to these answers" reopens the same results in a fresh browser (no agency or email in the
 link); an unrecognised answer in a link is reset with a note; source links say "see page N" or "see section".
+Phase 3: "What this means for you" holds at most 5 quotes, each a provision's exact text (checked against data.json);
+the default PDF is short (under 8,000 characters) and the "Include every rule" option adds the full wording.
 Needs the site served on localhost:8765.
 """
 import asyncio, json, os, sys
@@ -11,6 +13,15 @@ from playwright.async_api import async_playwright
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 D = json.load(open(os.path.join(ROOT, "site", "data.json"), encoding="utf-8"))
 STEP = {r["title"]: r for r in D if r["k"] == "step"}
+PROV = set()
+def _walk(o):
+    if isinstance(o, dict):
+        if "id" in o and "x" in o and "pg" in o: PROV.add(o["x"])
+        for v in o.values(): _walk(v)
+    elif isinstance(o, list):
+        for v in o: _walk(v)
+_walk(D)
+SHORT_MAX = 8000
 STAGE_ORDER = ["Before you choose or start using a tool", "Before you buy", "Before you enter personal or sensitive information",
                "While building or piloting", "If something goes wrong"]
 RANK = {"must": 0, "must_not": 0, "should": 1, "should_not": 1, "may": 2, "informational": 3}
@@ -36,6 +47,7 @@ async def main():
         for name, (clicks, want) in SCENARIOS.items():
             pg = await b.new_page(viewport={"width": 1280, "height": 900}); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
+            await pg.add_init_script("window.print=()=>{}")
             await pg.goto("http://localhost:8765/index.html"); await pg.fill("#agency", "Persona agency"); await pg.click("#start"); await pg.wait_for_selector(".opt")
             for c in clicks:
                 if isinstance(c, list):
@@ -73,6 +85,17 @@ async def main():
             if want.get("first_not_optional") and steps and "Optional" in steps[0]["tags"]: bad.append("first step is optional")
             has_note = any(g["notes"] for g in data)
             if has_note == bool(want.get("no_note")): bad.append("personal-email note " + ("shown for other AI" if has_note else "missing"))
+            # ---- Phase 3: bottom line quotes verbatim; short PDF by default, full on request
+            bl = await pg.locator(".bottom .bl blockquote").all_text_contents()
+            if len(bl) > 5: bad.append(f"{len(bl)} bottom-line quotes")
+            if not bl and "beyond the everyday ones" not in await pg.inner_text(".bottom"): bad.append("no bottom line and no 'nothing added' text")
+            bad += [f"bottom-line quote not verbatim: {q[:50]}" for q in bl if q not in PROV]
+            await pg.click("#pdfbtn"); short = await pg.inner_text("#report"); await pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
+            if len(short) > SHORT_MAX: bad.append(f"short PDF {len(short)} chars")
+            if "What this means for you" not in short or "Applies to every use" in short: bad.append("short PDF contents")
+            await pg.check("#fullpdf"); await pg.click("#pdfbtn"); full = await pg.inner_text("#report"); await pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
+            if "Applies to every use" not in full or len(full) <= len(short): bad.append("full PDF missing the full wording")
+            await pg.uncheck("#fullpdf")
             # ---- Phase 2: share link round trip in a fresh browser context
             async def snap(q):
                 return await q.evaluate("""()=>({total:document.querySelector('#obltotal').textContent,
@@ -93,7 +116,7 @@ async def main():
             await ctx.close()
             good = not bad and not errs
             ok &= good
-            print(f"{name}: {len(steps)} steps in {len(stages)} stages | first: {steps[0]['title'] if steps else '-'} | {'PASS' if good else 'FAIL'} {bad} {errs}")
+            print(f"{name}: {len(steps)} steps in {len(stages)} stages | {len(bl)} quotes | PDF {len(short)}/{len(full)} chars | first: {steps[0]['title'] if steps else '-'} | {'PASS' if good else 'FAIL'} {bad} {errs}")
             await pg.close()
         # ---- Phase 2: a link with an unknown answer is reset with a note; source links name a page or section
         pg = await b.new_page(viewport={"width": 1280, "height": 900}); errs = []

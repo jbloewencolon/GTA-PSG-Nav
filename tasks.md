@@ -32,13 +32,10 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 ### Phase 1: checklist that fits the person: done 2026-12-04 (see completed_tasks.md)
 - [ ] 🔏 GTA to confirm the stage grouping and buyer steps (docs/questions_for_gta.md §6)
 ### Phase 2: share and cite: done 2026-12-04 (see completed_tasks.md)
-### Phase 3: bottom line and short PDF
-- [ ] 🔏 "What this means for you": up to 5 exact quotes (signs → triggered Must not → Must); selection rule recorded for GTA
-- [ ] Short PDF by default; "Include every rule with exact wording" for the full report
+### Phase 3: bottom line and short PDF: done 2026-12-04 (see completed_tasks.md)
+- [ ] 🔏 GTA to confirm the quote-selection rule (docs/questions_for_gta.md §7)
 ### Phase 4: agency mode (later)
 - [ ] 🔏 Design and test "answering for my agency or project"
 ### Parked
 - [ ] "Report a problem" link: waits for a GTA owner
 - [ ] Usage dashboard: backend plan phase A
-### Verification
-- [ ] Extend tests/test_personas.py with Phase 3 checks (short PDF size, verbatim bottom-line quotes)
