@@ -32,7 +32,7 @@ async def main():
         await boxes.first.check()
         check("checklist ticks and counts", n > 0 and await pg.inner_text("#stepprog") == f"1 of {n} done"
               and await pg.locator(".el.step.done").count() == 1, f"{n} steps")
-        check("step headings hold just the title", not (await pg.locator(".checklist h3").first.inner_text())[0].isdigit())
+        check("step headings hold just the title", not (await pg.locator(".checklist h4").first.inner_text())[0].isdigit())
 
         await pg.get_by_role("tab", name="What applies").click()
         check("Must / Should / May is the default grouping", await pg.get_attribute('.views button:has-text("Must / Should / May")', "aria-pressed") == "true")

@@ -29,9 +29,8 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 - [ ] 🔏 Option 1 is live as an experiment (level shown under the sign). Still to decide with GTA; options 2 and 3 held for later. Decide how levels and signs relate: "Extra" is never shown and "Standard" appears on under 1% of routes, because stop / Check first signs replace the level. Options: show the level alongside the sign; don't count sign-raising factors towards posts; or lower the cut-offs
 
 ## Improvement plan (docs/improvement_plan.md, from user testing)
-### Phase 1: checklist that fits the person
-- [ ] Stage and verbatim timing for each step in gen_site.py (asserted); procurement steps move to the buyer's checklist ("Usually your agency's step")
-- [ ] Order by stage, then Must → Should → Optional; personal-email exception becomes a note
+### Phase 1: checklist that fits the person: done 2026-12-04 (see completed_tasks.md)
+- [ ] 🔏 GTA to confirm the stage grouping and buyer steps (docs/questions_for_gta.md §6)
 ### Phase 2: share and cite
 - [ ] "Copy link to these answers" (#a=…, no agency or email; restores results)
 - [ ] "see page N" beside each GTA source link
@@ -44,4 +43,4 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 - [ ] "Report a problem" link: waits for a GTA owner
 - [ ] Usage dashboard: backend plan phase A
 ### Verification
-- [ ] tests/test_personas.py with the 7 scenarios' acceptance checks, in CI
+- [ ] Extend tests/test_personas.py with Phase 2 and 3 checks (share link round trip, short PDF size, verbatim bottom-line quotes)

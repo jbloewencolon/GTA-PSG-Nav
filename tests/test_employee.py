@@ -59,10 +59,10 @@ async def main():
             await pg.wait_for_selector(".closing")
             await pg.locator("#tab-steps").click()
             exp = expect(facts)
-            ids = shown_ids(facts); steps = [s for s in STEPS if s["pid"] in ids]
+            ids = shown_ids(facts); steps = [s for s in STEPS if s["pid"] in ids and not s.get("as_note")]
             linked = {d["decision"] for d in DEC for s in steps if s.get("dec") == d["id"] and d["decision"] in exp}
             cards = pg.locator(".step.simple"); n = await cards.count()
-            titles = [await cards.nth(i).locator("h3").text_content() for i in range(n)]
+            titles = [await cards.nth(i).locator(".sthead :is(h3,h4)").text_content() for i in range(n)]
             ev = 0
             for i in range(n):
                 t = await cards.nth(i).locator("ul.src cite").first.text_content()

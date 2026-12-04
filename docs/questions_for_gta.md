@@ -58,3 +58,19 @@ The tool keeps each document's wording, but it also has to group provisions unde
 
 - **"Conditional" table cells read as Must** (SS-25-001-3.0-TABLE-2, 5, 8, 11, 14, 17, 20, 23, 26, 29). The column legend is "Yellow = Caution". The cells state conditions of use, for example "Use with legal staff oversight only". **Question:** are these conditions mandatory?
 - **Guideline commands without a modal verb read as Should** (about 190 provisions in GS-25-001, GS-25-002 and others), **except two "Do not" commands read as Must not:** GS-25-001-STRAT-6 ("Do not enter personal and/or sensitive data into a GenAI model") and GS-25-001-SAFE-14 ("do not provide them with confidential or private state information, or personal records"). **Question:** is that the intended strength?
+
+## 6. Checklist stages (the tool's grouping)
+
+The Next steps checklist groups steps by when they happen. The grouping is the tool's; the timing words shown on steps are the documents' own, checked word for word.
+
+| Stage | Steps |
+|---|---|
+| Before you choose or start using a tool | Consult GTA about compliant versions (GS-25-001-SAFE-4); Conditional Approval, optional (SS-25-001-3.0-APPROVAL-1); consult the Office of AI on novel, high-risk or ambiguous uses (SS-25-001-3.0-4, agency) |
+| Before you buy | GTA approval, "approved in advance" (SS-25-001-1.5-1); consult the Office of AI "before entering into any contractual agreement" (SS-25-001-1.5-4); submit to GTA "prior to procurement" (PS-23-001-POLICY-1); BSR request (SS-23-002-3-1) |
+| Before you enter personal or sensitive information | Approval for PII, PHI or regulated data, "unless formally approved" (SS-25-001-1.3-2); if unsure, consult the data privacy officer (GS-25-001-SAFE-15) |
+| While building or piloting | Report risks or ethical concerns (SS-23-002-9-10); sandbox steps for agencies (SS-25-001-2.2-1, 2.5-1) |
+| If something goes wrong | Incidents "within 48 hours" (SS-25-001-4.0-2); suspected misuse (SS-23-002-8-2), both agency steps |
+
+Also: the three procurement steps written for agencies are shown in the checklist of someone who answers that they are buying, labelled "Usually your agency's step". The personal-email exception (SS-25-001-1.4-2) is shown as a quoted note, not a step.
+
+- **Question:** is this grouping and order right? Should a buyer be shown the agency's procurement steps?

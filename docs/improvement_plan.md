@@ -55,7 +55,7 @@ What the code and data showed when each recommendation was checked:
 **Changes:** `gen_site.py` (a `stage` and optional `timing` for each step, asserted against the provision text; procurement steps flagged `buyer`); `site/index.html` (`stepsView`, `simpleStep`, `buildReport`).
 
 **Acceptance:**
-- The procurement-officer scenario has at least 3 checklist steps (today: 0).
+- The procurement-officer scenario has its procurement steps in the checklist (today: 0). For a non-generative tool that is 2 steps (PS-23-001, SS-23-002); the third, consulting the Office of AI, applies only to GenAI (SS-25-001).
 - The developer scenario's first step isn't optional.
 - Every timing label is a verbatim substring of its provision (build assertion).
 

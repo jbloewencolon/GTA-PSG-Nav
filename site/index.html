@@ -340,6 +340,9 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
 .chk .num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.85rem;font-weight:800;display:grid;place-items:center}
 .el.step.done{opacity:.7}.el.step.done .chk .t{text-decoration:line-through}
 .stepprog{font-weight:700;color:var(--ink)}
+.stage{margin-top:18px}.stagehd{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:800}
+.chk h4{margin:0;font-size:1.02rem}.when{margin:6px 0 0;font-size:.92rem}
+.stepnote{margin:12px 0 0;padding:10px 14px;background:var(--sunk);border-radius:8px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.stepnote small{color:var(--muted);font-size:.8rem}
 .pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px}
 .pdfrow small{color:var(--muted);font-size:.8rem}
 #report{display:none}
@@ -588,17 +591,31 @@ function whoLine(o){
   if(o.status==="named")return h("p",{class:"who s-named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.named}),h("span",null,["Decides: ",o.decides.map(function(r){return "“"+r+"”"}).join(" and ")])]);
   if(o.status==="documents_disagree")return h("p",{class:"who s-documents_disagree"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.documents_disagree}),h("span",null,[STATUS.documents_disagree+" ",o.decides.map(function(r){return "“"+r+"”"}).join("; ")])]);
   return h("p",{class:"who s-not_named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.not_named}),h("span",{text:"Who decides: the documents do not say."})])}
-function simpleStep(s,num){var p=s.prov,o=s.dec&&DCTX[s.dec];
+var STAGES=[["start","Before you choose or start using a tool"],["buy","Before you buy"],["data","Before you enter personal or sensitive information"],["build","While building or piloting"],["wrong","If something goes wrong"]];
+var MRANK={must:0,must_not:0,should:1,should_not:1,may:2,informational:3};
+function isBuyer(){return ["procure","both","not_sure"].indexOf(facts.F_ROLE)>=0}
+function stageIdx(s){for(var i=0;i<STAGES.length;i++)if(STAGES[i][0]===s.stage)return i;return STAGES.length}
+// The person's checklist: their own steps, plus procurement steps when they are buying, by stage then Must > Should > Optional.
+// Steps flagged as_note (the personal-email exception) are shown as a quoted note, not a numbered step.
+function planSteps(list){var mine=[],ag=[],notes=[];
+  list.forEach(function(s){if(s.as_note)notes.push(s);else if(s.who==="you"||(s.buyer&&isBuyer()))mine.push(s);else ag.push(s)});
+  mine.sort(function(a,b){return stageIdx(a)-stageIdx(b)||MRANK[a.prov.mod]-MRANK[b.prov.mod]});
+  return {mine:mine,ag:ag,notes:notes}}
+function noteLine(s){var p=s.prov;return h("p",{class:"stepnote"},[h("span",{class:"pill "+p.mod,text:MOD[p.mod]})," “"+p.x+"” ",h("small",{text:cite(p)})])}
+function simpleStep(s,num,lvl){var p=s.prov,o=s.dec&&DCTX[s.dec],hx="h"+(lvl||3);
   var links=s.links.map(function(l){var mail=/^mailto:/.test(l[1]);return h("a",{class:"go",href:l[1],target:"_blank",rel:"noopener"},[icon(mail?"mail":"globe"),l[0]])});
   var where=s.quote?h("div",{class:"wherebox"},[h("p",{class:"where"},[h("b",{text:"Where: "}),"“"+s.quote+"”"]),links.length?h("div",{class:"golinks"},links):null]):null;
   // Who decides is shown only in review mode (stepsViewReview); here a step only says when no place is given.
   var who=s.quote?null:h("p",{class:"who s-not_named"},[h("span",{class:"sico","aria-hidden":"true",text:SICO.not_named}),h("span",{text:"Where: the documents do not say."})]);
   var vol=s.note&&/voluntary/i.test(s.note)?h("span",{class:"tag vol",text:"Voluntary"}):null;
-  var title=h("h3",{text:s.title});
+  var opt=p.mod==="may"?h("span",{class:"tag vol",text:"Optional"}):null;
+  var agl=num&&s.who==="agency"?h("span",{class:"tag vol",text:"Usually your agency’s step"}):null;
+  var when=s.timing?h("p",{class:"when"},[h("b",{text:"When: "}),"“"+s.timing+"”"]):null;
+  var title=h(hx,{text:s.title});
   if(num){var id="chk-"+s.pid.replace(/[^A-Za-z0-9-]/g,"_"),cb=h("input",{type:"checkbox",id:id});cb.checked=!!CHECK[s.pid];
     cb.addEventListener("change",function(){CHECK[s.pid]=cb.checked;art.classList.toggle("done",cb.checked);updateProg()});
-    title=h("div",{class:"chk"},[cb,h("span",{class:"num","aria-hidden":"true",text:String(num)}),h("h3",null,[h("label",{for:id,class:"t",text:s.title})])])}
-  var art=h("article",{class:"el step simple m-"+p.mod+(num&&CHECK[s.pid]?" done":"")},[h("div",{class:"sthead"},[title,h("div",{class:"sttags"},[vol,h("span",{class:"pill "+p.mod,text:MOD[p.mod]})])]),where,who,
+    title=h("div",{class:"chk"},[cb,h("span",{class:"num","aria-hidden":"true",text:String(num)}),h(hx,null,[h("label",{for:id,class:"t",text:s.title})])])}
+  var art=h("article",{class:"el step simple m-"+p.mod+(num&&CHECK[s.pid]?" done":"")},[h("div",{class:"sthead"},[title,h("div",{class:"sttags"},[agl,opt,vol,h("span",{class:"pill "+p.mod,text:MOD[p.mod]})])]),when,where,who,
     h("details",null,[h("summary",{text:"Exact wording"}),h("ul",{class:"src"},[h("li",null,[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,true)])])])]);
   return art}
 function updateProg(){var all=document.querySelectorAll(".checklist input[type=checkbox]"),n=0;all.forEach(function(c){if(c.checked)n++});var e=$("stepprog");if(e)e.textContent=n+" of "+all.length+" done"}
@@ -610,11 +627,13 @@ function stepsView(list,decs){
   var out=[];
   if(review){out=stepsViewReview(list,decs)}else{
   var linked={};list.forEach(function(s){if(s.dec&&DCTX[s.dec])linked[s.dec]=1});
-  var you=list.filter(function(s){return s.who==="you"}),ag=list.filter(function(s){return s.who==="agency"});
+  var pl=planSteps(list),you=pl.mine,ag=pl.ag;
   var da=decs.filter(function(o){return o.d.level==="agency"&&!linked[o.d.id]});
-  if(you.length)out.push(h("section",{class:"sec"},[h("h2",{text:"Your checklist"}),
-    h("p",null,[h("span",{class:"stepprog",id:"stepprog","aria-live":"polite",text:you.filter(function(s){return CHECK[s.pid]}).length+" of "+you.length+" done"}),". Tick each step as you go. Each quotes the document, and says so where no contact is named."]),
-    h("ol",{class:"checklist"},you.map(function(s,i){return h("li",null,[simpleStep(s,i+1)])}))]));
+  if(you.length){var num=0,groups=[];
+    STAGES.forEach(function(st){var g=you.filter(function(s){return s.stage===st[0]}),nt=st[0]==="start"?pl.notes:[];if(!g.length&&!nt.length)return;
+      groups.push(h("div",{class:"stage"},[h("h3",{class:"stagehd",text:st[1]}),g.length?h("ol",{class:"checklist",start:String(num+1)},g.map(function(s){num++;return h("li",null,[simpleStep(s,num,4)])})):null].concat(nt.map(noteLine))))});
+    out.push(h("section",{class:"sec"},[h("h2",{text:"Your checklist"}),
+      h("p",null,[h("span",{class:"stepprog",id:"stepprog","aria-live":"polite",text:you.filter(function(s){return CHECK[s.pid]}).length+" of "+you.length+" done"}),". In the order they happen. Tick each step as you go; each quotes the document."])].concat(groups)))}
   var n=ag.length;
   if(n)out.push(h("details",{class:"agency sec"},[h("summary",null,[icon("building"),h("span",{text:"For your agency ("+n+")"})]),
     h("p",{text:"These are written for agencies. Ask your agency whether they apply to your project."+(da.some(function(o){return o.d.force})||ag.some(function(s){return s.note&&/voluntary/i.test(s.note)})?" The Horizons Innovation Lab sandbox ones apply only if your project is in the sandbox. Participation is voluntary.":"")}),
@@ -699,13 +718,18 @@ function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),r=rulesNow
   applicable().forEach(function(q){if(q.fact in facts){answers.appendChild(h("dt",{text:q.text}));answers.appendChild(h("dd",{text:optLabel(q)}))}});
   var sum=h("ul",{class:"sum"},[h("li",{text:r.total+" rules apply to you: "+OBL.filter(function(o){return r.c[o[0]]}).map(function(o){return r.c[o[0]]+" "+o[1].toLowerCase()}).join(", ")+"."}),
     h("li",{text:"Guardrails: "+lv+(fs.length?" ("+fs.map(function(x){return x.v.reason}).join("; ")+")":"")+"."})].concat(sg.map(function(x){return h("li",{text:(x.s.level==="stop"?"Stop and check first: ":"Check first: ")+x.s.title+" ("+cite(x.s.prov)+")."})})));
-  var ol=h("ol",null,steps.map(function(st){var o=st.dec&&DCTX[st.dec];
-    return h("li",null,[h("b",{text:st.title}),st.who==="agency"?" (for your agency)":"",st.quote?h("div",{text:"Where: “"+st.quote+"” "+st.links.map(function(l){return l[1].replace("mailto:","")}).filter(function(u){return st.quote.indexOf(u.replace("https://",""))<0}).join(" ")}):null,
-      review&&o&&o.decides.length?h("div",{text:"Decides: "+o.decides.map(function(x){return "“"+x+"”"}).join(" and ")}):null,h("div",{text:cite(st.prov)})])}));
+  var rli=function(st){var o=st.dec&&DCTX[st.dec];
+    return h("li",null,[h("b",{text:st.title}),st.prov.mod==="may"?" (optional)":"",st.who==="agency"?(st.buyer&&isBuyer()?" (usually your agency’s step)":" (for your agency)"):"",st.timing?h("div",{text:"When: “"+st.timing+"”"}):null,st.quote?h("div",{text:"Where: “"+st.quote+"” "+st.links.map(function(l){return l[1].replace("mailto:","")}).filter(function(u){return st.quote.indexOf(u.replace("https://",""))<0}).join(" ")}):null,
+      review&&o&&o.decides.length?h("div",{text:"Decides: "+o.decides.map(function(x){return "“"+x+"”"}).join(" and ")}):null,h("div",{text:cite(st.prov)})])};
+  var pl=planSteps(steps),ri=0,nx=[];
+  STAGES.forEach(function(st){var g=pl.mine.filter(function(s){return s.stage===st[0]});if(!g.length)return;
+    nx.push(h("h3",{text:st[1]}));nx.push(h("ol",{start:String(ri+1)},g.map(function(s){ri++;return rli(s)})))});
+  pl.notes.forEach(function(s){nx.push(h("p",{text:"Note: “"+s.prov.x+"” ("+cite(s.prov)+")"}))});
+  if(pl.ag.length){nx.push(h("h3",{text:"For your agency"}));nx.push(h("ul",null,pl.ag.map(rli)))}
   var rep=h("section",{id:"report"},[h("h1",{text:"GTA AI Policy Check: your results"}),
     h("p",{class:"rmeta",text:"Printed "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+(META.updated?" · Page built "+META.updated.text:"")}),
     h("p",{class:"rmeta",text:"Proof of concept, not an official Georgia Technology Authority tool or legal advice."}),
-    h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,h("h2",{text:"Next steps"}),steps.length?ol:h("p",{text:"The documents give no next steps for what you described."}),
+    h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,h("h2",{text:"Next steps"}),steps.length?h("div",null,nx):h("p",{text:"The documents give no next steps for what you described."}),
     h("h2",{text:"What applies"})].concat(act.length?[h("h3",{text:"Because of your answers"})].concat(act.map(elCard)):[])
     .concat(ptrs.length?[h("h3",{text:"Check with your agency"})].concat(ptrs.map(ptrCard)):[]).concat([h("h3",{text:"Applies to every use"})]).concat(base.map(elCard))
     .concat([h("p",{class:"closing",text:META.closing})]));

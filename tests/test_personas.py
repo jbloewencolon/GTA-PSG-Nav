@@ -1,0 +1,82 @@
+"""Acceptance tests from simulated user testing (docs/user_testing.md, docs/improvement_plan.md).
+Replays the seven stakeholder scenarios and checks what each person's results must show.
+Phase 1: checklist by stage, Must > Should > Optional, buyer procurement steps, timing words, notes.
+Needs the site served on localhost:8765.
+"""
+import asyncio, json, os, sys
+from playwright.async_api import async_playwright
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+D = json.load(open(os.path.join(ROOT, "site", "data.json"), encoding="utf-8"))
+STEP = {r["title"]: r for r in D if r["k"] == "step"}
+STAGE_ORDER = ["Before you choose or start using a tool", "Before you buy", "Before you enter personal or sensitive information",
+               "While building or piloting", "If something goes wrong"]
+RANK = {"must": 0, "must_not": 0, "should": 1, "should_not": 1, "may": 2, "informational": 3}
+PROCUREMENT = {"Consult the GTA Office of AI before a GenAI contract", "Submit AI tools to GTA for review before procurement",
+               "Submit a Business Solutions Review (BSR) request before procurement"}
+G, O = "Generative AI that writes", "Other AI that predicts"
+SCENARIOS = {
+    "cio":         ([G, ["members of the public interact"], "Yes, in something more official", "Both buying and building", "Yes", "No"], {"buyer": True}),
+    "pm":          ([G, ["used only by state staff"], "No, it only helped", "Yes, building", ".ns", "No"], {}),
+    "case_worker": ([G, ["Summarizing or drafting internal"], "No, it only helped", "No, I only use", "Yes", "Yes"], {}),
+    "comms":       ([G, ["Writing for the public", "Generating images"], "Yes, in something more official", "No, I only use", "No, only publicly", "No"], {}),
+    # Other AI: only PS-23-001 and SS-23-002 procurement steps apply (SS-25-001 is GenAI-only), and no personal-email note
+    "procurement": ([O, "Yes, buying", "Yes"], {"buyer": True, "min_steps": 2, "no_note": True}),
+    "hr":          ([G, ["Analyzing data"], "No, it only helped", "No, I only use", "Yes", "Yes"], {}),
+    "developer":   ([G, ["Writing, reviewing"], "No, it only helped", "No, I only use", "No, only publicly", "No"], {"first_not_optional": True}),
+}
+
+
+async def main():
+    ok = True
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
+        for name, (clicks, want) in SCENARIOS.items():
+            pg = await b.new_page(viewport={"width": 1280, "height": 900}); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            await pg.goto("http://localhost:8765/index.html"); await pg.fill("#agency", "Persona agency"); await pg.click("#start"); await pg.wait_for_selector(".opt")
+            for c in clicks:
+                if isinstance(c, list):
+                    for t in c: await pg.locator(".opts.multi .opt", has_text=t).first.click()
+                    await pg.get_by_role("button", name="Continue", exact=True).click()
+                elif c == ".ns":
+                    await pg.locator(".opt.ns").first.click(); await pg.get_by_role("button", name="Continue", exact=True).click()
+                else:
+                    await pg.locator(".opt", has_text=c).first.click()
+            await pg.wait_for_selector(".closing")
+            data = await pg.evaluate("""()=>[...document.querySelectorAll('.stage')].map(st=>({stage:st.querySelector('.stagehd').textContent,
+                steps:[...st.querySelectorAll('.checklist .step')].map(a=>({title:a.querySelector('.sthead h4').textContent,
+                  tags:[...a.querySelectorAll('.sttags .tag')].map(t=>t.textContent),when:(a.querySelector('.when')||{}).textContent||''})),
+                notes:st.querySelectorAll('.stepnote').length}))""")
+            bad = []
+            stages = [g["stage"] for g in data]
+            if stages != sorted(stages, key=STAGE_ORDER.index): bad.append(f"stage order {stages}")
+            steps = [s for g in data for s in g["steps"]]
+            for g in data:
+                ranks = [RANK[STEP[s["title"]]["prov"]["mod"]] for s in g["steps"]]
+                if ranks != sorted(ranks): bad.append(f"{g['stage']}: not Must > Should > Optional")
+            for s in steps:
+                rec = STEP[s["title"]]
+                if (rec["prov"]["mod"] == "may") != ("Optional" in s["tags"]): bad.append(f"optional tag: {s['title']}")
+                want_when = f"When: “{rec['timing']}”" if rec.get("timing") else ""
+                if s["when"] != want_when: bad.append(f"timing on {s['title']}: {s['when']!r}")
+                if rec.get("as_note"): bad.append(f"note shown as a step: {s['title']}")
+            titles = {s["title"] for s in steps}
+            if want.get("buyer"):
+                proc = [s for s in steps if s["title"] in PROCUREMENT]
+                if not proc: bad.append("buyer has no procurement steps")
+                if any("Usually your agency’s step" not in s["tags"] for s in proc): bad.append("procurement step missing agency label")
+            elif titles & PROCUREMENT: bad.append("non-buyer got procurement steps")
+            if len(steps) < want.get("min_steps", 1): bad.append(f"only {len(steps)} checklist steps")
+            if want.get("first_not_optional") and steps and "Optional" in steps[0]["tags"]: bad.append("first step is optional")
+            has_note = any(g["notes"] for g in data)
+            if has_note == bool(want.get("no_note")): bad.append("personal-email note " + ("shown for other AI" if has_note else "missing"))
+            good = not bad and not errs
+            ok &= good
+            print(f"{name}: {len(steps)} steps in {len(stages)} stages | first: {steps[0]['title'] if steps else '-'} | {'PASS' if good else 'FAIL'} {bad} {errs}")
+            await pg.close()
+        await b.close()
+    print("ALL PASS" if ok else "FAILED")
+    sys.exit(0 if ok else 1)
+
+asyncio.run(main())

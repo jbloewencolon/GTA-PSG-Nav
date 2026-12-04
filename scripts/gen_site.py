@@ -72,6 +72,23 @@ STEPS = [
  ('agency', 'SS-25-001-4.0-2', 'Report significant GenAI incidents within 48 hours', 'GTA Office of AI', [], None, None),
  ('agency', 'SS-23-002-8-2', 'Report suspected misuse of AI systems', 'agency CIO or senior executive and GTA OIS', [], None, None),
 ]
+# Checklist stage for each step, the documents' own timing words (asserted verbatim below), and flags:
+# buyer = a procurement step that moves into the checklist of someone who is buying; note = shown as a note, not a step.
+# Stages are the tool's grouping, recorded for GTA in docs/questions_for_gta.md.
+STAGE = {
+ 'SS-25-001-3.0-APPROVAL-1': ('start', None), 'GS-25-001-SAFE-4': ('start', None), 'SS-25-001-3.0-4': ('start', None),
+ 'SS-25-001-1.4-2': ('start', None),
+ 'SS-25-001-1.5-1': ('buy', 'approved in advance'), 'SS-25-001-1.5-4': ('buy', 'before entering into any contractual agreement'),
+ 'PS-23-001-POLICY-1': ('buy', 'prior to procurement'), 'SS-23-002-3-1': ('buy', None),
+ 'SS-25-001-1.3-2': ('data', 'unless formally approved'), 'GS-25-001-SAFE-15': ('data', None),
+ 'SS-23-002-9-10': ('build', None), 'SS-25-001-2.2-1': ('build', None), 'SS-25-001-2.5-1': ('build', 'Following successful sandbox evaluation'),
+ 'SS-25-001-4.0-2': ('wrong', 'within 48 hours'), 'SS-23-002-8-2': ('wrong', None),
+}
+BUYER = {'SS-25-001-1.5-4', 'PS-23-001-POLICY-1', 'SS-23-002-3-1'}
+NOTE_STEPS = {'SS-25-001-1.4-2'}
+assert set(STAGE) == {t[1] for t in STEPS}, 'every step needs a stage'
+for pid, (stage, timing) in STAGE.items():
+    if timing: assert timing in _norm((P[pid]['lead_in_excerpt'] or '') + ' ' + P[pid]['text_excerpt']), (pid, timing)
 for who, pid, title, quote, links, qcite, note in STEPS:
     p = P[pid]
     if quote:
@@ -80,7 +97,8 @@ for who, pid, title, quote, links, qcite, note in STEPS:
     for _, u in links:
         uu = u.replace('mailto:', '').replace('https://', '')
         assert uu in (_norm(p['text_excerpt']) + ' ' + (_norm(open(_TXT[p['doc_id']], encoding='utf-8').read()) if qcite else '')), (pid, u)
-    recs.append(dict(k='step', who=who, pid=pid, title=title, quote=quote, links=links, qcite=qcite, note=note, prov=prov(pid)))
+    recs.append(dict(k='step', who=who, pid=pid, title=title, quote=quote, links=links, qcite=qcite, note=note, prov=prov(pid),
+                     stage=STAGE[pid][0], timing=STAGE[pid][1], **({'buyer': True} if pid in BUYER else {}), **({'as_note': True} if pid in NOTE_STEPS else {})))
 
 # ---- who decides: from decision_rights.json (roles already verified against their provisions) ----
 dr = json.load(open(DR, encoding='utf-8'))

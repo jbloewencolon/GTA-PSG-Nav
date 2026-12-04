@@ -120,3 +120,11 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Steps with no named place still say "Where: the documents do not say."
 - [x] test_employee checks the regular view has no decides wording; test_decisions confirms review mode still shows it; all suites and the accessibility audit pass
 - [x] Simulated user testing across 9 stakeholders (docs/user_testing.md); recommendations added to tasks.md
+
+## 2026-12-04: Improvement plan, Phase 1 (checklist that fits the person)
+- [x] Each step has a stage and, where the documents state it, timing words (asserted verbatim in gen_site.py)
+- [x] Checklist grouped by stage, then Must → Should → Optional; continuous numbering; "Optional" tags on May steps
+- [x] Buyers get the procurement steps in their checklist, labelled "Usually your agency's step" (procurement officer: 0 → 2 steps for other AI, 3 for GenAI)
+- [x] Personal-email exception shown as a quoted note, not a step; PDF next steps use the same order and stages
+- [x] New tests/test_personas.py (7 scenarios, in CI); stage grouping recorded for GTA (questions_for_gta.md §6)
+- [x] All 11 suites and the accessibility audit pass; rebuild reproducible; screenshots regenerated
