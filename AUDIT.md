@@ -164,3 +164,22 @@ Minor:
 8. **Accessibility polish** (§7).
 
 Items 1, 2 and 5 change what employees are told. They need GTA policy-owner sign-off, not only a code review.
+
+## 10. Follow-up audit: when do guardrails reach Standard or Extra? (2026-12-04)
+
+Method: every answer route the page allows (53,655 routes: each AI type, each single task and every pair of tasks, and every answer to the other questions), scored with the page's own factor and sign records from `site/data.json`. Routes are counted equally, so the shares describe the design, not real use.
+
+| Level | No sign | Amber Check first | Red stop |
+|---|---|---|---|
+| Baseline (0 posts) | 265 | 0 | 0 |
+| Light (1–2) | 1,749 | 5 | 3,528 |
+| Standard (3–4) | **436** | 8 | 18,920 |
+| Extra (5+) | **0** | 0 | 28,744 |
+
+Findings:
+- **"Extra" is never shown.** Reaching 5 posts needs personal data or a decision about a person (2 posts each), and both also raise a red stop, which replaces the level label.
+- **"Standard" is shown on 436 routes (under 1%).** Without "Not sure" answers, only five combinations reach it, all needing three of the four 1-post factors: official document, legal analysis or meeting note-taking, public-facing, and building a tool.
+- **The most a route can score without a sign is 4 posts**, and other AI tops out at 3.
+- **Cause:** three factors (personal data, decisions about people, buying) count towards posts *and* raise a stop sign, so the higher levels are almost always hidden behind a sign.
+
+**Update:** option 1 (show the level beneath the sign) is live as an experiment; the other options are held. Options (open, see `tasks.md`): show the level alongside a sign instead of replacing it; or stop counting the sign-raising factors towards posts, so the level only measures the remaining risk; or lower the cut-offs. Any change needs GTA sign-off, like the values themselves.

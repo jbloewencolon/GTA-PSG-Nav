@@ -35,12 +35,14 @@ async def main():
         check("step headings hold just the title", not (await pg.locator(".checklist h3").first.inner_text())[0].isdigit())
 
         await pg.get_by_role("tab", name="What applies").click()
+        check("Must / Should / May is the default grouping", await pg.get_attribute('.views button:has-text("Must / Should / May")', "aria-pressed") == "true")
+        check("no count tiles", await pg.locator(".tiles").count() == 0)
         lines = pg.locator("#main details.st"); nl = await lines.count()
         closed = await pg.locator("#main details.st:not([open])").count()
         one_line = await pg.evaluate("(()=>{const s=document.querySelector('#main details.st>summary');const a=s.querySelector('.pill').getBoundingClientRect(),b=s.querySelector('.stsum').getBoundingClientRect();return Math.abs(a.top-b.top)<8})()")
         check("What applies lines start collapsed, pill and requirement on one line", nl > 0 and closed == nl and one_line, f"{nl} lines")
         await lines.first.locator("summary").click()
-        check("expanding a line shows its exact wording", await lines.first.locator(".src blockquote").first.is_visible())
+        check("expanding a line shows its source", await lines.first.locator("cite.chips").first.is_visible())
 
         await pg.click("#pdfbtn")
         check("Download PDF opens the print window", await pg.evaluate("window.__printed") == 1)

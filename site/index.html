@@ -41,6 +41,7 @@ header.top p{margin:0;font-size:.9rem;max-width:60ch}
 .heat{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
 .heat h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 2px;font-weight:700}
 .level{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.1}
+.levelsub{margin-top:4px;font-weight:700;font-size:1rem;color:var(--ink)}
 .thermo{position:relative;height:30px;margin-top:14px}
 .thermo .bulb{position:absolute;left:calc((100% - 22px) * var(--tp,0));top:0;width:22px;height:22px;border-radius:50%;background:var(--fc,var(--b1));border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--ctl);transition:left .5s cubic-bezier(.3,1.2,.5,1),background .4s;z-index:1}
 .thermo .tube{position:absolute;left:11px;right:11px;top:6px;height:10px;border-radius:5px;border:1.5px solid var(--ctl);overflow:hidden}
@@ -347,6 +348,8 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
   #report .rmeta{margin:0 0 3pt;font-size:9.5pt}#report dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3pt 10pt;font-size:10pt}#report dt{font-weight:700}#report dd{margin:0}
   #report ol,#report ul.sum{font-size:10pt;padding-left:16pt}#report li{margin:0 0 5pt;break-inside:avoid}
   #report details.st>summary::after{display:none}#report .el{border:1px solid #999;padding:8pt;margin:0 0 8pt}}
+.gsub{margin:0 0 2px;font-size:.8rem;color:var(--muted)}
+.grow .lead{font-style:italic;color:var(--muted);margin:0 0 6px}
 .rowsrc{margin-top:4px}.rowsrc>summary{font-size:.82rem}.rowsrc cite.chips{margin-top:2px}
 </style>
 </head>
@@ -361,15 +364,7 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
   <p id="status" class="sr" role="status" aria-live="polite"></p>
   <div class="grid">
     <main id="main"><div class="card">Loading the policy map…</div></main>
-    <aside class="rail" aria-label="Your rules, guardrails and answers">
-      <section class="card obl" aria-labelledby="oblh">
-        <h2 id="oblh" class="railh">Rules that apply to you</h2>
-        <div class="oblnum"><b id="obltotal">0</b></div>
-        <div class="oblbar" id="oblbar" aria-hidden="true"></div>
-        <ul class="obllegend" id="obllegend"></ul>
-        <p class="oblnote" id="oblnote"></p>
-        <button class="link oblgo" id="oblgo" type="button" hidden>See your rules by obligation</button>
-      </section>
+    <aside class="rail" aria-label="Guardrails, your rules and your answers">
       <section class="card" aria-labelledby="guardh">
         <div class="heat">
           <div class="gbox" id="gbox" aria-hidden="true">
@@ -378,8 +373,8 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
             <g class="g-chk"><path class="g-dia" d="M50 20 L86 56 L50 92 L14 56 Z"/><path class="g-dring" d="M50 26 L80 56 L50 86 L20 56 Z"/><text class="g-ctxt" x="50" y="60.5" text-anchor="middle">CHECK</text></g></svg>
           </div>
           <div>
-            <h2 id="guardh">Guardrails</h2>
-            <div class="level" id="level">Baseline rules only · 0 posts</div>
+            <h2 id="guardh">Guardrails</h2><p class="gsub">How much extra care your use needs</p>
+            <div class="level" id="level">Baseline rules only · 0 posts</div><div class="levelsub" id="levelsub" hidden></div>
           </div>
         </div>
         <div class="thermo" id="thermo" role="meter" aria-label="Guardrail posts" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
@@ -389,7 +384,15 @@ details.st:not([open]) .stsum{display:-webkit-box;-webkit-line-clamp:2;-webkit-b
             <div class="bands" aria-hidden="true"><span></span><span>Light</span><span>Standard</span><span>Extra</span></div>
         <ul class="stopwhy" id="stopwhy" hidden></ul>
         <ul class="drivers" id="drivers"></ul>
-        <details class="heatnote more"><summary>How this count works</summary><p id="heatnote">The guardrails rise with what you described, not with how many rules apply. Each of these adds posts once: personal or sensitive information (2), a decision about a person (2), something the public sees or interacts with (1), buying or building an AI tool (1), AI content in an official document (1), legal analysis or AI note-taking in meetings (1). A Not sure answer counts as yes. 0 posts is Baseline rules only, 1–2 Light, 3–4 Standard, 5 or more Extra. These values are this tool’s, not GTA’s, and the count is not a GTA rating. A red stop sign appears when the documents require GTA approval for something you described, or may prohibit it. An amber Check first sign appears when they require a review or authorization first.</p></details>
+        <details class="heatnote more"><summary>What guardrails mean</summary><p id="heatnote"><b>A guardrail is a sign that your use needs extra care</b>, beyond the everyday rules. Posts go up only for the situations the documents treat as higher-risk: personal or sensitive information (2 posts), a decision about a person (2), something the public sees or uses (1), buying or building an AI tool (1), AI content in an official document (1), and legal analysis or AI note-taking in meetings (1). A Not sure answer counts as yes.</p><p><b>How it differs from “Rules that apply to you”:</b> that number counts every rule that applies, and most rules apply to every use, so a long list doesn’t mean a risky use. Guardrails ask a different question: not how many rules, but how careful you need to be.</p><p>Levels: Baseline rules only (0 posts), Light (1–2), Standard (3–4), Extra (5 or more). When the documents require approval or a review first, a red stop or amber Check first sign appears too, with the level shown beneath it. These values are this tool’s, not GTA’s.</p></details>
+      </section>
+      <section class="card obl" aria-labelledby="oblh">
+        <h2 id="oblh" class="railh">Rules that apply to you</h2>
+        <div class="oblnum"><b id="obltotal">0</b></div>
+        <div class="oblbar" id="oblbar" aria-hidden="true"></div>
+        <ul class="obllegend" id="obllegend"></ul>
+        <p class="oblnote" id="oblnote"></p>
+        <button class="link oblgo" id="oblgo" type="button" hidden>See your rules by obligation</button>
       </section>
       <section class="card ans">
         <h3>Your answers</h3>
@@ -408,7 +411,7 @@ function loadProfile(){try{var v=JSON.parse(localStorage.getItem(PROFILE_KEY)||"
 function saveProfile(p){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(p))}catch(e){}}
 function forgetProfile(){try{localStorage.removeItem(PROFILE_KEY)}catch(e){}}
 var profile=loadProfile();
-var openMore={},Q=[],EL=[],PT=[],META={},facts={},editing=null,keepV=null,showResults=false,view="topic",tab="steps",STEPS=[],CHECK={},STEPGAP=null,review=/(^|[#&])review\b/.test(location.hash),DEC=[],DCTX={};
+var openMore={},Q=[],EL=[],PT=[],META={},facts={},editing=null,keepV=null,showResults=false,view="mod",tab="steps",STEPS=[],CHECK={},STEPGAP=null,review=/(^|[#&])review\b/.test(location.hash),DEC=[],DCTX={};
 var MOD={must:"Must",must_not:"Must not",should:"Should",should_not:"Should not",may:"May",informational:"Note"};
 var $=function(id){return document.getElementById(id)};
 function h(tag,attrs,kids){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="text")e.textContent=attrs[k];else if(k==="on")for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}
@@ -479,10 +482,11 @@ function renderRail(){
   var n=Math.min(total,5);GPOSTS.forEach(function(p){p[1].classList.toggle("on",p[0]<n)});GBEAMS.forEach(function(b){b[1].classList.toggle("on",b[0]<n-1)});
   var tints=["var(--sunk)","color-mix(in srgb,var(--b2) 14%,var(--sunk))","color-mix(in srgb,var(--b3) 16%,var(--sunk))","color-mix(in srgb,var(--b4) 18%,var(--sunk))"];
   var BC=["var(--b1)","var(--b2)","var(--b3)","var(--b4)"];
-  $("gbox").closest(".card").style.setProperty("--fc",mode?"var(--"+mode+")":BC[lv]);
+  $("gbox").closest(".card").style.setProperty("--fc",BC[lv]);  // the dot always shows the level; the sign has its own colour
   var gb=$("gbox");gb.style.setProperty("--fbg",mode?"var(--"+mode+"-bg)":tints[lv]);gb.classList.toggle("stop",mode==="stop");gb.classList.toggle("check",mode==="check");
   var said=LV[lv]+" · "+total+(total===1?" post":" posts"),head=mode==="stop"?"Stop and check first":mode==="check"?"Check first":"";
   var lvl=$("level");lvl.textContent=head||said;lvl.className="level"+(mode?" "+mode:"");
+  var sub=$("levelsub");sub.textContent=mode?said:"";sub.hidden=!mode;
   var sw=$("stopwhy");sw.textContent="";sw.hidden=!mode;sw.className="stopwhy"+(mode==="check"?" check":"");
   sg.forEach(function(x){sw.appendChild(h("li",null,[x.s.title,h("small",{text:cite(x.s.prov)+(x.ns?" · you answered Not sure":"")})]))});
   var news=(head?head+": "+sg.map(function(x){return x.s.title}).join("; ")+". ":"")+rr.total+" rules apply to you ("+rr.c.must+" must, "+rr.c.must_not+" must not). Guardrails now "+said+".";
@@ -503,7 +507,7 @@ function citeEl(p,withDt,step){
   return c}
 function quote(p){return h("blockquote",{class:"qt",text:p.x})}
 function srcList(prov){return h("ul",{class:"src"},prov.map(function(p){return h("li",{id:"src-"+p.id},[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),citeEl(p,false)])}))}
-function line(m,label,text,body){return h("details",{class:"st m-"+m},[h("summary",null,[h("span",{class:"pill "+m,text:label}),h("b",{class:"stsum",text:text})]),h("div",{class:"stbody"},body)])}
+function line(m,label,text,body,cls){return h("details",{class:"st m-"+m+(cls?" "+cls:"")},[h("summary",null,[h("span",{class:"pill "+m,text:label}),h("b",{class:"stsum",text:text})]),h("div",{class:"stbody"},body)])}
 function sources(prov){
   return h("details",null,[h("summary",{text:"Exact wording ("+prov.length+(prov.length===1?" source)":" sources)")}),
     h("ul",{class:"src"},prov.map(function(p){
@@ -532,8 +536,7 @@ function rowsNow(act,base,ptrs){var r=[];
   return r}
 function docKey(p){return p.docid||"5GP"}
 function rowEl(x){var p=x.p;
-  return h("div",{class:"row m-"+x.m},[h("span",{class:"pill "+x.m,text:MOD[x.m]}),h("div",null,[p.lead?h("p",{class:"lead",text:p.lead}):null,quote(p),
-    h("details",{class:"rowsrc"},[h("summary",{text:"Source: "+(p.docid||p.doc)+", p."+p.pg}),citeEl(p,true),h("p",{class:"tag",text:x.where})])])]);
+  return line(x.m,MOD[x.m],p.x,[p.lead?h("p",{class:"lead",text:"Introduced by: “"+p.lead+"”"}):null,citeEl(p,true),h("p",{class:"tag",text:x.where})],"grow");
 }
 function grouped(rows){
   var key,order,name,note;
@@ -552,7 +555,7 @@ function grouped(rows){
   if(agencyRows.length)out.push(sec("grp-agency","Written for your agency",agencyRows,"Not counted in “Rules that apply to you”: these are duties the documents give to agencies. Ask your agency whether they affect your project."));
   return out;
 }
-function viewBar(){var opts=[["topic","Topic"],["mod","Must / Should / May"],["dt","Policy, standard or guideline"],["doc","Document"]];
+function viewBar(){var opts=[["mod","Must / Should / May"],["topic","Topic"],["dt","Policy, standard or guideline"],["doc","Document"]];
   return h("div",{class:"views",role:"group","aria-label":"Group results by"},[h("span",{text:"Group by"})].concat(opts.map(function(o){
     return h("button",{type:"button","aria-pressed":String(view===o[0]),on:{click:function(){view=o[0];renderResults();var b=document.querySelector('.views button[aria-pressed="true"]');if(b)b.focus()}}},[o[1]])})))}
 function tabBar(nSteps){var t=[["steps","Next steps ("+nSteps+")"],["applies","What applies"]];
@@ -725,8 +728,7 @@ function renderResults(){
   var ns=applicable().filter(function(q){var s=sel(q);return q.options.some(function(o){return o.not_sure&&s.indexOf(o.value)>=0})});
   main.appendChild(h("div",{class:"card q"},[h("h2",{text:"What applies to this use",tabindex:"-1",id:"qh"}),partial,
     moreBox("mobans","Your answers ("+applicable().filter(function(q){return q.fact in facts}).length+")",[answersList()],"mobans"),
-    h("div",{class:"tiles"},[[act.length,"because of your answers"],[base.length,"apply to every use"],[ptrs.length,"point you to your agency"]].map(function(t){return h("div",{class:"tile"},[h("b",{text:String(t[0])}),h("span",{text:t[1]})])})),
-    h("p",{class:"help",text:"Open “Exact wording” under any line to read the source text and where it comes from."})]
+    h("p",{class:"help",text:"Open any line to read its exact wording and where it comes from."})]
     .concat([signBanner("stop"),signBanner("check")]).concat(ns.map(function(q){var o=q.options.filter(function(o){return o.not_sure})[0];return h("p",{class:"confirm",text:"You answered Not sure to “"+q.text+"” "+o.confirm})})).concat([h("div",{class:"pdfrow"},[h("button",{class:"btn ghost",type:"button",id:"pdfbtn",on:{click:downloadPdf}},["Download PDF"]),h("small",{text:"Opens your browser’s print window: choose “Save as PDF”. Includes your answers, next steps and everything that applies, with exact wording."})])])
     .concat([tabBar(stepsNow(act,base,ptrs).length)]).concat(tab==="applies"?[viewBar()]:[])));
   placeInd();
@@ -780,7 +782,7 @@ function goObl(m){editing=null;showResults=true;view="mod";tab="applies";render(
   var t=(m&&$("grp-"+m))||document.querySelector(".views");if(!t)return;
   t.scrollIntoView({block:"start"});var f=t.querySelector("h2")||t.querySelector('[aria-pressed="true"]');if(f)f.focus({preventScroll:true})}
 $("oblgo").addEventListener("click",function(){goObl(null)});
-function startOver(){facts={};editing=null;showResults=false;view="topic";tab="steps";CHECK={};render()}
+function startOver(){facts={};editing=null;showResults=false;view="mod";tab="steps";CHECK={};render()}
 $("restart").addEventListener("click",startOver);
 fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(recs){
   recs.forEach(function(r){if(r.k==="q")Q.push(r);else if(r.k==="el")EL.push(r);else if(r.k==="ptr")PT.push(r);else if(r.k==="meta"){META=r;if(r.updated){var u=$("updated");u.textContent="";var pl=h("span",{class:"updpill"},["Page built: ",h("time",{datetime:r.updated.iso,text:r.updated.text}),(r.updated.basis?". "+r.updated.basis+".":"")]);u.appendChild(pl)}}else if(r.k==="step")STEPS.push(r);else if(r.k==="dec")DEC.push(r);else if(r.k==="stepgap")STEPGAP=r;else if(r.k==="factor")FACTORS.push(r);else if(r.k==="sign")SIGNS.push(r)});
