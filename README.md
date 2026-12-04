@@ -31,16 +31,18 @@ More in [`docs/images/`](docs/images/): the title screen, the question flow, exa
 The tool is one static page (`site/index.html`) that loads `site/data.json` in the browser. There is no server-side code, no sign-in, and no third-party request.
 
 - **Title screen:** your agency (required) and work email (optional), then Start. In this proof of concept both stay in your browser, to fill in the form next time, and are never sent anywhere. "Forget my details" clears them. A header pill says it is a proof of concept, and the page asks search engines not to index it.
-- **Questions:** up to seven plain-language questions, starting with the kind of AI. Every question has a "Not sure" answer, which is treated as if it applies, to be safe. The second question (what you're using it for) accepts several answers; the result is everything any chosen task triggers. A "Your answers" panel lets you change any answer.
-- **Rules that apply to you:** a live count at the top of the side panel. It rises with each answer that adds a rule, shows "+N from your answers", and splits into Must, Must not, Should, Should not and May with a bar and legend. Notes with no obligation, and rules written for your agency, are listed but not counted.
-- **Guardrails:** a road picture whose posts rise with risk factors in what you described: personal or sensitive information (2), a decision about a person (2), something the public sees or uses (1), buying or building an AI tool (1), AI content in an official document (1), and legal analysis or AI note-taking in meetings (1). Levels: Baseline rules only (0), Light (1–2), Standard (3–4), Extra (5+). Each reason cites its provision. These values are the tool's own, pending GTA sign-off.
+- **Questions:** up to seven plain-language questions, starting with the kind of AI. Every question has a "Not sure" answer, which is treated as if it applies, to be safe. The second question (what you're using it for) accepts several answers; the result is everything any chosen task triggers. A "Your answers" panel lets you change any answer, and Start over (in the panel and at the end of every result page, including "It does not use AI") clears your answers and returns to the first question.
+- **Side panel:** stays fixed on the right of wide screens and scrolls on its own (on phones it follows the page).
+- **Rules that apply to you:** a live count at the top of the side panel. It starts at 0, fills in on your first answer, and pulses when an answer changes it. A bar and legend split it into Must, Must not, Should, Should not and May; each row opens the results grouped by obligation at that section, with the same count (opened before the last question, the page says the rules cover your answers so far). Notes with no obligation, and rules written for your agency, are listed but not counted; in the grouped view, agency rules have their own section.
+- **Guardrails:** a road picture and a bar whose dot slides along and changes colour (grey, yellow, orange, burnt orange) as posts rise with the risk factors in what you described: personal or sensitive information (2), a decision about a person (2), something the public sees or uses (1), buying or building an AI tool (1), AI content in an official document (1), and legal analysis or AI note-taking in meetings (1). Levels: Baseline rules only (0), Light (1–2), Standard (3–4), Extra (5+). Each reason cites its provision. These values are the tool's own, pending GTA sign-off.
 - **Stop and Check first signs:**
   - **Red stop:** the documents require GTA approval, or may prohibit the use. With generative AI, this covers personal or regulated data (SS-25-001 1.3), buying a GenAI product (SS-25-001 1.5) and decisions about people (SS-25-001 3.0; GS-25-001 disagrees, OQ13).
   - **Amber Check first:** a review or authorization is required first. With other AI, this covers buying (PS-23-001) and personal data (SS-23-002 §6).
 
   The source wording appears at the top of the results.
-- **Results:** shown by topic, or grouped by obligation, by document type or by document. Each line opens to the exact quote, with the document, identifier, section, page, modal verb as written, effective date and, where known, the date the copy was captured. The page also flags where the documents disagree or leave something open.
-- **Next steps:** what you can do, with any contact or link the documents give and who decides; decisions written for agencies sit in a closed "For your agency" panel.
+- **Results open on Next steps:** a numbered checklist you can tick as you go (ticks last for the visit), with any contact or link the documents give and who decides. **Download PDF** opens the browser's print window to save a report of your answers, a summary, next steps and everything that applies with exact wording.
+- **What applies:** by topic, or grouped by obligation, by document type or by document. Each obligation is one collapsed line (its Must / Should / … label and the requirement in bold); open it for the exact quote, with the document, identifier, section, page, modal verb as written, effective date and, where known, the date the copy was captured. The page also flags where the documents disagree or leave something open.
+- Decisions and steps written for agencies sit in a closed "For your agency" panel on Next steps.
 - **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with the modal verb as written, analyst notes, unresolved references and conflicts.
 - **Accessible and printable:** keyboard and screen-reader support, automated WCAG 2.1 AA checks in CI (contrast, target size, reflow), light and dark themes, reduced motion, phone layouts, and a print style that expands every quotation.
 
@@ -158,7 +160,8 @@ Each suite prints one line per route ending in `PASS` or `FAIL`, and exits with 
 | Suite | Checks |
 |---|---|
 | `test_intro.py` | Title screen: validation and focus, saving, "Forget my details", Start over, blocked storage, and that no request leaves the site |
-| `test_obligations.py` | "Rules that apply to you" recalculated from the data after every answer (4 routes) |
+| `test_report.py` | Next steps is the default checklist, What applies lines are collapsed, and Download PDF builds the report (answers, summary, next steps, exact wording) |
+| `test_obligations.py` | "Rules that apply to you": 0 before answering, recalculated from the data after every answer, each legend row lands on a matching section, and Start over (4 routes) |
 | `test_score.py` | Guardrails and signs against an independent calculation over 53,656 routes, then 11 routes in the page |
 | `test_multi.py` | Several tasks = the union of single tasks, over 125,280 combinations, then 5 routes in the page |
 | `test_decisions.py` | Who decides, in review mode (7 routes) |
@@ -225,7 +228,7 @@ GTA-PSG-Nav/
 ├── site/
 │   ├── index.html                the page
 │   └── data.json                 what it loads
-└── tests/                        9 browser test suites and a11y_audit.py
+└── tests/                        10 browser test suites and a11y_audit.py
 ```
 
 The step that produced `data/stage1_inventory.json` from the PDFs is not in the repository. Wherever a provision's grouping (must, should, …) isn't its literal verb, the inventory records why in `classification_basis`.
