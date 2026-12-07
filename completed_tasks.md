@@ -163,3 +163,7 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Page: "About this tool" footer on every screen, and the same line in the PDF report
 - [ ] Add the model and version where the `MODEL` comments mark it (README and site/index.html), and update the end date when work continues
 
+## 2026-12-07: Footer tidy
+- [x] Removed the "Triggered so far" box under each question (the side panel's live rule count already shows this)
+- [x] Moved "Page built … Each source shows its own dates" from the header band to the "About this tool" footer
+
