@@ -239,6 +239,27 @@ GTA-PSG-Nav/
 
 The step that produced `data/stage1_inventory.json` from the PDFs is not in the repository. Wherever a provision's grouping (must, should, …) isn't its literal verb, the inventory records why in `classification_basis`.
 
+## How this tool was made
+
+This tool was built with generative AI. It is labelled here and on the page, following SS-25-001 §1.2 ("Any content generated or assisted by GenAI shall be clearly labeled") and GS-25-001 "How to Properly Cite AI-Generated Content" (name the AI model, the prompt, the company and the date).
+
+> Built with Claude Code (<!-- MODEL: add the model and version here, e.g. "Model name X.Y, " -->Anthropic), 26 November – 7 December 2026. All code reviewed and tested by Jordan Loewen-Colón, Director of AI Enablement for the GTA.
+
+| | |
+|---|---|
+| **Tool** | Claude Code, Anthropic's coding assistant, running in cloud sessions on claude.ai |
+| **Model** | *To be added* (see the placeholder above) |
+| **Company** | Anthropic |
+| **Dates** | 26 November – 7 December 2026 |
+| **Prompts / task** | Plain-language requests from the reviewer: audit the project as a policy, UX and data expert; fix the audit findings in phases; verify every quote against the uploaded GTA PDFs; add the title screen, rule count, guardrails, checklist, PDF report, share link and results tabs; write the backend plan, simulated user testing and improvement plan; make the diagrams and screenshots. Each commit's `Claude-Session` line links to the session it came from. |
+| **What the AI produced** | The page (`site/index.html`), the pipeline scripts, the tests and CI, the documents in `docs/`, `AUDIT.md`, and the images |
+| **Reviewed and tested by** | Jordan Loewen-Colón, Director of AI Enablement for the GTA |
+
+**What was not left to the AI:**
+- **Policy wording.** Every quote is GTA's own text. `scripts/verify_sources.py` checks all 537 provisions word for word against the PDFs, and CI runs that check on every change.
+- **Readings of the policy.** These include the Must / Should labels where the verb isn't literal, the checklist stages, the guardrail values and the choice of "What this means for you" quotes. They are the tool's suggestions and are listed for GTA to confirm in [docs/questions_for_gta.md](docs/questions_for_gta.md).
+- **Behaviour.** CI rebuilds the data byte for byte and runs 11 browser test suites and an accessibility check on every change.
+
 ## Project documents
 
 - [AUDIT.md](AUDIT.md): the audit that started this work (policy, data, scoring, UX, accessibility and engineering), with status notes

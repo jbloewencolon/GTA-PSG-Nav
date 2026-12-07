@@ -158,3 +158,8 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] CI's accessibility gate failed at 320 px: the three tab labels (with CI's wider fonts) forced the main column to 330 px. Fixed with tighter tabs on narrow screens, a tab bar that scrolls itself, and `min-width:0` on the main column; checked with wide fallback fonts
 - [x] Pages deploys of `4cf1eb4` failed inside GitHub's Pages service ("Deployment failed, try again later") although the upload was normal (63 KB, one file). The previous deploy, with the same workflow, succeeded. `pages.yml` now waits 90 seconds and retries once with the same upload
 
+## 2026-12-07: Label the tool as AI-built (SS-25-001 §1.2, GS-25-001 "How to Properly Cite")
+- [x] README: "How this tool was made" (tool, company, dates, prompts/task summary, what the AI produced, reviewer, and what was not left to the AI)
+- [x] Page: "About this tool" footer on every screen, and the same line in the PDF report
+- [ ] Add the model and version where the `MODEL` comments mark it (README and site/index.html), and update the end date when work continues
+
