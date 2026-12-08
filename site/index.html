@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>GTA AI Policy Check</title>
+<script>try{var t=localStorage.getItem("gta-ai-policy-check:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
   /* layout: one question card on the left, a sticky guardrails panel on the right; source wording is always set in the serif */
@@ -268,7 +269,6 @@ details.agency>summary .ico{color:var(--accent)}
 details.agency[open]{padding-bottom:18px}
 details.agency .els{margin-top:12px}
 details.agency .declist{margin-top:12px;box-shadow:none}
-.revbar{margin-top:28px;display:flex;justify-content:flex-end}
 .revsw{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;padding:0 4px}
 .revsw .knob{position:relative;width:36px;height:20px;border-radius:999px;background:var(--sunk);border:1.5px solid var(--ctl);flex-shrink:0}
 .revsw .knob::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--ctl);transition:left .15s}
@@ -279,9 +279,20 @@ details.agency .declist{margin-top:12px;box-shadow:none}
 .who[class*="s-"],.decrow[class*="s-"]{background:none;color:var(--ink);padding:0;border-radius:0}
 .decrow[class*="s-"]{padding:0}.who.s-not_named{color:var(--muted)}
 @media (max-width:820px){.grid{display:flex;flex-direction:column}.grid>main{order:1}.grid>.rail{order:2}.decrow>summary{grid-template-columns:24px minmax(0,1fr)}.decrow .dwho{grid-column:2;text-align:left}.step.simple .sthead{flex-direction:column;gap:6px}}
-@media print{.revbar{display:none}details.agency{box-shadow:none}}
+@media print{details.agency{box-shadow:none}}
 .more.mobans{display:none}@media (max-width:820px){.q .more.mobans{display:block}}
 /* title screen */
+.made{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;line-height:1.5;max-width:75ch}.made h2{margin:0 0 4px;font-family:inherit;font-size:.75rem;font-weight:700;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.made .updated{display:block;margin:0 0 6px;font-size:inherit;color:inherit}.made .updated>*,.made .updpill{display:inline;background:none;padding:0;border-radius:0;color:inherit}
+.footctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:8px}.footctl [hidden]{display:none}
+.footctl .link{min-height:44px;padding:0}.srclist{flex-basis:100%}.srclist>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-weight:600}
+.srclist ul{margin:0 0 8px;padding-left:18px}.srclist a{color:var(--accent);font-weight:600}.srclist li{margin:0 0 6px}
+.topr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.themebtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--band-muted);border-radius:999px;background:none;color:var(--band-ink);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.themebtn[aria-pressed="true"]{background:var(--pill-bg)}.themebtn:focus-visible{outline:3px solid var(--band-ink);outline-offset:2px}.tico{font-size:1rem;line-height:1}
+@media print{.themebtn{display:none}}
+.srclist li a{display:inline-flex;align-items:center;min-height:44px}
+body.intro .made{max-width:560px;margin-left:auto;margin-right:auto}.made p{margin:0}
 .pocnote{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;line-height:1.45}
 .field{display:flex;flex-direction:column;gap:4px;margin:0 0 16px;max-width:46ch}
 .field label{font-weight:700}
@@ -382,9 +393,11 @@ details.st.hl{outline:3px solid var(--accent);outline-offset:3px;border-radius:8
 <div class="wrap">
   <header class="top">
     <h1>GTA AI Policy Check</h1>
-    <p class="pocpill">Proof of concept · not an official GTA tool</p>
+    <div class="topr">
+      <p class="pocpill">Proof of concept · not an official GTA tool</p>
+      <button class="themebtn" id="themebtn" type="button" aria-pressed="false"><span class="tico" aria-hidden="true">◐</span>Dark mode</button>
+    </div>
     <p>Answer up to seven questions about how you plan to use an AI tool. You get the Georgia Technology Authority rules that apply, each with its exact source wording.</p>
-    <p class="updated" id="updated">Page built: loading…</p>
   </header>
   <p id="status" class="sr" role="status" aria-live="polite"></p>
   <div class="grid">
@@ -426,6 +439,16 @@ details.st.hl{outline:3px solid var(--accent);outline-offset:3px;border-radius:8
       </section>
     </aside>
   </div>
+  <footer class="made" aria-labelledby="madeh">
+    <h2 id="madeh">About this tool</h2>
+    <p class="updated" id="updated">Page built: loading…</p>
+    <p id="madeby">Built with Claude Code (<!-- MODEL: add the model and version here, e.g. "Model name X.Y, " -->Anthropic), 26 November – 8 December 2026. All code reviewed and tested by Jordan Loewen-Colón, Director of AI Enablement for the GTA.</p>
+    <div class="footctl" id="footctl">
+      <details class="srclist" id="srclist"><summary>Sources</summary><ul id="srcitems"></ul></details>
+      <button class="link" id="clearme" type="button">Clear my details</button>
+      <button class="revsw" id="revsw" type="button" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span>Review details (for policy staff)</button>
+    </div>
+  </footer>
 </div>
 <script>
 (function(){
@@ -676,9 +699,6 @@ function stepsView(list,decs){
   if(!list.length)out.push(h("p",{class:"gnote",text:"The documents give no next steps for what you described."}));
   if(STEPGAP)out.push(h("p",{class:"confirm",text:STEPGAP.text.replace(/\s*\((open question|unresolved reference) [A-Z]+\d+\)/g,"")}));
   }
-  out.push(h("div",{class:"revbar"},[h("button",{type:"button",class:"revsw",role:"switch","aria-checked":String(review),on:{click:function(){review=!review;
-      try{history.replaceState(null,"",review?"#review":location.pathname+location.search)}catch(e){}
-      renderResults();var b=document.querySelector(".revsw");if(b)b.focus()}}},[h("span",{class:"knob","aria-hidden":"true"}),"Review details (for policy staff)"])]));
   return out}
 var SICO={named:"✓",documents_disagree:"⇄",not_named:"–"};
 var STATUS={named:"The documents name who decides.",documents_disagree:"The documents name different people for this.",not_named:"The documents do not say who decides."};
@@ -730,10 +750,6 @@ function renderQuestion(q){
   if(q.fact in facts)nav.appendChild(h("button",{class:"btn",type:"button",on:{click:function(){var n=a[idx+1];if(!n){editing=null;showResults=true}else{editing=(n.fact in facts)?n.id:null}render()}}},["Continue"]));
   kids.push(nav);
   main.appendChild(h("div",{class:"card q"},kids));
-  var act=active();
-  var base=baseEls();
-  main.appendChild(h("section",{class:"sec base"},[h("h2",{text:"Triggered so far"}),
-    h("p",{text:base.length+" topics apply to every use of the kind of AI you described. Your answers so far add "+act.length+(act.length===1?" more":" more")+(act.length?": "+act.map(function(e){return e.title}).join("; ")+".":".")})]));
 }
 function placeInd(){var tl=document.querySelector(".tabs"),b=tl&&tl.querySelector('[aria-selected="true"]');if(!b)return;
   var to=[b.offsetLeft+"px",b.offsetWidth+"px"],fr=placeInd.last||to;tl.style.setProperty("--il",fr[0]);tl.style.setProperty("--iw",fr[1]);
@@ -801,6 +817,7 @@ function buildReport(){var act=active(),ptrs=ptrsNow(),base=baseEls(),bl=bottomL
   var rep=h("section",{id:"report"},[h("h1",{text:"GTA AI Policy Check: your results"}),
     h("p",{class:"rmeta",text:"Printed "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+(META.updated?" · Page built "+META.updated.text:"")}),
     h("p",{class:"rmeta",text:"Proof of concept, not an official Georgia Technology Authority tool or legal advice."}),
+    h("p",{class:"rmeta",text:($("madeby")||{}).textContent||""}),
     h("h2",{text:"Your answers"}),answers,h("h2",{text:"Summary"}),sum,
     h("h2",{text:"What this means for you"})].concat(bl.length?[h("ul",{class:"blr"},bl.map(function(x){var p=x.p;return h("li",null,[h("b",{text:MOD[p.mod]+": "}),"“"+p.x+"” ("+cite(p)+")"])}))]:[h("p",{text:BLNONE})])
     .concat([h("h2",{text:"Next steps"}),steps.length?h("div",null,nx):h("p",{text:"The documents give no next steps for what you described."})])
@@ -870,7 +887,7 @@ function renderIntro(){
   var ag=field("agency","Your agency",null,{type:"text",required:"",maxlength:"120",autocomplete:"organization"});
   var em=field("email","Work email (optional)","Only if you’d like updates on this proof of concept.",{type:"email",maxlength:"254",autocomplete:"email",spellcheck:"false"});
   if(profile){ag.inp.value=profile.agency;em.inp.value=profile.email||""}
-  var forget=profile?h("button",{class:"link",type:"button",on:{click:function(){forgetProfile();profile=null;ag.inp.value="";em.inp.value="";forget.remove();$("status").textContent="Your saved details were removed from this browser.";ag.inp.focus()}}},["Forget my details"]):null;
+  var forget=profile?h("button",{class:"link",type:"button",on:{click:function(){forgetProfile();profile=null;ag.inp.value="";em.inp.value="";forget.remove();$("status").textContent="Your saved details were removed from this browser.";ag.inp.focus()}}},["Clear my details"]):null;
   var form=h("form",{novalidate:"","aria-labelledby":"qh",on:{submit:function(ev){ev.preventDefault();
       var a=ag.inp.value.trim().slice(0,120),m=em.inp.value.trim().slice(0,254),first=null;em.inp.value=m;
       setErr(ag.inp,ag.err,a?"":"Enter your agency to continue.");if(!a)first=ag.inp;
@@ -888,7 +905,30 @@ function renderIntro(){
     form,
     h("p",{class:"pocnote",text:"Not legal advice. Your details stay in this browser and are never sent anywhere."})]));
 }
+// Footer: sources list, "Clear my details", and the review switch (moved from the end of Next steps).
+function clearDetails(){forgetProfile();profile=null;started=false;PENDING=null;render();
+  $("status").textContent="Your saved details were removed from this browser. Enter your agency to continue.";var a=$("agency");if(a)a.focus()}
+function toggleReview(){review=!review;try{history.replaceState(null,"",review?"#review":location.pathname+location.search)}catch(e){}
+  syncFoot();if(started&&showResults){renderResults();renderRail()}$("revsw").focus()}
+function syncFoot(){var r=$("revsw");if(!r)return;r.hidden=!started;r.setAttribute("aria-checked",String(review));$("clearme").hidden=!started||!profile}
+function buildSources(){var docs={},ul=$("srcitems");
+  function add(p){var k=docKey(p);if(!docs[k])docs[k]=p}
+  EL.forEach(function(e){e.statements.concat(e.other).forEach(function(st){st.prov.forEach(add)})});PT.forEach(function(q){q.prov.concat(q.oprov||[]).forEach(add)});
+  var ks=Object.keys(docs).sort(function(a,b){var d=DTORD.indexOf(docs[a].dt)-DTORD.indexOf(docs[b].dt);return d||a.localeCompare(b)});
+  ul.textContent="";ks.forEach(function(k){var p=docs[k],dd=META.docs&&META.docs[k]||{},bits=[p.dt];
+    if(dd.eff)bits.push("effective "+dd.eff.text);if(dd.cap)bits.push("copy captured "+dd.cap.text);
+    ul.appendChild(h("li",null,[h("b",{text:p.doc}),(p.docid?" ("+p.docid+")":"")+" · "+bits.join(" · ")+" ",
+      p.url?h("a",{href:p.url,target:"_blank",rel:"noopener"},[/\/download$/.test(p.url)?"Open the PDF":"Open the page",h("span",{"aria-hidden":"true",text:" ↗"})]):null]))});
+  $("srclist").querySelector("summary").textContent="Sources ("+ks.length+" documents)"}
+// Light / dark toggle: follows the device until chosen; the choice is kept in this browser only.
+var THEME_KEY="gta-ai-policy-check:theme",DARKQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function isDark(){var t=document.documentElement.getAttribute("data-theme");return t?t==="dark":!!(DARKQ&&DARKQ.matches)}
+function syncTheme(){var b=$("themebtn");if(b)b.setAttribute("aria-pressed",String(isDark()))}
+function toggleTheme(){var t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(THEME_KEY,t)}catch(e){}syncTheme();
+  $("status").textContent=(t==="dark"?"Dark":"Light")+" mode on."}
+$("themebtn").addEventListener("click",toggleTheme);syncTheme();if(DARKQ&&DARKQ.addEventListener)DARKQ.addEventListener("change",syncTheme);
 function render(){
+  syncFoot();
   document.querySelector(".grid").classList.toggle("intro",!started);document.body.classList.toggle("intro",!started);
   if(!started){renderIntro();renderRail();if(render.ran){$("qh").focus({preventScroll:true});window.scrollTo(0,0)}render.ran=true;return}
   var q=current();
@@ -913,6 +953,7 @@ $("restart").addEventListener("click",startOver);
 fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(recs){
   recs.forEach(function(r){if(r.k==="q")Q.push(r);else if(r.k==="el")EL.push(r);else if(r.k==="ptr")PT.push(r);else if(r.k==="meta"){META=r;if(r.updated){var u=$("updated");u.textContent="";var pl=h("span",{class:"updpill"},["Page built: ",h("time",{datetime:r.updated.iso,text:r.updated.text}),(r.updated.basis?". "+r.updated.basis+".":"")]);u.appendChild(pl)}}else if(r.k==="step")STEPS.push(r);else if(r.k==="dec")DEC.push(r);else if(r.k==="stepgap")STEPGAP=r;else if(r.k==="factor")FACTORS.push(r);else if(r.k==="sign")SIGNS.push(r)});
   PENDING=parseShare();
+  buildSources();$("clearme").addEventListener("click",clearDetails);$("revsw").addEventListener("click",toggleReview);
   render();
 }).catch(function(e){$("main").textContent="";$("main").appendChild(h("div",{class:"err",role:"alert",text:"The policy map did not load ("+e.message+"). Reload the page to try again."}))});
 })();

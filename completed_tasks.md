@@ -158,3 +158,17 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] CI's accessibility gate failed at 320 px: the three tab labels (with CI's wider fonts) forced the main column to 330 px. Fixed with tighter tabs on narrow screens, a tab bar that scrolls itself, and `min-width:0` on the main column; checked with wide fallback fonts
 - [x] Pages deploys of `4cf1eb4` failed inside GitHub's Pages service ("Deployment failed, try again later") although the upload was normal (63 KB, one file). The previous deploy, with the same workflow, succeeded. `pages.yml` now waits 90 seconds and retries once with the same upload
 
+## 2026-12-07: Label the tool as AI-built (SS-25-001 §1.2, GS-25-001 "How to Properly Cite")
+- [x] README: "How this tool was made" (tool, company, dates, prompts/task summary, what the AI produced, reviewer, and what was not left to the AI)
+- [x] Page: "About this tool" footer on every screen, and the same line in the PDF report
+- [ ] Add the model and version where the `MODEL` comments mark it (README and site/index.html), and update the end date when work continues
+
+## 2026-12-07: Footer tidy
+- [x] Removed the "Triggered so far" box under each question (the side panel's live rule count already shows this)
+- [x] Moved "Page built … Each source shows its own dates" from the header band to the "About this tool" footer
+
+- [x] Footer now also holds a **Sources** list (7 documents: identifier, type, effective date, date captured, link), **Clear my details**, and the **Review details (for policy staff)** switch (moved from the bottom of Next steps). The last two show once you have started. The title-screen "Forget my details" button was renamed to "Clear my details"
+
+## 2026-12-08: Light/dark toggle
+- [x] "Dark mode" button in the header (`aria-pressed`), saved in this browser (try/catch), applied before paint; follows the system setting until chosen; hidden in print
+- [x] test_intro.py covers the footer sources, review switch, footer Clear and the toggle; all 11 suites and the accessibility gate pass (0 failing states); screenshots, README and CLAUDE.md updated

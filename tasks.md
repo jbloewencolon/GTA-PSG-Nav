@@ -36,6 +36,8 @@ From [AUDIT.md](AUDIT.md) (2026-11-26). Phases 1–5 are done; see [completed_ta
 - [ ] 🔏 GTA to confirm the quote-selection rule (docs/questions_for_gta.md §7)
 ### Simplify the results page: done 2026-12-04 (Approach 3; see completed_tasks.md)
 - [ ] Decide whether the side panel should shrink on results now that Summary repeats the rule count (kept as is for now)
+### AI-use label (README "How this tool was made", page footer)
+- [ ] Add the model and version at the `MODEL` comments in README.md and site/index.html; keep the end date current
 ### Phase 4: agency mode (later)
 - [ ] 🔏 Design and test "answering for my agency or project"
 ### Parked

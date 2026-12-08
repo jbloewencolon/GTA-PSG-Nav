@@ -1,5 +1,5 @@
 """Title screen: proof-of-concept notice, agency (required) and email (optional), kept in this
-browser only. Checks validation and focus, pre-filling, "Forget my details", Start over (back to the first question), that
+browser only. Checks validation and focus, pre-filling, "Clear my details", Start over (back to the first question), that
 nothing is sent off the page's own origin, and that the page still works when storage is blocked.
 Needs the site served on localhost:8765.
 """
@@ -53,7 +53,7 @@ async def main():
         await pg.reload(); await pg.wait_for_selector("#agency")
         check("pre-filled after reload", await pg.input_value("#agency") == "Department of Example")
 
-        await pg.get_by_role("button", name="Forget my details").click()
+        await pg.get_by_role("button", name="Clear my details").click()
         gone = await pg.evaluate(f"localStorage.getItem('{KEY}')")
         check("forget clears field and storage", gone is None and await pg.input_value("#agency") == "")
 
@@ -64,6 +64,28 @@ async def main():
               and await pg.inner_text("#qh") == "What kind of AI is it?" and "Department of Example" in await pg.locator("#answers").inner_text())
         await pg.get_by_role("button", name="Change your agency").click()
         check("changing the agency returns to the title screen, pre-filled", await pg.input_value("#email") == "person@example.gov")
+
+        # Footer: sources on every screen; review switch and Clear my details once started.
+        check("footer lists the 7 sources", await pg.locator("#srcitems li").count() == 7
+              and await pg.locator("#srcitems li a").count() == 7)
+        await pg.get_by_role("button", name="Start", exact=True).click(); await pg.wait_for_selector(".opt")
+        sw = pg.locator("#revsw")
+        await sw.click()
+        check("review switch turns on #review", await sw.get_attribute("aria-checked") == "true" and "review" in pg.url)
+        await sw.click()
+        check("review switch turns it off", await sw.get_attribute("aria-checked") == "false" and "review" not in pg.url)
+        await pg.locator("#clearme").click(); await pg.wait_for_selector("#agency")
+        check("footer Clear my details empties storage, back to title", await pg.evaluate(f"localStorage.getItem('{KEY}')") is None
+              and await pg.input_value("#agency") == "")
+
+        # Light/dark toggle: pressed state follows the theme and is kept.
+        tb = pg.locator("#themebtn")
+        before = await tb.get_attribute("aria-pressed")
+        await tb.click()
+        after = await tb.get_attribute("aria-pressed")
+        await pg.reload(); await pg.wait_for_selector("#agency")
+        check("theme toggle switches and persists", before != after and await pg.locator("#themebtn").get_attribute("aria-pressed") == after
+              and await pg.evaluate("document.documentElement.dataset.theme") == ("dark" if after == "true" else "light"))
 
         off = [u for _, u in requests if not u.startswith("http://localhost:8765/")]
         posts = [u for m, u in requests if m != "GET"]
