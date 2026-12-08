@@ -167,3 +167,8 @@ Decisions: PDF via the browser's Save as PDF; one collapsed line per obligation;
 - [x] Removed the "Triggered so far" box under each question (the side panel's live rule count already shows this)
 - [x] Moved "Page built … Each source shows its own dates" from the header band to the "About this tool" footer
 
+- [x] Footer now also holds a **Sources** list (7 documents: identifier, type, effective date, date captured, link), **Clear my details**, and the **Review details (for policy staff)** switch (moved from the bottom of Next steps). The last two show once you have started. The title-screen "Forget my details" button was renamed to "Clear my details"
+
+## 2026-12-08: Light/dark toggle
+- [x] "Dark mode" button in the header (`aria-pressed`), saved in this browser (try/catch), applied before paint; follows the system setting until chosen; hidden in print
+- [x] test_intro.py covers the footer sources, review switch, footer Clear and the toggle; all 11 suites and the accessibility gate pass (0 failing states); screenshots, README and CLAUDE.md updated

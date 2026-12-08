@@ -30,7 +30,7 @@ More in [`docs/images/`](docs/images/): the title screen, the question flow, exa
 
 The tool is one static page (`site/index.html`) that loads `site/data.json` in the browser. There is no server-side code, no sign-in, and no third-party request.
 
-- **Title screen:** your agency (required) and work email (optional), then Start. In this proof of concept both stay in your browser, to fill in the form next time, and are never sent anywhere. "Forget my details" clears them. A header pill says it is a proof of concept, and the page asks search engines not to index it.
+- **Title screen:** your agency (required) and work email (optional), then Start. In this proof of concept both stay in your browser, to fill in the form next time, and are never sent anywhere. "Clear my details" (on the title screen and in the footer) clears them. A header pill says it is a proof of concept, and the page asks search engines not to index it. A **Dark mode** button in the header switches between light and dark; the choice is kept in this browser, and until you choose, the page follows your system setting.
 - **Questions:** up to seven plain-language questions, starting with the kind of AI. Every question has a "Not sure" answer, which is treated as if it applies, to be safe. The second question (what you're using it for) accepts several answers; the result is everything any chosen task triggers. A "Your answers" panel lets you change any answer, and Start over (in the panel and at the end of every result page, including "It does not use AI") clears your answers and returns to the first question.
 - **Side panel:** Guardrails, then Rules that apply to you, then Your answers. It stays fixed on the right of wide screens and scrolls on its own (on phones it follows the page).
 - **Rules that apply to you:** a live count at the top of the side panel. It starts at 0, fills in on your first answer, and pulses when an answer changes it. A bar and legend split it into Must, Must not, Should, Should not and May; each row opens the results grouped by obligation at that section, with the same count (opened before the last question, the page says the rules cover your answers so far). Notes with no obligation, and rules written for your agency, are listed but not counted; in the grouped view, agency rules have their own section.
@@ -48,7 +48,8 @@ The tool is one static page (`site/index.html`) that loads `site/data.json` in t
 - **Source links say where to look:** "Open the GTA source (PDF), see page N" for the 2025 PDF documents, and "Open the GTA source page, see section “…”" for the web-page sources, on screen and in the PDF.
 - **All rules** (formerly What applies): grouped by obligation (Must / Should / May) by default, or by topic, document type or document. Each obligation is one collapsed line (its Must / Should / … label and the requirement in bold); open it for the exact quote, with the document, identifier, section, page, modal verb as written, effective date and, where known, the date the copy was captured. The page also flags where the documents disagree or leave something open.
 - Decisions and steps written for agencies sit in a closed "For your agency" panel on Next steps.
-- **Review mode** (the switch at the bottom of Next steps, or `#review` in the address): the full view for policy staff, with who decides each step, the decisions, the modal verb as written, analyst notes, unresolved references and conflicts.
+- **Review mode** (the "Review details (for policy staff)" switch in the footer, or `#review` in the address): the full view for policy staff, with who decides each step, the decisions, the modal verb as written, analyst notes, unresolved references and conflicts.
+- **Footer ("About this tool"):** the page build date, how the tool was made, a **Sources** list of the seven documents (identifier, type, effective date, date captured, and a link to each), Clear my details and the review switch. The last two appear once you have started.
 - **Accessible and printable:** keyboard and screen-reader support, automated WCAG 2.1 AA checks in CI (contrast, target size, reflow), light and dark themes, reduced motion, phone layouts, and a print style that expands every quotation.
 
 ## The proposed Georgia build
@@ -164,7 +165,7 @@ Each suite prints one line per route ending in `PASS` or `FAIL`, and exits with 
 
 | Suite | Checks |
 |---|---|
-| `test_intro.py` | Title screen: validation and focus, saving, "Forget my details", Start over, blocked storage, and that no request leaves the site |
+| `test_intro.py` | Title screen: validation and focus, saving, "Clear my details", Start over, footer sources, review switch and Clear, the light/dark toggle, blocked storage, and that no request leaves the site |
 | `test_personas.py` | The seven user-testing scenarios as acceptance tests (stages in order, buyer steps, timing words, Optional tags, notes), the share-link round trip, page or section text on source links, verbatim bottom-line quotes and the short PDF size |
 | `test_report.py` | Next steps is the default checklist, What applies lines are collapsed, and Download PDF builds the report (answers, summary, next steps, exact wording) |
 | `test_obligations.py` | "Rules that apply to you": 0 before answering, recalculated from the data after every answer, each legend row lands on a matching section, and Start over (4 routes) |
@@ -243,14 +244,14 @@ The step that produced `data/stage1_inventory.json` from the PDFs is not in the 
 
 This tool was built with generative AI. It is labelled here and on the page, following SS-25-001 §1.2 ("Any content generated or assisted by GenAI shall be clearly labeled") and GS-25-001 "How to Properly Cite AI-Generated Content" (name the AI model, the prompt, the company and the date).
 
-> Built with Claude Code (<!-- MODEL: add the model and version here, e.g. "Model name X.Y, " -->Anthropic), 26 November – 7 December 2026. All code reviewed and tested by Jordan Loewen-Colón, Director of AI Enablement for the GTA.
+> Built with Claude Code (<!-- MODEL: add the model and version here, e.g. "Model name X.Y, " -->Anthropic), 26 November – 8 December 2026. All code reviewed and tested by Jordan Loewen-Colón, Director of AI Enablement for the GTA.
 
 | | |
 |---|---|
 | **Tool** | Claude Code, Anthropic's coding assistant, running in cloud sessions on claude.ai |
 | **Model** | *To be added* (see the placeholder above) |
 | **Company** | Anthropic |
-| **Dates** | 26 November – 7 December 2026 |
+| **Dates** | 26 November – 8 December 2026 |
 | **Prompts / task** | Plain-language requests from the reviewer: audit the project as a policy, UX and data expert; fix the audit findings in phases; verify every quote against the uploaded GTA PDFs; add the title screen, rule count, guardrails, checklist, PDF report, share link and results tabs; write the backend plan, simulated user testing and improvement plan; make the diagrams and screenshots. Each commit's `Claude-Session` line links to the session it came from. |
 | **What the AI produced** | The page (`site/index.html`), the pipeline scripts, the tests and CI, the documents in `docs/`, `AUDIT.md`, and the images |
 | **Reviewed and tested by** | Jordan Loewen-Colón, Director of AI Enablement for the GTA |
